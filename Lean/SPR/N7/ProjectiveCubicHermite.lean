@@ -22,12 +22,12 @@ private theorem projectiveCubicWidth_hasDerivAt {A D E J x : ℝ} (hx : 0 < x) :
   have hlin : HasDerivAt (fun t : ℝ ↦ A * t + D) A x := by
     simpa using ((hasDerivAt_id x).const_mul A).add_const D
   have h₁ : HasDerivAt (fun t : ℝ ↦ E / t) (-(E / x ^ 2)) x := by
-    simpa only [zero_mul, mul_one, zero_sub, neg_div] using
+    simpa only [zero_mul, mul_one, zero_sub, neg_div] using!
       (hasDerivAt_const x E).div (hasDerivAt_id x) hx.ne'
   have h₂ : HasDerivAt (fun t : ℝ ↦ J / (1 + t)) (-(J / (1 + x) ^ 2)) x := by
-    simpa only [zero_mul, mul_one, zero_sub, neg_div] using
+    simpa only [zero_mul, mul_one, zero_sub, neg_div] using!
       (hasDerivAt_const x J).div ((hasDerivAt_id x).const_add 1) (add_pos zero_lt_one hx).ne'
-  simpa only [sub_eq_add_neg, projectiveCubicWidth] using (hlin.add h₁).add h₂
+  simpa only [sub_eq_add_neg, projectiveCubicWidth] using! (hlin.add h₁).add h₂
 
 /-- Derivative of the projective reciprocal price at a positive node. -/
 theorem cubic_price_hasDerivAt {A D E J x : ℝ} (hx : 0 < x)
@@ -35,7 +35,7 @@ theorem cubic_price_hasDerivAt {A D E J x : ℝ} (hx : 0 < x)
     HasDerivAt (fun t ↦ t / projectiveCubicWidth A D E J t)
       ((projectiveCubicWidth A D E J x - x * (A - E / x ^ 2 - J / (1 + x) ^ 2)) /
         projectiveCubicWidth A D E J x ^ 2) x := by
-  simpa only [one_mul] using
+  simpa only [one_mul] using!
     (hasDerivAt_id x).div (projectiveCubicWidth_hasDerivAt hx) hg
 
 private theorem cubic_price_numerator {s t X Y k M N : ℝ} (hst : s < t)

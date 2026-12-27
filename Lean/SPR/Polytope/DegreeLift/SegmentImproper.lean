@@ -43,7 +43,7 @@ theorem segment_exact_improper {a₀ a₁ : ℝ[X]} (hm₀ : a₀.Monic) (hm₁ 
     apply natDegree_eq_of_le_of_coeff_ne_zero hle
     have hc : c.coeff (a₀.natDegree+1)=0 := coeff_eq_zero_of_natDegree_lt (by omega)
     have he : b.coeff (a₀.natDegree+1)=ε*gain := by
-      simp only [b,improperDirection,coeff_add,coeff_smul,smul_eq_mul,hc,zero_add,coeff_X_pow]
+      simp only [b,improperDirection,coeff_add,AddMonoidAlgebra.coeff_smul_apply,smul_eq_mul,hc,zero_add,coeff_X_pow]
       rw [if_neg (by omega)]
       simp
     rw [he]

@@ -31,7 +31,7 @@ theorem transfer (hs : J.Stable) (hl : lower J < upper J) (hd : ¬ Direction J) 
   obtain ⟨d, hd, hu⟩ := Metric.isOpen_iff.mp ho (rate J, 0) h0
   refine ⟨d, hd, fun R hr hr' ↦ ?_⟩
   have ht : Tendsto (fun e : ℝ ↦ e ^ 2) (𝓝 0) (𝓝 0) := by
-    simpa using (continuous_id.pow 2 : Continuous (fun e : ℝ ↦ e ^ 2)).tendsto 0
+    simpa using! (continuous_id.pow 2 : Continuous (fun e : ℝ ↦ e ^ 2)).tendsto 0
   have hsg := stable hs ((rate_pos J).trans hr) (scale_pos J) (gap J hr)
   filter_upwards [ht.eventually hsg, gt_mem_nhds hd] with e hst hed
   intro he

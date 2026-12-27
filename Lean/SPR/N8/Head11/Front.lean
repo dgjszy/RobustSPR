@@ -41,7 +41,6 @@ theorem front (hh : First W o B b) :
   apply lt_of_mul_lt_mul_right _ (mul_pos (mul_pos (mul_pos (dist_pos B.τa Z.ab)
     (sq_pos_of_pos (dist_small Z.ab (Z.bc.trans B.cx)).1))
     (dist_small Z.ab (Z.bc.trans (B.cx.trans B.xy))).1) hr).le
-  dsimp only at *
   linarith only [hh']
 
 end Bands

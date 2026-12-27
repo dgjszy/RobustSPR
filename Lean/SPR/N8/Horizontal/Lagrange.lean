@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic
 
 /-!
 # Reading a monic quartic at five ordered points

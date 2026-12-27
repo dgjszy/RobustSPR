@@ -47,7 +47,7 @@ theorem derive {t : ℝ} (ht : t < G.p) : HasDerivAt G.value (G.slope t) t := by
   have hq := sub_pos.mpr (ht.trans G.pq)
   have h₁ := (hasDerivAt_id' t).const_sub G.p
   have h₂ := (hasDerivAt_id' t).const_sub G.q
-  convert (((hasDerivAt_const t G.A).div h₁ hp.ne').sub
+  convert! (((hasDerivAt_const t G.A).div h₁ hp.ne').sub
     ((hasDerivAt_const t G.B).div h₂ hq.ne')).const_add G.k using 1
   simp [slope]
 

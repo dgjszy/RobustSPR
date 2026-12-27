@@ -25,7 +25,7 @@ open Filter Topology
 theorem simple (t : ℝ) : HasDerivAt F.line F.I.ζ t := by
   have h : HasDerivAt (fun z => z - F.o) 1 t :=
     (hasDerivAt_sub_const_iff _).mpr (hasDerivAt_id' t)
-  simpa only [mul_one] using h.const_mul F.I.ζ
+  simpa only [mul_one] using! h.const_mul F.I.ζ
 
 theorem delta {t : ℝ} (ht : F.A.v < t) :
     F.Z t = F.line t + F.D.eval t / t / (F.I.ω * F.A.U t) := by
@@ -49,7 +49,7 @@ theorem debit :
   have he (a : ℝ) : HasDerivAt (fun t => t - a) 1 F.A.m :=
     (hasDerivAt_sub_const_iff _).mpr (hasDerivAt_id' F.A.m)
   have hf : HasDerivAt F.A.U ((F.A.m - F.A.v) + (F.A.m - F.A.u)) F.A.m := by
-    simpa only [one_mul,mul_one] using (he F.A.u).mul (he F.A.v)
+    simpa only [one_mul,mul_one] using! (he F.A.u).mul (he F.A.v)
   have h₀ := (F.D.hasDerivAt F.A.m).fun_div (hasDerivAt_id' F.A.m) ht.ne'
   refine ⟨_,h₀.fun_div (hf.const_mul F.I.ω) (mul_pos hw hu).ne',?_⟩
   have h₁ : 2 * F.A.U F.A.m < F.A.m * ((F.A.m - F.A.v) + (F.A.m - F.A.u)) := by

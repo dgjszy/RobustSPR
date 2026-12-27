@@ -1,9 +1,12 @@
 name = "RobustSPR"
-version = "1.0.0"
+version = "1.1.0"
 keywords = ["math"]
 defaultTargets = ["RobustSPR"]
 # Keep SPR.olean and the SPR/ submodules on the same Lean search path.
 buildDir = "Lean/.lake/build"
+
+# Preserve the existing public imports of the pre-module-system library.
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true

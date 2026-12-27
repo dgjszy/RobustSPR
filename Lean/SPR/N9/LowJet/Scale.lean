@@ -23,7 +23,6 @@ theorem Fp : 0 < P.F := add_pos (mul_pos P.pp P.Jp) (mul_pos P.Ep P.Tp)
 
 theorem lam_x : P.lam * (P.p + P.x) = P.p * (1 - P.x) := by
   have he := congrArg (fun y => P.x * y) P.lam_eq
-  dsimp at he
   linarith only [he,congrArg (fun y => (P.lam - 1) * y) P.xq]
 
 theorem eta_x : P.η * P.J = P.E := by

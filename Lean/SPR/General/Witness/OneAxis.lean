@@ -32,7 +32,6 @@ private theorem annihilator (hs : K.Stable) (hf : ¬ K.Solved) (hn : 1 ≤ n)
       · rw [Function.update_of_ne hi]
         exact ⟨le_rfl, K.ordered i⟩
     have hz := congrArg₂ (· - ·) (h _ hu) (h _ hl)
-    dsimp only at hz
     rw [← sub_re, ← mul_sub, ← star_sub, replace_power, star_mul,
       show star ((K.upper j - K.lower j : ℝ) : ℂ) = _ from Complex.conj_ofReal _,
       ← mul_assoc, mul_comm _ ((K.upper j - K.lower j : ℝ) : ℂ),
@@ -69,9 +68,9 @@ theorem no_axis_root (hs : K.Stable) (hf : ¬ K.Solved) (hn : 1 ≤ n)
     rw [eval_map]
     exact Segment.value_ne_zero (hs a ha) (by simp [axis])
   have hM := rootMultiplicity_le_one_of_positive_ratio hbB (by simp [axis]) haA
-    (fun z hh ↦ by simpa only [B, eval_map] using
+    (fun z hh ↦ by simpa only [B, eval_map] using!
       high_interior hs ha hb hd ht (hw _ ha) hh)
-  have hR : B.IsRoot (axis w) := by simpa [IsRoot, B, eval_map] using hzero
+  have hR : B.IsRoot (axis w) := by simpa [IsRoot, B, eval_map] using! hzero
   exact hM.not_gt ((one_lt_rootMultiplicity_iff_isRoot hbB).mpr ⟨hR, hd0⟩)
 
 private theorem stationary_polynomial {p : ℝ[X]} {t : ℝ} (ht : 0 < t)

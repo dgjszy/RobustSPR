@@ -37,6 +37,7 @@ theorem traceIntegral_sub {N : ℕ} (s v : Fin N → ℝ) {g f : ℝ → ℂ}
   rw [intervalIntegral.integral_sub (hg.intervalIntegrable _ _) (hf.intervalIntegrable _ _),
     mul_sub]
 
+set_option maxHeartbeats 1000000 in
 /-- One can move the normalized mean through an oriented interval
 when the function is jointly continuous on the circle and the real line. -/
 theorem unitMean_interval_swap {g : ℂ → ℝ → ℂ}
@@ -61,8 +62,8 @@ theorem unitMean_interval_swap {g : ℂ → ℝ → ℂ}
   have hs := MeasureTheory.intervalIntegral_integral_swap hres
   unfold unitMean Real.circleAverage
   rw [intervalIntegral.integral_smul]
-  congr 1
-  simpa [f, intervalIntegral.integral_of_le Real.two_pi_pos.le] using hs.symm
+  apply congrArg (fun z : ℂ ↦ (2 * Real.pi)⁻¹ • z)
+  simpa [f, intervalIntegral.integral_of_le Real.two_pi_pos.le] using! hs.symm
 
 /-- Joint continuity also gives integrability of the interval integral
 as a function on the circle. -/

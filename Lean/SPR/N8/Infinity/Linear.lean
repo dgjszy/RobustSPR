@@ -25,14 +25,12 @@ def slopeCost :=
 theorem d_eq : M.d =
     2 * (M.chart.g + M.chart.F + M.chart.H + M.chart.Y + M.chart.Z - M.n) + M.β - M.γ := by
   have he := congrArg (fun P : ℝ[X] ↦ P.coeff 1) M.backward
-  dsimp only at he
   rw [coeff_sub,M.backward_first,M.width_backward] at he
   exact he.symm
 
 theorem linear_upper :
     M.volume * M.slopeCost ≤ M.chart.g * (M.d * M.chart.O) := by
   have h := congrArg (fun P : ℝ[X] ↦ P.coeff 1) M.forward
-  dsimp only at h
   rw [coeff_sub,M.low_first,M.high_first,← mul_sub] at h
   unfold slopeCost
   rw [mul_left_comm,h]

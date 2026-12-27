@@ -107,9 +107,23 @@ theorem parity_widths_pos {K : Box 8} (hs : K.Stable) (hf : ¬ K.HasSPR)
   simp only [evenWidth, oddWidth, eval_add, eval_mul, eval_C, eval_X, eval_pow]
   constructor
   · fin_cases i <;> norm_num at hi
-    all_goals positivity
+    · change 0 < width K 0 at hi'
+      positivity
+    · change 0 < width K 2 at hi'
+      positivity
+    · change 0 < width K 4 at hi'
+      positivity
+    · change 0 < width K 6 at hi'
+      positivity
   · fin_cases j <;> norm_num at hj
-    all_goals positivity
+    · change 0 < width K 1 at hj'
+      positivity
+    · change 0 < width K 3 at hj'
+      positivity
+    · change 0 < width K 5 at hj'
+      positivity
+    · change 0 < width K 7 at hj'
+      positivity
 
 end
 

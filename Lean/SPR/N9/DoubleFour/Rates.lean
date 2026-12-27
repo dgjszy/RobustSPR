@@ -64,7 +64,7 @@ theorem paid (hb : 0 < b) (hc : b < c) (hu : c < u) (hv : u < v) :
   refine upper (f := fun x ↦ (x-b)*F.rate x) (h := fun x ↦ F.rate x+(x-b)*F.accel x)
     hv ?_ ?_
   · intro x hx
-    simpa only [one_mul] using ((hasDerivAt_id' x).sub_const b).mul
+    simpa only [one_mul] using! ((hasDerivAt_id' x).sub_const b).mul
       (F.deriv (((hb.trans hc).trans hu).trans_le hx.1))
   intro x hx
   have hh := hu.trans hx.1

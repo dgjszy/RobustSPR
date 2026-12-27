@@ -68,7 +68,7 @@ theorem sourcePolynomial_eval (p : OuterParameters) (i : Bool) (m t : ℝ) (x : 
 /-- No degree-five coefficient is absent from the formal source expansion. -/
 theorem sourcePolynomial_expansion (p : OuterParameters) (i : Bool) (m t : ℝ) :
     p.sourcePolynomial i m t =
-      ∑ d ∈ Tail.OuterIndices.indices, monomial d (coeff d (p.sourcePolynomial i m t)) :=
+      ∑ d ∈ Tail.OuterIndices.indices, monomial d ((p.sourcePolynomial i m t).coeff d) :=
   Tail.OuterIndices.expansion _ (p.sourcePolynomial_homogeneous i m t)
 
 end OuterParameters
@@ -89,12 +89,12 @@ theorem outer_polynomial_eval (q : EvenGeometry B) (i : Bool) (m t : ℝ) :
     simp [outerParameters,OuterParameters.c,OuterParameters.b,OuterParameters.B]
   simpa only [Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,hB,hb,hc,
     OuterParameters.coordinateSum,OuterParameters.firstNumerator,OuterParameters.lastNumerator]
-    using hs
+    using! hs
 
 /-- A complete coefficient sign certificate gives the actual quotient sign at that same ratio. -/
 theorem quotient_nonnegative_of_outer_coefficients (q : EvenGeometry B) (i : Bool) (m t : ℝ)
     (h : ∀ d ∈ Tail.OuterIndices.indices,
-      0 ≤ coeff d (q.outerParameters.sourcePolynomial i m t)) :
+      0 ≤ (q.outerParameters.sourcePolynomial i m t).coeff d) :
     0 ≤ (q.ratioQuotientPoly i t).eval m := by
   obtain ⟨hx,hy,hz⟩ := q.outer_coordinates_nonnegative
   have hc : ∀ j : Fin 3, 0 ≤ (![q.outerParameters.x,q.outerParameters.y,q.outerParameters.z] j) := by

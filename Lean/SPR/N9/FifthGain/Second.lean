@@ -26,7 +26,6 @@ theorem second_value :
   have hs := mul_pos (show 0 < pe M from M.lead false) (sub_pos.mpr (lt₇ M hz))
   have hc := congrArg (fun x : ℝ => x * (b M * core M (b M))) (actual M hz)
   have hr := congrArg (fun x : ℝ => x * (g M - b M) * (d M - b M)) (second_eq M)
-  dsimp only at hc hr
   have he : commonFee M (b M) *
       (pe M * (E M).κ * (N M - b M) * (w M 7 - b M) * (n M - b M)) *
         (b M * core M (b M)) =

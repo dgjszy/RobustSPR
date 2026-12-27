@@ -45,7 +45,7 @@ theorem endpoint_perturbation {a c : ℝ[X]} (ha : IsHurwitz a) (hm : a.Monic)
     have hq : Tendsto (fun z => value (X ^ a.natDegree) z / value a z)
         (cobounded ℂ) (𝓝 (1 : ℂ)) := by
       simpa only [P, A, eval_map, value, hPm.leadingCoeff, hAm.leadingCoeff, div_one] using hh
-    simpa only [g, ofReal_one, one_re] using continuous_re.continuousAt.tendsto.comp hq
+    simpa only [g, ofReal_one, one_re] using! continuous_re.continuousAt.tendsto.comp hq
   obtain ⟨δ, hδ, hbound⟩ := Analysis.positive_perturbation_on_closed
     (isClosed_eq continuous_re continuous_const) (hcont c) (hcont (X ^ a.natDegree)) hpos hlim
   refine ⟨δ, hδ, ?_⟩
@@ -77,7 +77,7 @@ theorem raise_common_degree {a₀ a₁ c : ℝ[X]} (hm₀ : a₀.Monic) (hm₁ :
     exact (natDegree_smul_le _ _).trans (by rw [natDegree_X_pow])
   have hcoeff : b.coeff a₀.natDegree = δ := by
     have hc : c.coeff a₀.natDegree = 0 := coeff_eq_zero_of_natDegree_lt hdeg
-    simp [b, coeff_add, coeff_smul, hc]
+    simp [b, coeff_add, AddMonoidAlgebra.coeff_smul_apply, hc]
   refine ⟨b, natDegree_eq_of_le_of_coeff_ne_zero hle (by rw [hcoeff]; exact hδ.ne'), hb₀, hb₁⟩
 
 end

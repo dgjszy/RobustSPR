@@ -62,7 +62,7 @@ theorem ejet : Jet L.extended L.a
     (1 / L.a - rate L.a L.ρ - rate L.a L.b - L.burden L.a) := by
   have hg := (Jet.at_X L.ap).mul ((Jet.line L.aρ.ne).mul
     ((Jet.line L.ab.ne).mul (L.slot_jet L.ab.le)))
-  convert hg using 1
+  convert! hg using 1
   rw [rate,rate,← neg_sub L.ρ L.a,← neg_sub L.b L.a,div_neg,div_neg]
   ring
 

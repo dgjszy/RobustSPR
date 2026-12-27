@@ -134,8 +134,8 @@ theorem projective_word_impossible {K : Box 7} (hs : K.Stable) (hf : ¬ K.HasSPR
     let t := (![0, R.odd 0, R.odd 1, R.odd 2] : Fin 4 → ℝ) i
     have h : Q.eval t = (evenAxis B.core).eval t * (evenEnd K true).eval t := by
       fin_cases i
-      · change Q.eval 0 = _
-        simpa using interior_corner_spectrum_eval hs hf D B hk true true (x := 0) le_rfl
+      · change Q.eval 0 = (evenAxis B.core).eval 0 * (evenEnd K true).eval 0
+        simpa using! interior_corner_spectrum_eval hs hf D B hk true true (x := 0) le_rfl
       · exact atOdd 0
       · exact atOdd 1
       · exact atOdd 2

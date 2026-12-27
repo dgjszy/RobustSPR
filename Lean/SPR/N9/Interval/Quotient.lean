@@ -42,7 +42,6 @@ theorem reciprocal {w : ℝ} (ha : 0 < a) (hab : a < b) (h : 0 < f a)
   apply le_of_mul_le_mul_left _ (mul_pos hp (mul_pos hn h₀))
   have e₁ := congrArg (fun z ↦ d * line f a b d * z) (he t ht)
   have e₂ := congrArg (fun z ↦ t * line f a b t * z) (he d (ht.trans hd))
-  dsimp only at e₁ e₂
   unfold line at *
   linarith only [e₁,e₂,hg]
 
@@ -97,7 +96,6 @@ theorem Rising.product (H : Rising f a b) (K : Rising g a b) :
   have hn := mul_le_mul_of_nonneg_right hq (hl.lp ht).le
   rw [he] at hn
   apply le_of_mul_le_mul_left _ (mul_pos (hl.pos t ht) (sq_pos_of_pos h₁))
-  dsimp only at *
   linarith only [hm,hn]
 end
 end SPR.N9.Interval

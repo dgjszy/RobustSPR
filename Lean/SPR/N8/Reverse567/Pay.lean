@@ -87,7 +87,6 @@ theorem Data.aBound (hh : B.price B.s < B.G) :
       (sub_pos.mpr B.ai))).le
   have hf := congrArg (fun t => t*(B.s-B.z)*B.a^2*(B.a-B.r)*(B.i-B.a)*(B.ρ-B.a))
     B.secondPrice
-  dsimp only at hf
   apply lt_of_mul_lt_mul_right _ (mul_pos (mul_pos B.priced (pow_pos B.ap 2))
     (mul_pos B.zp B.sp)).le
   linarith only [ht,hv,hf]

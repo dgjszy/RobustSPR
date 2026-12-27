@@ -49,7 +49,7 @@ theorem slowCase (h : P.L.p ≤ P.y ^ 2) (ha : 7 / 4 ≤ P.A) : P.Conditions slo
   have hn : 5 / 2 ≤ P.G := by linarith only [ha,P.lowerSlope,hh,P.sg]
   refine ⟨hn,(mul_pos zero_lt_two (sq_pos_of_pos (sub_pos.mpr P.Ap))).trans_le (P.minU slow),
     ?_,?_,?_,P.slowReading h⟩
-  · simpa only [U,if_pos rfl,hf] using P.lowerCurve hh P.βp.le (by norm_num)
+  · simpa only [U,if_pos rfl,hf] using! P.lowerCurve hh P.βp.le (by norm_num)
   · rw [g,hf]; linarith only [ha]
   · rw [g,hf]; linarith only [P.lowerSlope,hh]
 

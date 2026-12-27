@@ -28,7 +28,6 @@ theorem remainder (hxy : x < y) (hb : b*x < 1) (hh : h*x < 1) (hy : h*y < 1)
   apply lt_of_mul_lt_mul_left _ hp.le
   have h₁ := congrArg (fun z : ℝ => z * ((1-b*x)*(1-b*x))) hf
   have h₂ := congrArg (fun z : ℝ => z * ((1-b*y)*(1-b*y))) he
-  dsimp only at h₁ h₂
   linarith only [ha,h₁,h₂]
 
 theorem high (hxy : x < y) (hb : b*x < 1) (hb' : b*y < 1)

@@ -21,7 +21,7 @@ theorem blend_cubics {r : ℕ} (α β γ weights : Fin r → ℝ)
     Polytope.blend (fun i => CubicTriangle.cubic (α i) (β i) (γ i)) weights=
       CubicTriangle.cubic (∑ i,weights i*α i) (∑ i,weights i*β i) (∑ i,weights i*γ i) := by
   ext j
-  simp only [Polytope.blend,CubicTriangle.cubic,finsetSum_coeff,coeff_smul,smul_eq_mul,
+  simp only [Polytope.blend,CubicTriangle.cubic,finsetSum_coeff,AddMonoidAlgebra.coeff_smul_apply,smul_eq_mul,
     coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X,coeff_X_pow,coeff_C,coeff_X]
   by_cases hj : j ≤ 3
   · interval_cases j <;> simp [hs]
@@ -62,22 +62,16 @@ theorem stable {ε : ℝ} (hε : 0 < ε) : Polytope.Stable (family ε) := by
         Matrix.cons_val_succ,Fin.succ_zero_eq_one,Fin.isValue,Fin.succ_one_eq_two,
         Fin.sum_univ_zero,add_zero]
       norm_num
-      simp only [Fin.succ_zero_eq_one,Fin.succ_one_eq_two,
-        show Fin.succ (2:Fin 3)=(3:Fin 4) from rfl]
       linear_combination (1+3*ε)*hs
     · dsimp [radii,bands,u,L,H]
       simp only [Fin.sum_univ_succ,Matrix.cons_val_zero,Matrix.cons_val_succ,
         Fin.sum_univ_zero,add_zero]
       norm_num
-      simp only [Fin.succ_zero_eq_one,Fin.succ_one_eq_two,
-        show Fin.succ (2:Fin 3)=(3:Fin 4) from rfl]
       linear_combination (2*ε+3*ε^2)*hs
     · dsimp [radii,bands,u,L,H]
       simp only [Fin.sum_univ_succ,Matrix.cons_val_zero,Matrix.cons_val_succ,
         Fin.sum_univ_zero,add_zero]
       norm_num
-      simp only [Fin.succ_zero_eq_one,Fin.succ_one_eq_two,
-        show Fin.succ (2:Fin 3)=(3:Fin 4) from rfl]
       linear_combination (ε^2+ε^3)*hs
   rw [he]
   apply CubicTriangle.cubic_hurwitz
@@ -105,7 +99,7 @@ theorem value_limit (i : Fin 4) (ω : ℝ) :
     dsimp [family,Segment.value,CubicTriangle.cubic]
     simp only [eval₂_add,eval₂_mul,eval₂_C,eval₂_pow,eval₂_X]
     fun_prop
-  simpa only [family_zero] using hh.tendsto 0 |>.comp Transfer.epsilon_limit
+  simpa only [family_zero] using! hh.tendsto 0 |>.comp Transfer.epsilon_limit
 
 end
 end SPR.Polytope.CubicFourVertices

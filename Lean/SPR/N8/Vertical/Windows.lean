@@ -47,7 +47,7 @@ theorem window₁ (he : P.q * upper P.toLayout P.s < P.D.eval P.s)
   have hx := P.from_s hu hv he
   rw [← p.toProjection.near_root] at hx
   have hq := p.pair_price (m := 1) (n := 1) h₁.le h₂.le
-    (p.residual_form (show 1+F.s*z ≠ 0 from hp)) (by simpa only [mul_one] using hx)
+    (p.residual_form (show 1+F.s*z ≠ 0 from hp)) (by simpa only [mul_one] using! hx)
   simpa only [mul_one,den] using hq
 
 theorem window₀ (he : P.q * upper P.toLayout P.h < P.D.eval P.h)

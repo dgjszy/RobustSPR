@@ -37,7 +37,7 @@ variable {K : Box 8} {b : ℝ[X]} {p q : ℕ} (S : FiniteSystem K b .infinity p 
 
 /-- Actual ordered positions, with no implied convergence. -/
 def point (r : Fin 8) : ℝ :=
-  coord (turnGrid p) (S.rows.x (idx (turnGrid p) r))
+  coord (turnGrid p) (S.rows.x (idx (m := 8) (turnGrid p) r))
 
 theorem point_pos (r : Fin 8) : 0 < point S r := coord_pos _ (S.rows.pos _)
 

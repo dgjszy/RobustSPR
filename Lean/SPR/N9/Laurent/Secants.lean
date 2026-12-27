@@ -27,14 +27,14 @@ private theorem deriv (M q t : ℝ) : HasDerivAt (quad M q) (2 * (t - M)) t := b
 
 theorem slow_deriv {M q t : ℝ} (ht : 0 < t) :
     HasDerivAt (slowDiv M q) (1 - q / t ^ 2) t := by
-  convert (deriv M q t).fun_div (hasDerivAt_id' t) ht.ne' using 1
+  convert! (deriv M q t).fun_div (hasDerivAt_id' t) ht.ne' using 1
   unfold quad
   field_simp
   ring
 
 theorem rapid_deriv {M q t : ℝ} (ht : 0 < t) :
     HasDerivAt (rapidDiv M q) (2 * (M * t - q) / t ^ 3) t := by
-  convert (deriv M q t).fun_div ((hasDerivAt_id' t).fun_pow 2) (sq_pos_of_pos ht).ne' using 1
+  convert! (deriv M q t).fun_div ((hasDerivAt_id' t).fun_pow 2) (sq_pos_of_pos ht).ne' using 1
   unfold quad
   field_simp
   ring

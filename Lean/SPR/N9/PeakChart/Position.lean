@@ -54,8 +54,7 @@ theorem lower {x y : ℝ} (hx : x < y) (hy : y < t) (ht : t < T q) :
   have hc := pos q hxt
   rw [gap q hyt hxt,gap q ht hyt]
   field_simp
-  linarith only [mul_lt_mul_of_pos_right (anti q (hx.trans hy))
-    (mul_pos (sub_pos.mpr hx) (sub_pos.mpr hy))]
+  exact anti q (hx.trans hy)
 
 end SPR.N9.PeakChart
 end

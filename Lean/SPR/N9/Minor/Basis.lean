@@ -32,7 +32,7 @@ theorem poleD (s : ℕ) (t : ℝ) :
       HasDerivAt (fun u ↦ (1 + (L.F - u) * x) ^ i)
         (i * (1 + (L.F - t) * x) ^ (i - 1) * (-x)) t := by
     have h := ((((hasDerivAt_id' t).const_sub L.F).mul_const x).const_add 1).pow i
-    simpa only [neg_mul,one_mul] using h
+    simpa only [neg_mul,one_mul] using! h
   have h := ((help L.x 2).mul (help L.y s)).mul (help L.z 2)
   simp only [pole,dens,rateAt,grad,N,Nat.cast_one,Nat.cast_ofNat]
   convert h using 1
@@ -45,7 +45,7 @@ theorem fracD (s i : ℕ) {t : ℝ} (ht : t ≤ L.F) :
         L.pole s (L.F - t) ^ 2) t := by
   have hp := (L.pole_pos s (sub_nonneg.mpr ht)).ne'
   have hd := ((hasDerivAt_id' t).pow i).fun_div (L.poleD s t) hp
-  simpa only [frac,mul_one,mul_neg,sub_neg_eq_add] using hd
+  simpa only [frac,mul_one,mul_neg,sub_neg_eq_add] using! hd
 
 end Site
 

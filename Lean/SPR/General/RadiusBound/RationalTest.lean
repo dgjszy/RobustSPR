@@ -11,11 +11,17 @@ namespace SPR.General.RadiusBound.RationalTest
 
 open IntPoly Complex
 
+section
+
+attribute [local irreducible] test0 formula0 slope
+
 /-- The lower edge of the triangle bounds the imaginary component. -/
 theorem imaginary_floor (v : ℝ) : 0 ≤ (slope v).im + 1847/1000 := by
-  have h := test0_pos v
-  rw [test0_identity, eval_formula0] at h
-  exact (pos_of_mul_pos_right h (mul_nonneg (by norm_num) (q16_pos v).le)).le
+  have h :=
+    (test0_pos v).trans_eq ((congrArg (eval v) test0_identity).trans (eval_formula0 v))
+  exact (pos_of_mul_pos_right h (mul_nonneg (by norm_num : (0 : ℝ) ≤ 1000) (q16_pos v).le)).le
+
+end
 
 private theorem scale_bound (v : ℝ) :
     ((v+1)^2+1)^16 ≤ (2 : ℝ)^16*(1+|v|)^32 := by

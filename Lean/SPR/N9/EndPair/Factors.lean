@@ -46,7 +46,7 @@ theorem H_fact : C.H false = Polynomial.C (-C.μ) *
   have hh := Shift.factor hm.injective C.cubic (fun j => C.root true false j.castSucc
     (Or.inr (Or.inr (show j.val < 3 from j.isLt))))
   rw [μ,neg_neg]
-  simpa only [nodeProduct,Fin.prod_univ_three,mul_assoc] using hh
+  simpa only [nodeProduct,Fin.prod_univ_three,mul_assoc] using! hh
 
 end Chart
 

@@ -36,7 +36,6 @@ theorem first_value :
     (sub_pos.mpr hn)) (sub_pos.mpr (lt₇ M hz))
   have hc := congrArg (fun x : ℝ => x * core M (a M)) (actual M hz)
   have hr := congrArg (fun x : ℝ => x * (g M - a M) * (d M - a M)) (first_eq M)
-  dsimp only at hc hr
   have he : commonFee M (a M) *
       (pe M * (E M).κ * (N M - a M) * (w M 7 - a M) * (n M - a M)) * core M (a M) =
       pe M * atA M (a M) * (w M 7 - a M) * (g M - a M) * (d M - a M) := by

@@ -23,6 +23,7 @@ variable {B : Scene} (H : B.Valid)
 
 include H
 
+set_option maxHeartbeats 4000000 in
 /-- All boundary equalities are handled by a single choice of chart.
 The pole used in each case is the one appearing in the corresponding row. -/
 theorem select :

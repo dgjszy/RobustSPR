@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.Complex.PhragmenLindelof
+import Mathlib.Analysis.SpecificLimits.RCLike
 import SPR.General.Moments
 
 /-!
@@ -98,7 +101,7 @@ theorem weak_ratio_interior {n : ℕ} {a b : ℝ[X]} (ha : a.Monic)
   let F (z : ℂ) := Segment.value b z / Segment.value a z
   let g (z : ℂ) := Complex.exp (-F z)
   have hval (p : ℝ[X]) : Differentiable ℂ (Segment.value p) := by
-    simpa [Segment.value, eval_map] using (p.map (algebraMap ℝ ℂ)).differentiable
+    simpa [Segment.value, eval_map] using! (p.map (algebraMap ℝ ℂ)).differentiable
   have hDiff : DiffContOnCl ℂ g U := by
     apply DifferentiableOn.diffContOnCl
     rw [show closure U = {z : ℂ | 0 ≤ z.re} from closure_setOf_lt_re 0]
@@ -147,7 +150,7 @@ theorem weak_ratio_interior {n : ℕ} {a b : ℝ[X]} (ha : a.Monic)
   apply b.eq_zero_of_infinite_isRoot
   refine (Set.Ioi_infinite (0 : ℝ)).mono ?_
   intro x hx
-  have hX := hEq (show (x : ℂ) ∈ U by simpa using hx)
+  have hX := hEq (show (x : ℂ) ∈ U by simpa [U] using hx)
   change ‖g (x : ℂ)‖ = ‖g s‖ at hX
   rw [hNs, hNorm, ← Real.exp_zero] at hX
   have hX0 := neg_eq_zero.mp (Real.exp_injective hX)

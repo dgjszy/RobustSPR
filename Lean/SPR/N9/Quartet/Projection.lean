@@ -39,7 +39,7 @@ theorem yf : Form 5 1 I.Y := L.coref _
 
 theorem degree : ∃ k, Form 6 k I.top := by
   apply drop
-  simpa only [one_mul,mul_one,add_neg_cancel] using (L.Vf.mul I.yf).add (I.af.mul L.Tf)
+  simpa only [one_mul,mul_one,add_neg_cancel] using! (L.Vf.mul I.yf).add (I.af.mul L.Tf)
 
 theorem cross (t : ℝ) :
     L.V t * I.top t = L.Q.eval t + I.B t * L.T t := by

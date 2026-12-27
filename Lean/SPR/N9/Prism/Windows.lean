@@ -82,7 +82,7 @@ theorem window₁ (he : P.f * upper P.toLayout P.s < P.E.eval P.s)
   have hx := P.from_s hu hv he
   rw [← p.toProjection.near_root] at hx
   have hq := p.pair_price (m := 1) (n := 1) h₁.le h₂.le (p.s_form (show 1+F.s*z ≠ 0 from hp))
-    (by simpa only [mul_one] using hx)
+    (by simpa only [mul_one] using! hx)
   simp only [mul_one,den] at hq
   exact hq.trans_le (mul_le_mul_of_nonneg_right (C.ceiling zero_le_one hz) (by positivity))
 

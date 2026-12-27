@@ -30,7 +30,6 @@ theorem size {b x : ℝ} (hb : 0 ≤ b) (hp : 0 < x) (hx : x*b < P.a) :
   have he := div_mul_cancel₀ ((1+P.a*x)^2) hd.ne'
   rw [← Params.multiplier] at he
   have hh := congrArg (· * P.a) he
-  dsimp only at hh
   rw [mul_assoc,sub_mul,one_mul,div_mul_cancel₀ _ ha.ne'] at hh
   refine ⟨h1,?_⟩
   linarith only [hh,mul_nonneg (sq_nonneg P.a) hp.le,

@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic
 
 /-! # Strict envelopes for real quadratics with nested root intervals -/
 

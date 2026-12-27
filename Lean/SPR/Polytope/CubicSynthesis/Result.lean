@@ -130,7 +130,7 @@ theorem cubic_representation {p : ℝ[X]} (hm : p.Monic) (hd : p.natDegree=3) :
     · simpa [CubicTriangle.cubic,hd] using hm.coeff_natDegree
   · have hz : p.coeff j=0 := coeff_eq_zero_of_natDegree_lt (by omega)
     simp [CubicTriangle.cubic,hz,coeff_X,coeff_C,show j ≠ 0 by omega,
-      show 1 ≠ j by omega,show j ≠ 2 by omega,show j ≠ 3 by omega]
+      show j ≠ 1 by omega,show j ≠ 2 by omega,show j ≠ 3 by omega]
 
 end
 end SPR.Polytope.CubicSynthesis

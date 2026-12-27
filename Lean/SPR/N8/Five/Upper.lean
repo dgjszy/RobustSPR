@@ -20,7 +20,7 @@ theorem other (hp : B.H.eval B.p + F.f B.p * B.V B.p > 0) :
     ∃ Ω, B.y < Ω ∧ Ω < B.p ∧
       ∀ t, F.gap t = (F.w - B.D.coeff 3) * ((t - Ω) * B.U t) := by
   have h : Form 3 (F.w-B.D.coeff 3) F.gap := by
-    simpa only [mul_one,gap] using (F.form.mul B.Vform).sub (Form.poly B.dd)
+    simpa only [mul_one,gap] using! (F.form.mul B.Vform).sub (Form.poly B.dd)
   have hu : F.gap B.u = 0 := sub_eq_zero.mpr F.u
   have hv : F.gap B.v = 0 := sub_eq_zero.mpr F.v
   have hy : F.gap B.y < 0 := by simpa [gap,Layout.V] using B.dw.pos B.y B.ypos

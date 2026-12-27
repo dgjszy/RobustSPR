@@ -45,7 +45,7 @@ theorem affine_independent (r s : ℝ)
     (h : r • (a₂.poly-a₁.poly)+s • (a₃.poly-a₁.poly)=0) : r=0 ∧ s=0 := by
   have h3 := congrArg (fun p : ℝ[X] => p.coeff 3) h
   have h2 := congrArg (fun p : ℝ[X] => p.coeff 2) h
-  norm_num [Poly4.poly,a₁,a₂,a₃,coeff_add,coeff_sub,coeff_smul,coeff_X] at h3 h2
+  norm_num [Poly4.poly,a₁,a₂,a₃,coeff_add,coeff_sub,AddMonoidAlgebra.coeff_smul_apply,coeff_X] at h3 h2
   constructor <;> linarith
 
 /-- Exact counterexample: degree four inputs, full stable convex hull, no numerator of

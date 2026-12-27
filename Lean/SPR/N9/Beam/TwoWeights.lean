@@ -40,10 +40,10 @@ theorem driftC : Jet P.drift 4 (fun t => P.L.C.eval t)
   exact P.driftQuad P.L.cv P.L.vd P.vj P.vz
 
 theorem driftEven : Jet P.drift 9 P.even P.ev P.eu := by
-  simpa only [even,ev,eu,one_mul] using (P.virtual.mul P.driftX).mul (P.driftWidth false)
+  simpa only [even,ev,eu,one_mul] using! (P.virtual.mul P.driftX).mul (P.driftWidth false)
 
 theorem driftOdd : Jet P.drift 9 P.odd P.ov P.ou := by
-  simpa only [odd,ov,ou,one_mul,neg_one_mul,zero_add] using
+  simpa only [odd,ov,ou,one_mul,neg_one_mul,zero_add] using!
     ((Jet.constant (-1)).mul (P.driftT.mul P.driftC)).mul (P.driftWidth true)
 
 theorem weights :

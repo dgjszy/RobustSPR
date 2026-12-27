@@ -94,7 +94,7 @@ theorem exact_L : Exact C.full
   rw [C.by_roots]
   have hr := (C.exact_prior.mul (C.shift_rate _ (C.neg_lt.trans C.posq))).mul
     (C.right_exact C.remote C.qremote)
-  simpa only [zero_add] using h.mul (hr.mul ((C.shift_rate C.first C.pFirstLast).mul
+  simpa only [zero_add] using! h.mul (hr.mul ((C.shift_rate C.first C.pFirstLast).mul
     (C.shift_rate C.last C.lastQ)))
 
 end Chart

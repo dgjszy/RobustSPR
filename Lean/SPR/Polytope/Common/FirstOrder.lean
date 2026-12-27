@@ -13,7 +13,7 @@ theorem linear_representation {p : ℝ[X]} (hm : p.Monic) (hd : p.natDegree=1) :
     · simp
     · simpa [hd] using hm.coeff_natDegree
   · have hz := coeff_eq_zero_of_natDegree_lt (p := p) (show p.natDegree < j by omega)
-    simp [hz,coeff_X,coeff_C,show j ≠ 0 by omega,show 1 ≠ j by omega]
+    simp [hz,coeff_X,coeff_C,show j ≠ 0 by omega,show j ≠ 1 by omega]
 
 def linearNumerator (k : ℕ) : ℝ[X] :=
   if k=0 then 1 else if k=1 then X+1 else -X^2+X+1

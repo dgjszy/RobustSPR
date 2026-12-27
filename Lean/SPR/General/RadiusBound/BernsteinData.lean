@@ -230,16 +230,6 @@ private theorem half_evaluation {p : IntPoly} {s : ℤ} (hp : p.length ≤ 33)
   rw [← he, blend_eq_sum, hs]
 
 
-private theorem half_positive {p : IntPoly} {s : ℤ} {tree : Partition}
-    (h : check 32 tree (halfControls p s) = true) (hp : p.length ≤ 33) {v : ℝ} (hv : 0 ≤ v) :
-    0 < eval ((s : ℝ)*v) p := by
-  have h₁ : 0 < 1+v := by linarith
-  have hu : 0 ≤ v/(1+v) := div_nonneg hv h₁.le
-  have hu' : v/(1+v) ≤ 1 := (div_le_iff₀ h₁).2 (by linarith)
-  have hpos := mul_pos (pow_pos h₁ 32) (check_sound _ _ _ h hu hu')
-  rw [← half_evaluation hp hv] at hpos
-  exact pos_of_mul_pos_right hpos (Nat.cast_nonneg _)
-
 private theorem continuous_blend (f : ℕ → ℝ) (n i : ℕ) :
     Continuous (fun u : ℝ ↦ blend (1-u) u f n i) := by
   induction n generalizing i with
@@ -248,13 +238,26 @@ private theorem continuous_blend (f : ℕ → ℝ) (n i : ℕ) :
     simp only [blend]
     exact ((continuous_const.sub continuous_id).mul (ih i)).add (continuous_id.mul (ih (i+1)))
 
+-- Do not expand the recursive Bernstein blend while unifying its positivity proof.
+attribute [local irreducible] blend
+
+private theorem half_positive {p : IntPoly} {s : ℤ} {tree : Partition}
+    (h : check 32 tree (halfControls p s) = true) (hp : p.length ≤ 33) {v : ℝ} (hv : 0 ≤ v) :
+    0 < eval ((s : ℝ)*v) p := by
+  have h₁ : 0 < 1+v := by linarith
+  have hu : 0 ≤ v/(1+v) := div_nonneg hv h₁.le
+  have hu' : v/(1+v) ≤ 1 := (div_le_iff₀ h₁).2 (by linarith)
+  have hpos := mul_pos (pow_pos h₁ 32) (check_sound 32 tree (halfControls p s) h hu hu')
+  rw [← half_evaluation hp hv] at hpos
+  exact pos_of_mul_pos_right hpos (Nat.cast_nonneg _)
+
 private theorem half_lower_bound {p : IntPoly} {s : ℤ} {tree : Partition}
     (h : check 32 tree (halfControls p s) = true) (hp : p.length ≤ 33) :
     ∃ m : ℝ, 0 < m ∧ ∀ v : ℝ, 0 ≤ v → m*(1+v)^32 ≤ eval ((s : ℝ)*v) p := by
   let g (u : ℝ) := blend (1-u) u (fun j ↦ (control (halfControls p s) j : ℝ)) 32 0
   obtain ⟨x, hx, hmin⟩ := (isCompact_Icc : IsCompact (Set.Icc (0 : ℝ) 1)).exists_isMinOn
     ⟨0, by constructor <;> norm_num⟩ (continuous_blend _ 32 0).continuousOn
-  have hxpos : 0 < g x := check_sound _ _ _ h hx.1 hx.2
+  have hxpos : 0 < g x := check_sound 32 tree (halfControls p s) h hx.1 hx.2
   have hN : 0 < (Nat.factorial 32 : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos _)
   refine ⟨g x/(Nat.factorial 32 : ℝ), div_pos hxpos hN, fun v hv ↦ ?_⟩
   have h₁ : 0 < 1+v := by linarith
@@ -310,7 +313,7 @@ theorem test2_pos (v : ℝ) : 0 < eval v test2 := by
 /-- G151's fourth polynomial is positive on the entire closed reciprocal chart. -/
 theorem test3_pos {t : ℝ} (ht : -1 ≤ t) (ht' : t ≤ 1) : 0 < eval t test3 := by
   let u := (t+1)/2
-  have hp := check_sound _ _ _ accepted3 (u := u) (by dsimp [u]; linarith)
+  have hp := check_sound 29 partition6 affineControls accepted3 (u := u) (by dsimp [u]; linarith)
     (by dsimp [u]; linarith)
   have hpad (p : IntPoly) : eval u (p ++ [0]) = eval u p := by
     induction p with

@@ -46,7 +46,7 @@ theorem extract : ∃ p, L.Residual p := by
     · exact L.m₁.zero false true (by decide) (by decide)
     exact L.m₂.zero false true (by decide) (by decide)
   obtain ⟨p,he,hp⟩ := Sheet.divide (m := 4) (L.valid.sheet false true) hm.injective hp hz
-  exact ⟨p,hp,by simpa only [nodeProduct,Fin.prod_univ_two] using he⟩
+  exact ⟨p,hp,by simpa only [nodeProduct,Fin.prod_univ_two] using! he⟩
 
 namespace Residual
 

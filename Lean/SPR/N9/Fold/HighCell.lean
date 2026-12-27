@@ -54,9 +54,11 @@ theorem high {v a b Y t u z : ℝ} (w : Box v a z u)
   unfold S at hg
   refine pull hg ?_ ?_ ?_
   · norm_num [N,value,y,args]
+    change 0 < 1 + 6 * Y + Y ^ 2
     positivity
   · norm_num [value,N,args,y,approx]
     field_simp
+    rfl
   · intro j hj
     match j with
     | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | _ + 8 => first | rfl | exact False.elim (hj rfl)

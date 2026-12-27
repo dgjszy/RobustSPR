@@ -39,6 +39,7 @@ theorem ok {s j k : ℕ}
   · exact ⟨0,test15⟩
   · exact ⟨0,test16⟩
 
+set_option maxHeartbeats 1000000 in
 theorem certified {s j k : ℕ} {B V r w h y : ℝ}
     (ha : (s = 0 ∧ j = 3 ∧ 1 ≤ k ∧ k ≤ 4) ∨ (s = 1 ∧ j = 1 ∧ 2 ≤ k ∧ k ≤ 6))
     (hB : B ∈ Set.Icc (0 : ℝ) 1) (hV : V ∈ Set.Icc (0 : ℝ) 1)
@@ -55,7 +56,7 @@ theorem certified {s j k : ℕ} {B V r w h y : ℝ}
     | 4 => exact hh
     | 5 => exact hy
     | _ + 6 => exact ⟨le_rfl,zero_le_one⟩
-  exact cube_sound (d := d) (e := expr s j k (k + j - 2)) hd _
+  exact cube_sound (d := d) (e := expr s j k (k + j - 2)) hd (coords B V r w h y)
     (fun i => (hm i).1) (fun i _ => (hm i).2)
 
 end Price

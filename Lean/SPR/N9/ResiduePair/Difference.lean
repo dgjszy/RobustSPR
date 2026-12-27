@@ -51,7 +51,7 @@ theorem common (hr : r < s) (ht : v < f) (hj : 0 < j) (hk : 0 < k)
   have h₁ : j * U * B < (s - r) * C := by
     have he : j * U * ((s - r) / j - (s - r) / k) < (s - r) * (U - V) := by
       field_simp
-      linarith only [mul_lt_mul_of_pos_left hv (sub_pos.mpr hr)]
+      linarith only [hv]
     rw [hp,hd] at he
     apply lt_of_mul_lt_mul_left _ (sub_pos.mpr ht).le
     linarith only [he]

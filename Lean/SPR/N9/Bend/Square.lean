@@ -40,7 +40,7 @@ theorem back_A : P.W P.y * (1 + (P.a₁ - P.w₁) * P.y + P.y ^ 2) < P.A P.y := 
     P.np.le P.τh ((mul_le_mul_of_nonneg_right P.τh P.yp.le).trans_lt P.ny1)
   rw [show P.a₁ - P.w₁ = a + P.Q + P.M + P.M + P.n - P.τ by unfold a₁ w₁ a; ring]
   unfold A W
-  convert ht using 1
+  convert! ht using 1
   ring
 
 end Shape

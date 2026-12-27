@@ -32,7 +32,7 @@ theorem reflected_step (hg : Cone s b g) (e : Step s b (-p) f g)
     have hn' : t ≠ -p := hn
     rw [slope_def_field, e t ht, add_sub_cancel_left]
     field_simp
-  simpa using hd.comp p (hasDerivAt_id' p).neg
+  simpa using! hd.comp p (hasDerivAt_id' p).neg
 
 theorem data (hf : Cone s b f) (hp : -p ∈ Ioo s b) (hq : -q ∈ Ioo s b) (h : p < q) :
     ∃ A B, HasDerivAt (fun t => f (-t)) A p ∧ HasDerivAt (fun t => f (-t)) B q ∧

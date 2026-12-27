@@ -43,7 +43,6 @@ theorem raw (h : Small P.toFrame) (B : Budget P) :
   apply lt_of_mul_lt_mul_left _ (sq_nonneg (P.t-P.τ))
   have hr := mul_le_mul_of_nonneg_left hf (mul_nonneg (sq_nonneg P.t) (sq_nonneg (P.t-P.τ)))
   have hx := congrArg (fun z => z*((P.t-P.x)*(P.t-P.y))^2*(P.t-P.τ)^2) ht
-  dsimp only at hx
   linarith only [he,hx,hr,mul_le_mul_of_nonneg_right hh hu]
 
 end

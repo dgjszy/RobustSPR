@@ -29,12 +29,12 @@ theorem cross (t : ℝ) : B.V t * I.A t = B.U t * I.A₁ t := by
 theorem degreeA : Form 6 1 I.A := by
   have h := (((Form.linear I.β).mul B.Tform).times (B.γ*I.ω)).raise
     (show 1+4 < 6 by decide)
-  simpa only [mul_one,add_zero] using (B.Vform.mul B.Rform).add h
+  simpa only [mul_one,add_zero] using! (B.Vform.mul B.Rform).add h
 
 theorem degreeA₁ : Form 6 1 I.A₁ := by
   have h := (((Form.linear I.Ω).mul B.Tform).times (B.γ*I.ω*I.ζ)).raise
     (show 1+4 < 6 by decide)
-  simpa only [mul_one,add_zero] using (B.Uform.mul B.qform).add h
+  simpa only [mul_one,add_zero] using! (B.Uform.mul B.qform).add h
 
 theorem project : ∃ W, Form 4 1 W ∧ (∀ t, I.A t = B.U t * W t) ∧
     ∀ t, I.A₁ t = B.V t * W t := by
@@ -52,7 +52,7 @@ theorem project : ∃ W, Form 4 1 W ∧ (∀ t, I.A t = B.U t * W t) ∧
   intro t
   have hh := I.cross t
   rw [he,Layout.U] at hh
-  simp only [Pi.mul_apply]
+  simp only [Pi.mul_apply, Pi.sub_apply]
   linear_combination -hh
 
 end Interp

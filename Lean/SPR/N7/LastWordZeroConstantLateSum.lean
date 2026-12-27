@@ -36,7 +36,6 @@ theorem zeroConstantScaledCubic_root_sum {h c N w g ε d s a f : ℝ}
     simp only [map_add, map_sub, map_neg, map_mul, map_one, map_ofNat]
     ring
   have hcoef := congrArg (fun F : ℝ[X] ↦ F.coeff 2) hP
-  dsimp only at hcoef
   have hprod : (X - C s) * (X - C a) * (X - C f) =
       X ^ 3 - C (s + a + f) * X ^ 2 + C (s * a + s * f + a * f) * X - C (s * a * f) := by
     simp only [map_add, map_mul]

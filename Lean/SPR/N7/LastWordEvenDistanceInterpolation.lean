@@ -135,7 +135,6 @@ theorem lastWordEven_distance_decomposition {x y z s a d e f Sx Sy Sz : ℝ}
     rw [hB, natDegree_neg, hN]
   have hBtop : B.coeff 3 = -1 := (congrArg B.coeff hBd).symm.trans (sourceTriple_lc _ _ _)
   have hread := congrArg (fun F : ℝ[X] ↦ F.coeff 4) hshape
-  dsimp only at hread
   rw [coeff_eq_zero_of_natDegree_lt (hP.trans_lt (by decide)), coeff_add,
     show (D * J).coeff 4 = D.coeff 2 * J.coeff 2 from coeff_mul_add_eq_of_natDegree_le hD.le hJ,
     show (B * Q).coeff 4 = B.coeff 3 * Q.coeff 1 from coeff_mul_add_eq_of_natDegree_le hBd.le hQd,

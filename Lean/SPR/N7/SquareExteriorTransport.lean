@@ -19,6 +19,7 @@ namespace SquareExteriorPrices
 
 variable (A : SquareExteriorPrices)
 
+set_option maxHeartbeats 1000000 in
 /-- The true constant ordinary coefficient has a continuous
 readout along the explicit rational inverse exterior path. -/
 theorem constantBudget_continuousOn {x₀ x₁ : ℝ}
@@ -30,21 +31,21 @@ theorem constantBudget_continuousOn {x₀ x₁ : ℝ}
     have hsum : ContinuousOn A.amplitudeSum (Icc x₀ x₁) := by
       unfold amplitudeSum
       have hdiv : ContinuousOn (fun x ↦ A.i₁ x / A.i₂ x) (Icc x₀ x₁) := by
-        apply ContinuousOn.div
+        apply ContinuousOn.div₀
         · unfold i₁ i₂ earlyZero earlyFirst; fun_prop
         · unfold i₂ earlyZero earlyFirst; fun_prop
         · exact fun x hx ↦ (h₂ x hx).ne'
       fun_prop
     unfold exteriorAt
-    apply ContinuousOn.div <;> first | fun_prop | exact fun x hx ↦ (hden x hx).ne'
+    apply ContinuousOn.div₀ <;> first | fun_prop | exact fun x hx ↦ (hden x hx).ne'
   have hG : ContinuousOn (fun x ↦ A.g₂ (A.exteriorAt x)) (Icc x₀ x₁) := by
     unfold g₂
     fun_prop
   have hC (i : Fin 3) :
       ContinuousOn (fun x ↦ A.conjugate (A.exteriorAt x) i) (Icc x₀ x₁) := by
     unfold conjugate
-    apply ContinuousOn.sub _ continuousOn_const
-    apply ContinuousOn.div
+    apply ContinuousOn.fun_sub _ continuousOn_const
+    apply ContinuousOn.div₀
     · unfold g₁; fun_prop
     · exact hG
     · exact fun x hx ↦ (A.g₂_pos (hr x hx)).ne'
@@ -61,7 +62,9 @@ theorem constantBudget_continuousOn {x₀ x₁ : ℝ}
     norm_num
     ring <;> simp
   simp_rw [he, A.lower_eval]
-  exact continuousOn_finsetSum _ (fun i _ ↦ by fun_prop)
+  apply continuousOn_finsetSum
+  intro i _
+  fun_prop
 
 end SquareExteriorPrices
 

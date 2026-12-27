@@ -74,7 +74,7 @@ theorem exists_derivative_eq_contact_quadrature {m : ℕ} {f : ℕ → ℝ → �
   have hg (k : ℕ) (hk : k < m) (x : ℝ) (hx : 0 < x) :
       HasDerivAt (g k) (g (k + 1) x) x := by
     have h := (hD k hk x hx).sub ((derivative^[k] p).hasDerivAt x)
-    simpa only [g, Function.iterate_succ_apply'] using h
+    simpa only [g, Function.iterate_succ_apply'] using! h
   have hz (i : Fin (m + 1)) : g 0 (t i) = 0 := by
     change f 0 (t i) - p.eval (t i) = 0
     rw [sub_eq_zero]

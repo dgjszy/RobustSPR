@@ -58,9 +58,9 @@ theorem gain (h : P.h ≤ 1 / 2) (hp : P.p ≤ 3 / 2) : 6 * P.θ < 5 * P.Y := by
     exact (P.ra.trans g.small).le.trans (hb.le.trans (by nlinarith only [P.hp,h]))
   rcases g.ends P.crude hh with ht|ht
   · apply g.gain_at h hp (r := 0) (.inl rfl)
-    simpa using ht
+    simpa using! ht
   apply g.gain_at h hp (r := 1) (.inr rfl)
-  simpa using ht
+  simpa using! ht
 end Tests
 end
 end SPR.N9.Plane.Data

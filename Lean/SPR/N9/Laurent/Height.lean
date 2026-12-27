@@ -65,7 +65,6 @@ theorem invHeight :
     unfold w
     field_simp
   have eq := congrArg (fun t => F.A.m * t) (logEquation F.B F.touch)
-  dsimp only at eq
   rw [← neg_sub F.B.l F.B.m,div_neg] at eq
   rw [hf,eta,F.slope_shift,rise]
   simp only [div_eq_mul_inv] at he ha hb hc hd eq ⊢

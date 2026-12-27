@@ -11,6 +11,7 @@ open Polynomial
 
 variable {L P Y K D : ℝ[X]} {t a b : ℝ}
 
+set_option maxHeartbeats 800000 in
 /-- At an interior zero the subtracted term and its first derivative vanish. -/
 theorem erase {m : ℕ} (hs : Ratio.Sheet P m) (hp : 0 < t) (hz : P.eval t = 0)
     (hd : D.eval t ≠ 0) (he : L = Y + K * P) :

@@ -51,7 +51,7 @@ private theorem strictRows_add_small {K : Box 7} {b g : RowSpace 7}
     (h₀ : ∀ r ∈ K.compactRows, 0 ≤ rowDot r b)
     (hpos : ∀ r ∈ K.compactRows, rowDot r b = 0 → 0 < rowDot r g) : K.StrictRows := by
   have hc (b : RowSpace 7) : Continuous (fun r : RowSpace 7 ↦ rowDot r b) :=
-    (continuous_rowDot 7).comp (continuous_id.prodMk continuous_const)
+    (continuous_rowDot 7).comp (f := fun r ↦ (r, b)) (continuous_id.prodMk continuous_const)
   obtain ⟨ε,_,hε⟩ := SPR.compact_positive_perturbation K.isCompact_compactRows
     (hc b) (hc g) h₀ hpos
   refine ⟨b+ε • g, fun r hr ↦ ?_⟩

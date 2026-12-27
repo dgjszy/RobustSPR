@@ -18,7 +18,7 @@ def residual (t : ℝ) :=
   (2 * D.R t - D.E t) * D.L t - D.X t * (D.A t * D.A t)
 
 theorem residual_form : Form 6 ((2 * D.u - D.w) * D.k - D.u * D.u) D.residual := by
-  simpa only [one_mul, mul_one, residual] using
+  simpa only [one_mul, mul_one, residual] using!
     ((((D.R_form.times 2).sub D.width).mul D.quadratic).sub
       (D.weak.mul (D.A_form.mul D.A_form)))
 

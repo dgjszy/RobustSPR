@@ -34,7 +34,7 @@ theorem derivative_spr {a : ℝ[X]} (ha : IsHurwitz a) (hn : 1 ≤ a.natDegree) 
     omega
   have he : ((P.roots.map (fun z => 1/(I*(ω:ℂ)-z))).sum).re=
       (P.roots.map (fun z => (1/(I*(ω:ℂ)-z)).re)).sum := by
-    simpa only [Multiset.map_map,Function.comp_def] using
+    simpa only [Multiset.map_map,Function.comp_def] using!
       map_multiset_sum Complex.reAddGroupHom (P.roots.map (fun z => 1/(I*(ω:ℂ)-z)))
   rw [he]
   have sum_pos (s : Multiset ℝ) (hs : ∀ x ∈ s, 0 < x) (hne : s ≠ 0) : 0 < s.sum := by

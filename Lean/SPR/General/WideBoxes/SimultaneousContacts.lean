@@ -64,7 +64,7 @@ private def rowLinear {n : ℕ} (K : RawBox n) (i : ℕ) (v : ℝ) : ℝ[X] →�
     simp only [add_mul, coeff_add, mul_add, Finset.sum_add_distrib]
   map_smul' r b := by
     simp only [RawBox.contactRow, laurentDeriv, pairingCoeff, RingHom.id_apply, smul_eq_mul,
-      smul_mul_assoc, coeff_smul]
+      smul_mul_assoc, AddMonoidAlgebra.coeff_smul_apply]
     rw [← mul_assoc, Finset.mul_sum]
     congr 1
     apply Finset.sum_congr rfl

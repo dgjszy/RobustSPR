@@ -38,7 +38,6 @@ theorem before : V.target s V.p < V.γ - V.p := by
   apply lt_of_mul_lt_mul_right _ (sub_nonneg.mpr V.pN.le)
   unfold reduced
   have hh := congrArg (V.adjust s V.p*·) V.row_p
-  dsimp only at hh
   linarith only [hi,hk,hh]
 
 theorem after : V.γ - V.q < V.target s V.q := by

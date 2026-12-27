@@ -23,13 +23,13 @@ theorem axes_reflect_six {p : ℝ[X]} (hp : p.natDegree ≤ 6) :
   constructor
   · ext j
     by_cases hj : j < 4
-    · interval_cases j <;> norm_num [coeff_evenAxis, coeff_reflect, revAt]
+    · interval_cases j <;> norm_num [coeff_evenAxis, coeff_reflect, revAt_le]
     · rw [coeff_eq_zero_of_natDegree_lt ((evenAxis_degree_le hdeg).trans_lt (by omega)),
         coeff_neg, coeff_reflect, revAt_eq_self_of_lt (by omega),
         coeff_eq_zero_of_natDegree_lt ((evenAxis_degree_le hp).trans_lt (by omega)), neg_zero]
   · ext j
     by_cases hj : j < 3
-    · interval_cases j <;> norm_num [coeff_oddAxis, coeff_reflect, revAt]
+    · interval_cases j <;> norm_num [coeff_oddAxis, coeff_reflect, revAt_le]
     · rw [coeff_eq_zero_of_natDegree_lt ((oddAxis_degree_le hdeg).trans_lt (by omega)),
         coeff_reflect, revAt_eq_self_of_lt (by omega),
         coeff_eq_zero_of_natDegree_lt ((oddAxis_degree_le hp).trans_lt (by omega))]

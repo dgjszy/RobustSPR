@@ -85,15 +85,21 @@ theorem translated {a b c f s z : ℝ} (i : Fin W.chart.rows)
   · intro t
     rw [taylor_eval,eval_polar]
     ring
-  · rwa [taylor_eval,sub_add_cancel]
-  · rwa [taylor_eval,sub_add_cancel]
-  · rwa [taylor_eval,sub_add_cancel]
-  · rwa [taylor_eval,sub_add_cancel]
-  · rwa [taylor_eval,sub_add_cancel]
+  · rw [taylor_eval,sub_add_cancel]
+    exact za
+  · rw [taylor_eval,sub_add_cancel]
+    exact zf
+  · rw [taylor_eval,sub_add_cancel]
+    exact zs
+  · rw [taylor_eval,sub_add_cancel]
+    exact zb
+  · rw [taylor_eval,sub_add_cancel]
+    exact zc
   · intro t ht
     rw [taylor_eval,taylor_eval,taylor_eval,R.high_eval]
     exact (R.properties false).nonneg _ (add_pos ht hl)
-  · rwa [taylor_eval,taylor_eval,taylor_eval,sub_add_cancel,R.high_eval]
+  · rw [taylor_eval,taylor_eval,taylor_eval,sub_add_cancel,R.high_eval]
+    exact zz
 
 end
 end SPR.N8.Witness.OneEnd

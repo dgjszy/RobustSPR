@@ -62,7 +62,8 @@ theorem endpoint_proper_perturbation {a c : ℝ[X]} (ha : IsHurwitz a) (hm : a.M
     Segment.value_ne_zero ha (by rw [show z.re=0 from hz])
   have hf : ContinuousOn f s := by
     unfold f
-    apply ContinuousOn.mul
+    apply ContinuousOn.mul (f := fun z : ℂ => (1+Complex.normSq z)/α)
+      (g := fun z : ℂ => (Segment.value c z/Segment.value a z).re)
     · fun_prop
     · exact continuous_re.comp_continuousOn
         (c.continuous_aeval.continuousOn.div a.continuous_aeval.continuousOn hden)

@@ -81,7 +81,6 @@ theorem lastWord_early_log_of_actual_jet {s a b f u v γ : ℝ} {U S : ℝ[X]}
   rw [h0] at hV
   simp only [eval_sub, eval_mul, eval_pow, eval_C, eq_comm (a := (0 : ℝ)), sub_eq_zero] at hV
   have hD := congrArg (fun p : ℝ[X] ↦ p.derivative.eval b) hS'
-  dsimp only at hD
   rw [h1] at hD
   simp only [derivative_sub, derivative_mul, derivative_pow, derivative_C, zero_mul, zero_add,
     eval_sub, eval_add, eval_mul, eval_C, eval_pow, Nat.cast_ofNat, Nat.reduceSub, pow_one] at hD

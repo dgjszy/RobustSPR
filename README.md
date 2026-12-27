@@ -1,6 +1,6 @@
 # RobustSPR
 
-[项目状态与复核](STATUS.md) · [v1.0.0 发布说明](https://github.com/dgjszy/RobustSPR/releases/tag/v1.0.0) · [从旧库迁移](docs/Migration.md)
+[项目状态与复核](STATUS.md) · [v1.1.0 发布说明](https://github.com/dgjszy/RobustSPR/releases/tag/v1.1.0) · [从旧库迁移](docs/Migration.md)
 
 首一区间多项式族的公共严格正实分子存在性，恰好在 **九阶及以下** 普遍成立。允许首项系数也独立变化时，界降为 **八阶及以下**。本库用 Lean 4 证明两条分类定理，并给出超出界限的反例。
 
@@ -15,11 +15,11 @@ $$
 
 ## 使用
 
-在仓库根目录运行，工具链及 mathlib 均锁定为 `v4.30.0`。首次构建可先下载 mathlib 缓存。大型证明在内存有限的机器上建议限制并行度。
+在仓库根目录运行，工具链及 mathlib 均锁定为 `v4.37.1`。首次构建可先下载 mathlib 缓存。九阶的 [Mnear](Lean/SPR/N9/Radial/Mnear.lean) 和 [Mfar](Lean/SPR/N9/Radial/Mfar.lean) 用大整数核验系数符号。请在编译时将单个自然数的大小上限设为 512 MiB。下方命令只对本次构建生效，同时将并行度限制为 2。
 
 ```sh
 lake exe cache get
-LEAN_NUM_THREADS=2 lake build
+LEAN_NAT_MAX_SIZE=536870912 LEAN_NUM_THREADS=2 lake build
 lake env lean Audit.lean
 ```
 

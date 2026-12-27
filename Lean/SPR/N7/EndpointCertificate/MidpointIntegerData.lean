@@ -157,7 +157,8 @@ def midpointIntegerW : PowerBasis :=
     midpointIntegerTerm 0 0 (-1)
   ]⟩
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
 -- The fixed comparison polynomials have up to 77 ordinary monomials.
 /-- Common positive scaling of all three exact signs in square coordinates. -/
 theorem midpointIntegerData_eval (r s z : ℝ) :

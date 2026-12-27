@@ -44,7 +44,6 @@ theorem invHeight (B : Data) (h : Touch B false) :
     unfold w
     field_simp
   have eq := congrArg (fun t => B.m*t) (logEquation B h)
-  dsimp only at eq
   rw [← neg_sub B.l B.m,div_neg] at eq
   rw [hf,eta]
   simp only [div_eq_mul_inv] at he ha hb hc hd eq ⊢

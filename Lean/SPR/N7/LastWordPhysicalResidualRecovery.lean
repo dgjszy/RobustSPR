@@ -67,11 +67,11 @@ theorem LastWordZeroConstantChart.physical_residual {p : Fin 3 → ℝ} {x : Fin
   apply lastWord_physical_residual_recovery hp N.scale_pos hG hd he hSpec
   intro i
   fin_cases i
-  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using
+  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using!
       (N.spectrum (p 0 / N.scale))
-  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using
+  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using!
       (N.spectrum (p 1 / N.scale))
-  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using
+  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using!
       (N.spectrum (p 2 / N.scale))
 
 /-- The direct positive-constant chart returns the exact physical
@@ -87,11 +87,11 @@ theorem DirectLastNormalizedChart.physical_residual {K : SPR.General.Box 7} {b :
     hd he hSpec
   intro i
   fin_cases i
-  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using
+  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using!
       (N.spectrum (Q.p 0 / N.scale))
-  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using
+  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using!
       (N.spectrum (Q.p 1 / N.scale))
-  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using
+  · simpa only [sub_self, zero_mul, mul_zero, sub_eq_zero] using!
       (N.spectrum (Q.p 2 / N.scale))
 
 end SPR.N7

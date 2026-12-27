@@ -96,7 +96,7 @@ theorem cofactor_exists :
     E.parameter_strictMono.injective (fun i ↦ (hpar i).ne') hroot
   refine ⟨s, d, hP, direct_reciprocal_width_factor hpar hP ?_⟩
   dsimp only
-  simpa only [E.coordinate_parameter] using E.spectrum
+  simpa only [E.coordinate_parameter] using! E.spectrum
 
 /-- The two scalar cofactors have positive product beyond the origin,
 and the ordinary width gives the leading coefficient and derivative gates. -/

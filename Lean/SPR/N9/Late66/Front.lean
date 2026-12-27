@@ -34,7 +34,7 @@ theorem inner_rate (I : Plot L) : Rate L.p I.inner (rate I) :=
     (frac_rate L.rv L.vp)).mul (frac_rate L.sv L.vp))
 
 theorem gamma_rate (I : Plot L) : Rate L.p I.gamma (front I) := by
-  simpa only [sub_zero,front, Plot.gamma] using
+  simpa only [sub_zero,front, Plot.gamma] using!
     (inner_rate I).mul (frac_rate L.τp (L.τy.trans L.yp)).square
 
 theorem main_rate (I : Plot L) :

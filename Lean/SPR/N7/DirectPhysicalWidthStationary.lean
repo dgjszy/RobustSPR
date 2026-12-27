@@ -121,7 +121,7 @@ theorem directPhysical_residual_decreasing {h r s d μ : ℝ} {W : ℝ[X]}
     simpa only [eval_mul, eval_C] using h
   have hj : HasDerivAt J R.2.2 T := by
     unfold J directResidualJ
-    simpa only [zero_add, mul_one] using
+    simpa only [zero_add, mul_one] using!
       (hasDerivAt_const T (1 + R.2.1)).add ((hasDerivAt_id T).const_mul R.2.2)
   have hg : HasDerivAt G G' T := directResidualG_hasDerivAt hJ.ne'
   have hder := (hj.pow 2).mul

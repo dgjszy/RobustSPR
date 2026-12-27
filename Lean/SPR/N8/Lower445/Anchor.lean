@@ -80,7 +80,6 @@ theorem choose_root (hc : u.cuts = (4, 8)) (z : ℕ → ℝ)
     have hr := ((tendsto_const_nhds (x := c)).mul ht).add ht'
     rw [mul_zero, zero_add] at hr
     refine squeeze_zero (fun i => (hp i).le) (fun i => ?_) hr
-    dsimp only
     unfold y
     split
     · exact le_add_of_nonneg_left (mul_pos h (u.point_pos i 0)).le

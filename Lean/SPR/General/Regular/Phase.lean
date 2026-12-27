@@ -41,7 +41,7 @@ theorem Contact.gap (R : Contact K b a w l) (H : Full K b h) (hm : b.Monic) :
     rw [he] at hi
     simp only [ratioRe, eval₂_mul, eval₂_C, Complex.coe_algebraMap, mul_comm (r : ℂ),
       div_mul_eq_div_div, Complex.div_ofReal_re] at hi
-    simpa only [zero_mul] using (le_div_iff₀ hr).mp hi
+    simpa only [zero_mul] using! (le_div_iff₀ hr).mp hi
   have hv : Segment.value p (axis w) = axis w * ((l/r : ℝ) : ℂ) * Segment.value b (axis w) := by
     have hh := Loss.value_of_physical_height R.even R.odd
     rw [he] at hh

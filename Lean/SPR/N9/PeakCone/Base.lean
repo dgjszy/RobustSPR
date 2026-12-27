@@ -12,7 +12,7 @@ open Cross Cross.Cone Cross.Split
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 12000
 
-macro "peak_range" : tactic => `(tactic| (norm_num [Range.Has] <;> (try constructor) <;> linarith))
+macro "peak_range" : tactic => `(tactic| (norm_num [Range.Has] <;> (try apply And.intro) <;> linarith))
 
 /-- One full ray in A and the low-e strip. -/
 theorem small {m : ℕ} {a e : ℝ} (hm : m = 2 ∨ m = 3 ∨ m = 4)

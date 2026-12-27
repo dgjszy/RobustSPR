@@ -60,10 +60,10 @@ theorem τm : D.τ < D.m := D.τx.trans D.xm
 theorem A_form : Form 1 D.u D.A := by
   have hc : Form 1 0 (fun _ => D.ratio D.τ) :=
     ⟨C (D.ratio D.τ), by simp, by simp, by simp⟩
-  simpa only [mul_one, add_zero, A] using ((Form.linear D.τ).times D.u).add hc
+  simpa only [mul_one, add_zero, A] using! ((Form.linear D.τ).times D.u).add hc
 
 theorem R_form : Form 4 D.u D.R := by
-  simpa only [one_mul, R, U] using
+  simpa only [one_mul, R, U] using!
     (((Form.linear D.a).mul (Form.linear D.b)).mul (Form.linear D.m)).mul D.A_form
 
 theorem Uτ : D.U D.τ < 0 :=

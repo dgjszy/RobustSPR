@@ -31,14 +31,14 @@ theorem directResidualG_hasDerivAt {A₁ A₂ A₃ t : ℝ} (hJ : directResidual
     HasDerivAt (directResidualG A₁ A₂ A₃) (directResidualG' A₁ A₂ A₃ t) t := by
   have hJ' : HasDerivAt (directResidualJ A₂ A₃) A₃ t := by
     unfold directResidualJ
-    simpa only [zero_add, mul_one] using
+    simpa only [zero_add, mul_one] using!
       (hasDerivAt_const t (1 + A₂)).add ((hasDerivAt_id t).const_mul A₃)
   have hN : HasDerivAt (fun x : ℝ ↦ x - A₁ - A₃) 1 t := by
-    simpa only [sub_zero] using
+    simpa only [sub_zero] using!
       ((hasDerivAt_id t).sub (hasDerivAt_const t A₁)).sub (hasDerivAt_const t A₃)
   have h := (hasDerivAt_id t).neg.add (hN.div hJ' hJ)
   unfold directResidualG directResidualG'
-  convert h using 1
+  convert! h using 1
   congr 1
   unfold directResidualJ
   ring

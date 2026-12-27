@@ -34,7 +34,7 @@ theorem cubic_deriv (ht : m < t) : HasDerivAt (cubic c d j m) (change c d j m t)
   have h₁ := ((h.add_const (linear c d j m)).add
     ((hasDerivAt_const t (simple c d j m)).div h hp.ne')).sub
     ((hasDerivAt_const t (double c d j m)).div (h.pow 2) (pow_ne_zero _ hp.ne'))
-  convert h₁ using 1
+  convert! h₁ using 1
   unfold change rate
   norm_num [Pi.pow_apply]
   field_simp

@@ -12,7 +12,7 @@ variable {n : ℕ} {x : Fin n → ℝ} {L Q : ℝ[X]} {a b : ℝ}
 
 theorem pole_deriv {t : ℝ} (r : ℝ) (h : a ≠ t) :
     HasDerivAt (fun z => r / (z - t)) (-r / (a - t) ^ 2) a := by
-  convert (hasDerivAt_const a r).div ((hasDerivAt_id a).sub_const t)
+  convert! (hasDerivAt_const a r).div ((hasDerivAt_id a).sub_const t)
     (sub_ne_zero.mpr h) using 1
   simp
 

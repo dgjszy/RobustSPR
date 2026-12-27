@@ -22,7 +22,6 @@ private theorem selectors (hw : ∀ j, K.lower j < K.upper j) {e o f g : Bool}
   have hc (j : Fin 8) := congrArg (fun a : ℝ[X] ↦ a.coeff j.val) h
   constructor
   · have h₀ := hc 0
-    dsimp only at h₀
     rw [parityCorner_coeff,parityCorner_coeff] at h₀
     cases e <;> cases f
     · rfl
@@ -30,7 +29,6 @@ private theorem selectors (hw : ∀ j, K.lower j < K.upper j) {e o f g : Bool}
     · exact ((hw 0).ne' h₀).elim
     · rfl
   · have h₁ := hc 1
-    dsimp only at h₁
     rw [parityCorner_coeff,parityCorner_coeff] at h₁
     cases o <;> cases g
     · rfl

@@ -4227,25 +4227,25 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← Lean.getEnv
   let allowed : Array Lean.Name := #[`propext, `Classical.choice, `Quot.sound]
-  let mut checked := 0
-  let mut segmentChecked := 0
-  let mut fourthOrderChecked := 0
-  let mut sixthOrderChecked := 0
-  let mut nonicChecked := 0
-  let mut lossChecked := 0
+  let mut checked : Nat := 0
+  let mut segmentChecked : Nat := 0
+  let mut fourthOrderChecked : Nat := 0
+  let mut sixthOrderChecked : Nat := 0
+  let mut nonicChecked : Nat := 0
+  let mut lossChecked : Nat := 0
   let nonicModules := env.header.moduleNames.filter (fun n ↦ (`SPR.N9).isPrefixOf n)
   let lossModules := env.header.moduleNames.filter (fun n ↦ (`SPR.General.Loss).isPrefixOf n)
   if nonicModules.size < 3916 || lossModules.size < 26 then
     throwError "Incomplete graph, nonic {nonicModules.size}, first loss {lossModules.size}"
   Lean.logInfo m!"Nonic modules imported {nonicModules.size}, first loss {lossModules.size}"
-  let mut octicChecked := 0
+  let mut octicChecked : Nat := 0
   let octicModules := env.header.moduleNames.filter (fun n ↦ (`SPR.N8).isPrefixOf n)
   if octicModules.size < 2035 then
     throwError "Incomplete octic module graph, imported {octicModules.size} modules"
   Lean.logInfo m!"Octic modules imported {octicModules.size}"
-  let mut degreeNecessityChecked := 0
-  let mut privateChecked := 0
-  let mut radiusBoundChecked := 0
+  let mut degreeNecessityChecked : Nat := 0
+  let mut privateChecked : Nat := 0
+  let mut radiusBoundChecked : Nat := 0
   for (name, info) in env.constants.toList do
     -- Private names carry a module/hash prefix. Normalize only for selection;
     -- collect dependencies using the actual internal declaration name.

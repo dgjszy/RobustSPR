@@ -45,7 +45,7 @@ theorem decompose (q : ℝ[X]) : X * L.interpolant q = L.rest q := by
     simp only [rest,line,pair,eval_sub,eval_mul,eval_add,eval_pow,eval_C,eval_X,
       mul_zero,zero_add,zero_sub,neg_sq,mul_pow]
     rw [div_mul_cancel₀ _ (mul_pos (pow_pos hm 2) (pow_pos hp 2)).ne',sub_self]
-  simpa only [he,map_zero,add_zero] using X_mul_divX_add (L.rest q)
+  simpa only [he,map_zero,add_zero] using! X_mul_divX_add (L.rest q)
 
 end Window
 

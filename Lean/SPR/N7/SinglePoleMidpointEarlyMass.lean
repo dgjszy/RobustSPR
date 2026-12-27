@@ -44,7 +44,6 @@ theorem midpoint_early_mass_reading {l m v p : ℝ} {I : ℝ[X]} (w : Fin 4 → 
   norm_num [h0, h1, h2, h3]
   unfold a L M
   have hs' := congrArg (fun t : ℝ ↦ ((1 - v) / 2) * t) hs
-  dsimp only at hs'
   have hpoly : ((1 - l) * (1 - m)) ^ 2 * ((1 - v) / (2 * ((1 - l) * (1 - m)) ^ 2)) =
       (1 - v) / 2 := by
     have hL : 1 - l ≠ 0 := fun h ↦ ha (by rw [h, zero_mul])

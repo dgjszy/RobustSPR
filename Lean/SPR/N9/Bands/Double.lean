@@ -60,7 +60,7 @@ theorem even_gap_count (F : Fence R) (v : Bool) (k : Fin 4) :
   obtain ⟨i,h⟩ := Hit.obtain_hit hm
   obtain ⟨hl,hr⟩ := h.even_gap R F
   apply Count.two hl hr (s := early k)
-  · simpa only [Bool.not_not] using side_root R.ref false v (!early k) k
+  · simpa only [Bool.not_not] using! side_root R.ref false v (!early k) k
   · have hs := Hit.gap_read (odd := false) h R
     rw [moving_choice,show (!false) = true by rfl,even_gap_side] at hs
     exact hs

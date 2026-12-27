@@ -45,7 +45,7 @@ def tests (K : RawBox n) (g : ℝ[X]) : Set (RowSpace (n + g.natDegree)) :=
 
 theorem compact (K : RawBox n) (g : ℝ[X]) : IsCompact (tests K g) := by
   apply (isCompact_Icc.prod isCompact_Icc).image
-  simpa only [Function.comp_def, from_vec le_rfl] using
+  simpa only [Function.comp_def, from_vec le_rfl] using!
     (continuous_product n g.natDegree).comp
       ((continuous_const (y := vec g.natDegree g)).prodMk (continuous_id (X := RowSpace n × ℝ)))
 
@@ -72,7 +72,7 @@ theorem compact_pos {a b : ℝ[X]} (ha : a.natDegree = n) (hb : b.natDegree = n)
         rw [closure_Ioo zero_ne_one]
         exact ⟨zero_le_one, le_rfl⟩
       exact (isClosed_le continuous_const hc).closure_subset
-        (closure_mono (fun t ht ↦ (hm t ⟨ht.1.le, ht.2⟩).le) he)
+        (closure_mono (fun t (ht : t ∈ Ioo (0 : ℝ) 1) ↦ (hm t ⟨ht.1.le, ht.2⟩).le) he)
     refine hnn.lt_of_ne fun h ↦ ?_
     unfold F at h
     rw [rowDot_compactRow_one ha.le] at h

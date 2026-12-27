@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.Complex.Polynomial.GaussLucas
+import Mathlib.Analysis.Polynomial.Order
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import Mathlib.Tactic
 
 /-!
 # Hurwitz stability independent of polynomial degree
@@ -31,7 +35,7 @@ theorem hurwitz_derivative {p : ℝ[X]} (hp : IsHurwitz p) (hdeg : 0 < p.natDegr
   let P := p.map (algebraMap ℝ ℂ)
   have hPdeg : 0 < P.natDegree := by simpa [P] using hdeg
   have hPdne : P.derivative ≠ 0 := by
-    have hd := degree_derivative_eq P hPdeg
+    have hd := degree_derivative hPdeg.ne'
     intro he
     simp [he] at hd
   have hconv : Convex ℝ {z : ℂ | z.re < 0} :=
@@ -50,7 +54,7 @@ theorem hurwitz_derivative {p : ℝ[X]} (hp : IsHurwitz p) (hdeg : 0 < p.natDegr
 
 theorem derivative_natDegree_exact {p : ℝ[X]} (hdeg : 0 < p.natDegree) :
     p.derivative.natDegree = p.natDegree - 1 :=
-  natDegree_eq_of_degree_eq_some (degree_derivative_eq p hdeg)
+  natDegree_eq_of_degree_eq_some (degree_derivative hdeg.ne')
 
 theorem derivative_leadingCoeff_pos {p : ℝ[X]} (hlc : 0 < p.leadingCoeff)
     (hdeg : 0 < p.natDegree) : 0 < p.derivative.leadingCoeff := by

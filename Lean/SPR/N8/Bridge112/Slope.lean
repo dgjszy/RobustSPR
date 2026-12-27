@@ -51,7 +51,7 @@ theorem slopeH : HasDerivAt P.H (-(P.M P.w) * P.alpha) P.w := by
   have hm : Rate P.w P.M (0 + -P.right P.β + -P.right P.N) :=
     ((Rate.constant P.g).mul (P.down P.wβ)).mul (P.down P.wn)
   unfold Rate at hm
-  convert hm.mul ((hasDerivAt_id' P.w).const_sub P.η) using 1
+  convert! hm.mul ((hasDerivAt_id' P.w).const_sub P.η) using 1
   unfold alpha
   ring
 

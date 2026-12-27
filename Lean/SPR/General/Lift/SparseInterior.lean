@@ -136,7 +136,7 @@ theorem stationary {a b : ℝ[X]} {w : ℝ} (hb : Segment.value b (axis w) = 0)
     change HasDerivAt (fun t ↦ (Segment.value b (axis t) *
       star (Segment.value a (axis t))).re) _ w
     simp only [reCLM_apply, hB, zero_mul, add_zero] at hRe
-    simpa only [A, B, hval] using hRe
+    simpa only [A, B, hval] using! hRe
   have hmin : IsLocalMin (Segment.pairing a b) w := by
     apply IsMinOn.isLocalMin (s := Set.univ) _ (by simp)
     intro t _
@@ -168,9 +168,9 @@ theorem Inside.strict_mixed (h : K.Inside J) (hs : K.Stable) (hm : K.Mixed)
     rw [eval_map]
     exact Segment.value_ne_zero (hs a ha) (by simp [axis])
   have hM := rootMultiplicity_le_one_of_positive_ratio hbB (by simp [axis]) haA
-    (fun z hh ↦ by simpa only [B, eval_map] using
+    (fun z hh ↦ by simpa only [B, eval_map] using!
       high_interior hs ha hb hd ht (hw _ (h.mem ha)) hh)
-  have hR : B.IsRoot (axis w) := by simpa [IsRoot, B, eval_map] using hzero
+  have hR : B.IsRoot (axis w) := by simpa [IsRoot, B, eval_map] using! hzero
   exact hM.not_gt ((one_lt_rootMultiplicity_iff_isRoot hbB).mpr ⟨hR, hd0⟩)
 
 /-- The mixed parity hypothesis follows in particular from failure. -/

@@ -31,19 +31,21 @@ private theorem low (K : RawBox n) (hn : 1 ≤ n) :
     ∃ r : ℝ, 0 < r ∧ ∀ t, 0 < t → t < r → Region K t 1 := by
   let p := point K (-1) (-1)
   have hp : K.Contains p := point_mem K (by norm_num) (by norm_num)
-  have hz : 0 < (evenAxis p).eval 0 ∧ 0 < (oddAxis p).eval 0 :=
-    ⟨axis_zero hn (by decide : 0 ≤ 1) hp,axis_zero hn (by decide : 1 ≤ 1) hp⟩
+  have hE := axis_zero hn (p := 0) (by decide) hp
+  have hO := axis_zero hn (p := 1) le_rfl hp
+  simp only [axisPoly, ite_true, Nat.one_ne_zero, ite_false] at hE hO
   have ho : IsOpen {t : ℝ | 0 < (evenAxis p).eval t ∧ 0 < (oddAxis p).eval t} :=
-    (isOpen_lt continuous_const (evenAxis p).continuous).inter
-      (isOpen_lt continuous_const (oddAxis p).continuous)
-  obtain ⟨r,hr,hh⟩ := Metric.isOpen_iff.mp ho 0 hz
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) (evenAxis p).continuous).inter
+      (isOpen_lt (continuous_const (y := (0 : ℝ))) (oddAxis p).continuous)
+  obtain ⟨r,hr,hh⟩ := Metric.isOpen_iff.mp ho 0 ⟨hE, hO⟩
   refine ⟨r,hr,fun t ht hu ↦ ?_⟩
-  have hf := hh (show t ∈ Metric.ball (0 : ℝ) r by
+  have hf := @hh t (show t ∈ Metric.ball (0 : ℝ) r by
     simpa [Metric.mem_ball, Real.dist_eq,abs_of_pos ht] using hu)
+  change 0 < (evenAxis p).eval t ∧ 0 < (oddAxis p).eval t at hf
   have h₁ : Pick 1 (-1) := Or.inl ⟨zero_le_one,rfl⟩
   have h₀ : Pick 0 (-1) := Or.inl ⟨le_rfl,rfl⟩
-  exact ⟨(accept_iff hn ht h₁ h₀).mpr (by simpa [p] using hf.1),
-    (accept_iff hn ht h₀ h₁).mpr (by simpa [p] using hf.2)⟩
+  exact ⟨(accept_iff (K := K) hn ht h₁ h₀).mpr (by simpa only [one_mul, zero_mul, add_zero, zero_add, p] using! hf.1),
+    (accept_iff (K := K) hn ht h₀ h₁).mpr (by simpa only [one_mul, zero_mul, add_zero, zero_add, p] using! hf.2)⟩
 
 /-- Any sufficiently small rational step gives n distinct readings. -/
 theorem initial (K : RawBox n) (hn : 1 ≤ n) :

@@ -162,7 +162,7 @@ theorem RawBox.contactRow_error {n i : ℕ} (K : RawBox n) (hs : K.Stable) (hw :
   let f := a'*U v+(B v+v*b')*V v+v*B v*d
   have hF : HasDerivAt F f v := by
     have hh := (ha'.mul hu').add (((hasDerivAt_id v).mul hb').mul hd)
-    convert hh using 1
+    convert! hh using 1
     simp [f, A, B, U, V, hzero]
     ring
   let G (v : ℝ) := laurent n i (pairingCoeff (K.corner i) b) (K.contactScale i*v) /

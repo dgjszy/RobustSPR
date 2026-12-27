@@ -24,7 +24,7 @@ theorem Fits.live (r : p.Fits b) (w : p.Valid) (n : Nat) : Cell.scan n b = false
   induction n generalizing b with
   | zero => exact r.tighten.survive w
   | succ n ih =>
-    rw [Cell.scan]
+    simp only [Cell.scan]
     have ht := r.tighten
     rw [ht.survive w]
     rcases ht.split with h|h <;> simp [ih h]

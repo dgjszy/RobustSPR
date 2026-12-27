@@ -31,7 +31,7 @@ theorem gain_offset (w β r : ℝ) :
     r * gainReadout (J.lastPartial w β) + r ^ 2 * J.quadraticGain β
   unfold quadraticGain curve lastPartial
   rw [← directHermite_image_add_smul, ← directHermite_image_add_smul]
-  congr 2 <;> ring
+  congr! 2 <;> ring
 
 /-- At a stationary positive value, a negative collision value requires
 strictly negative quadratic coefficient. -/
@@ -51,7 +51,7 @@ theorem hasDerivAt_lastGain_of_stationary_shift {β : ℝ → ℝ} {w : ℝ}
     HasDerivAt (fun s ↦ J.lastGain s (β s)) (2 * J.quadraticGain (β w)) w := by
   have value (x j : ℝ) :
       HasDerivAt (fun s ↦ 2 * (s - x) * ((x + β s) * j)) (2 * ((x + β w) * j)) w := by
-    convert (((hasDerivAt_id w).sub_const x).const_mul 2).mul ((hβ.const_add x).mul_const j)
+    convert! (((hasDerivAt_id w).sub_const x).const_mul 2).mul ((hβ.const_add x).mul_const j)
       using 1 <;> simp
   have slope (x j dj : ℝ) :
       HasDerivAt (fun s ↦ 2 * (s - x) * ((x + β s) * dj + j) - 2 * ((x + β s) * j))
@@ -59,10 +59,10 @@ theorem hasDerivAt_lastGain_of_stationary_shift {β : ℝ → ℝ} {w : ℝ}
     have h₁ := (((hasDerivAt_id w).sub_const x).const_mul 2).mul
       (((hβ.const_add x).mul_const dj).add_const j)
     have h₂ := ((hβ.const_add x).mul_const j).const_mul 2
-    convert h₁.sub h₂ using 1 <;> simp
+    convert! h₁.sub h₂ using 1 <;> simp
   have he := hasDerivAt_directHermite_image gainReadout J.a J.b
     (value J.a J.ja) (value J.b J.jb) (slope J.a J.ja J.da) (slope J.b J.jb J.db)
-  convert he using 1
+  convert! he using 1
   change 2 * J.quadraticGain (β w) =
     gainReadout (directHermite J.a J.b _ _ _ _)
   have hzero := directHermite_image_add_smul gainReadout J.a J.b 2 0 0 0 0

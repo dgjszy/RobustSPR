@@ -52,7 +52,7 @@ theorem weighted (ha : 0 < a) (hw : y ^ 2 ≤ a * ((y + H) * (y + G))) :
     have hl : (Z - y) * y ≤ a * arc Z H G y := by
       unfold arc
       field_simp
-      linarith only [mul_le_mul_of_nonneg_left hw (sub_pos.mpr hz).le]
+      linarith only [hw]
     apply le_of_mul_le_mul_left _ hy
     linarith only [mul_le_mul_of_nonneg_right hl (sub_nonneg.mpr he.le),
       mul_lt_mul_of_pos_left ht ha]

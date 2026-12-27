@@ -43,7 +43,7 @@ private theorem derivative_orthogonal_of_weak {a b : ℝ[X]} {w : ℝ}
     change HasDerivAt (fun t ↦ (Segment.value b (axis t) *
       star (Segment.value a (axis t))).re) _ w
     simp only [reCLM_apply, hB, zero_mul, add_zero] at hRe
-    simpa only [A, B, hval] using hRe
+    simpa only [A, B, hval] using! hRe
   have hmin : IsLocalMin (Segment.pairing a b) w := by
     apply IsMinOn.isLocalMin (s := Set.univ) _ (by simp)
     intro t _
@@ -159,9 +159,9 @@ theorem weak_value_axis_ne_zero {n : ℕ} {K : Box n} (hs : K.Stable)
     exact Segment.value_ne_zero (hs a ha) (by simp [axis])
   have hM := rootMultiplicity_le_one_of_positive_ratio hbB (by simp [axis]) haA
     (fun z hz ↦ by
-      simpa only [B, eval_map] using
+      simpa only [B, eval_map] using!
         weak_ratio_interior ha.1 ha.2.1 (hs a ha) hdb hb (hweak a ha) hz)
-  have hR : B.IsRoot (axis w) := by simpa [IsRoot, B, eval_map] using hzero
+  have hR : B.IsRoot (axis w) := by simpa [IsRoot, B, eval_map] using! hzero
   exact hM.not_gt ((one_lt_rootMultiplicity_iff_isRoot hbB).mpr ⟨hR, hd⟩)
 
 /-- All zeros of a proper nonzero weak numerator lie in the open left
@@ -184,7 +184,7 @@ theorem weak_factor_hurwitz {n : ℕ} {K : Box n} (hs : K.Stable)
     rw [eval_map]
     exact Segment.value_ne_zero (hs a ha) (by simp)
   have hmult := rootMultiplicity_le_one_of_positive_ratio hbB (by simp : (0 : ℂ).re = 0)
-    haA (fun z hz ↦ by simpa only [B, eval_map] using hright hz)
+    haA (fun z hz ↦ by simpa only [B, eval_map] using! hright hz)
   let e := b.rootMultiplicity 0
   have he₁ : e ≤ 1 := by
     have hmap := Polynomial.eq_rootMultiplicity_map (p := b) (f := Complex.ofRealHom)
@@ -215,7 +215,7 @@ theorem weak_factor_hurwitz {n : ℕ} {K : Box n} (hs : K.Stable)
   have hz₀ : z = 0 := Complex.ext (by simpa) (by simpa)
   have hd0 : d.eval 0 = 0 := by
     have h : (d.map Complex.ofRealHom).eval 0 = 0 := by
-      simpa only [eval_map, hz₀] using hzd
+      simpa only [eval_map, hz₀] using! hzd
     rw [eval_zero_map] at h
     exact ofReal_injective (h.trans Complex.ofReal_zero.symm)
   exact hd (dvd_iff_isRoot.mpr hd0)

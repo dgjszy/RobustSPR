@@ -24,7 +24,7 @@ theorem at_joint (he : C.j = C.ν) : HasDerivAt C.surplus 0 C.j := by
     ring
   have hd : DifferentiableAt ℝ G C.j := by unfold G; fun_prop
   rw [eq]
-  simpa using hd.hasDerivAt.mul (((hasDerivAt_id' C.j).const_sub C.j).pow 2)
+  simpa using! hd.hasDerivAt.mul (((hasDerivAt_id' C.j).const_sub C.j).pow 2)
 
 theorem rise_j {L : Twin.Pair} (h : C.Fact L) :
     HasDerivAt (C.tiltPrice L) (2*((L.m-C.r)*(C.j-C.r)-L.val C.r)/(C.j-C.r)^3) C.j ∧
@@ -32,7 +32,7 @@ theorem rise_j {L : Twin.Pair} (h : C.Fact L) :
   have hj := sub_pos.mpr C.rj
   have hb := C.over_mean h
   refine ⟨?_, by have := sub_pos.mpr hb; positivity⟩
-  convert (L.deriv C.j).div
+  convert! (L.deriv C.j).div
     (((hasDerivAt_id' C.j).sub_const C.r).pow 2) (sq_pos_of_pos hj).ne' using 1
   simp only [Pi.pow_apply,Twin.Pair.val,Twin.quad]
   field_simp

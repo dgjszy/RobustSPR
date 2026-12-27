@@ -32,7 +32,7 @@ theorem regular (hs : Sheet p 9) (ha : 0 < a) (hab : a < b) (hbc : b < c)
     exact hd'
   obtain ⟨q,hq,ht⟩ := Sheet.divide (m := 1) hs hm.injective hp hz
   have he : p = (quad a b c d) ^ 2 * q := by
-    simpa only [quad,nodeProduct,Fin.prod_univ_four] using hq
+    simpa only [quad,nodeProduct,Fin.prod_univ_four] using! hq
   refine ⟨q,he,ht.degree,?_⟩
   have hh := (Quintic.Terms.four a b c d).degree
   change (quad a b c d).natDegree ≤ 4 at hh

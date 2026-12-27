@@ -77,8 +77,9 @@ private def preconditioner : Matrix (Fin 11) (Fin 11) ℚ :=
 
 private theorem reference_left_inverse (i j : Fin 11) :
     (preconditioner * system reference) i j = (1 : Matrix (Fin 11) (Fin 11) ℚ) i j := by
-  revert i j
-  decide +kernel
+  have he : preconditioner * system reference = (1 : Matrix (Fin 11) (Fin 11) ℚ) := by
+    decide +kernel
+  rw [he]
 
 private theorem reference_rhs (i : Fin 11) :
     (system reference *ᵥ (fun _ ↦ 1)) i = -reference 3 i := by

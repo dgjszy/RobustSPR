@@ -57,8 +57,8 @@ private theorem distinct {J : RawBox n} (hu : u ≠ 0) (h₀ : u.1 0 = 0)
   have he : c = 1 := mul_right_cancel₀ (K.positive 0).ne' (by rw [one_mul,hj₀])
   have he' : ends J = ends K := by
     subst c
-    exact Prod.ext (funext fun i ↦ by simpa using (h i).1)
-      (funext fun i ↦ by simpa using (h i).2)
+    exact Prod.ext (funext fun i ↦ by simpa using! (h i).1)
+      (funext fun i ↦ by simpa using! (h i).2)
   rw [he'] at hj
   exact hu ((smul_eq_zero.mp (add_eq_left.mp hj.symm)).resolve_left hr.ne')
 

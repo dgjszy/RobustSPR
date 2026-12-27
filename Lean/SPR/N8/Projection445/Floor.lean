@@ -31,7 +31,6 @@ theorem lowerV (h : P.G.N < P.G.y) :
     P.V * P.G.s * P.G.J := by
   apply le_of_mul_le_mul_right _ P.G.kp
   have hh := congrArg (fun x => x * P.G.s) P.mass
-  dsimp only at hh
   rw [mul_assoc _ _ P.n, mul_right_comm (_/_ * _ * _ * _) _ P.G.s] at hh
   have hs := P.G.sp
   have hv := P.Vp

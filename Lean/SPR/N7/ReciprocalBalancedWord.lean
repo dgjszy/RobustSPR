@@ -197,7 +197,7 @@ theorem reciprocal_balanced_word_impossible {K : Box 7} (hs : K.Stable) (hf : ¬
   have hU₀ : 0 < U.eval 0 := by
     change 0 < (evenAxis N).eval 0
     rw [hEe, eval_mul, eval_C, sourceTriple_eval]
-    simpa only [sub_zero] using mul_pos hEs (mul_pos (mul_pos (E.even_pos 0) (E.even_pos 1)) (E.even_pos 2))
+    simpa only [sub_zero] using! mul_pos hEs (mul_pos (mul_pos (E.even_pos 0) (E.even_pos 1)) (E.even_pos 2))
   have hUk : 0 < U.eval (F.odd 1) := by
     rw [← hEOdd]
     exact middle_odd_eval_even_pos E hEs hEe

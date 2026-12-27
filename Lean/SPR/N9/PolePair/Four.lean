@@ -43,7 +43,6 @@ theorem four (r s : ℝ) (ha : a < u) (hb : b < v) (hu : u < v)
   obtain ⟨D,hD⟩ := Atom.grouped r s ha hb hu hk hh pz pe (mul_pos (mul_pos hc h₂) h₄)
   refine ⟨![A,B,C,D],(((hA.plus hB).plus hC).plus hD).change ?_ ?_ ?_ ?_⟩
   · intro t ht _ _
-    dsimp only
     rw [split ((ht.trans hh).trans hj) hl hz,split ((ht.trans hh).trans hN) hn he]
     simp only [div_eq_mul_inv,mul_inv]
     ring

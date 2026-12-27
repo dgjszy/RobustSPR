@@ -44,7 +44,6 @@ theorem Valid.compare {t b m n : ℝ} (ht : A.t ≤ t) (hb : A.B ≤ b)
   have he : b*m*(t*n+A.D*m) < (t-A.θ)*(b*n-2*m)*n := by
     linarith only [hl,hr,mul_lt_mul_of_pos_right h₁ (sq_pos_of_pos hn)]
   have hq := congrArg (fun x => x*(b*n-2*m)*n) A.θr
-  dsimp only at hq
   linarith only [mul_lt_mul_of_pos_right he A.rp,hq]
 
 /-- The polynomial is checked on the closed boundary D=0 as well. -/

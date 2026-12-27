@@ -106,9 +106,7 @@ lemma support_polyList_subset (ts : List Term) :
       · have hm' : m = t.exp := by
           by_cases hz : t.coeff = 0
           · simp [termPoly, hz] at ht
-          · have htm : t.exp = m := by
-              simpa [termPoly, hz] using ht
-            exact htm.symm
+          · simpa [termPoly, hz] using ht
         subst m
         simp
       · simpa using Finset.mem_insert_of_mem (ih hts)

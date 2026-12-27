@@ -19,7 +19,7 @@ polynomial whose individual coefficients are smaller than the base. -/
 theorem intPolynomial_zero_of_bounded_value {B : ℤ} (hB : 0 < B) (p : ℤ[X])
     (hc : ∀ i, |p.coeff i| < B) (he : p.eval B = 0) : p = 0 := by
   induction hn : p.natDegree using Nat.strong_induction_on generalizing p with
-  | h n ih =>
+  | ind n ih =>
     have hstep := congrArg (eval B) (X_mul_divX_add p)
     rw [eval_add, eval_mul, eval_X, eval_C, he] at hstep
     have hd : B ∣ p.coeff 0 := ⟨-p.divX.eval B, by linarith only [hstep]⟩

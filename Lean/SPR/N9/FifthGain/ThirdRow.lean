@@ -62,7 +62,6 @@ theorem third_value :
   have hl := sub_pos.mpr (ul M)
   have hκ := (E M).κp
   have he := congrArg (fun x : ℝ => x * bill M (u M) * (l M - u M)) (cancel_fee M)
-  dsimp only at he
   have hs : commonFee M (u M) * (pe M * (E M).κ * (N M - u M) * (w M 7 - u M)) *
       bill M (u M) * (l M - u M) =
     pe M * paid M (u M) * (h M - u M) * (E M).μ * (γ M - u M) *

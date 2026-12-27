@@ -30,7 +30,6 @@ theorem reduced_third (hn : -(e - 1) * M.chart.H ≤ M.n) :
     (c.F * c.H) ^ 2 <
       2 * (c.F + e * c.H + c.A + c.P) * (4 + 6 * c.H) + (M.sheet₁ Polynomial.X 1).coeff 3 := by
   have h := congrArg (fun P : Polynomial ℝ ↦ P.coeff 3) M.forward
-  dsimp only at h
   rw [Polynomial.coeff_sub] at h
   have ha := mul_lt_mul_of_pos_left M.absorb
     (show 0 < 2*M.chart.g+M.β by

@@ -73,13 +73,13 @@ theorem hi_eval (t : ℝ) :
     (D.P true).eval t = (D.P true).coeff 4 *
       ((t-D.w 2)*(t-D.w 4)*(t-D.w 6)*(t-D.w 8)) := by
   have he := congrArg (eval t) (factor h.hi_order.injective h.hi h.hi_roots)
-  simpa only [eval_mul,eval_C,eval_nodeProduct,Fin.prod_univ_four] using he
+  simpa only [eval_mul,eval_C,eval_nodeProduct,Fin.prod_univ_four] using! he
 
 theorem lo_factor :
     D.P false = C ((D.P false).coeff 3) *
       ((X - C (D.w 3)) * (X - C (D.w 5)) * (X - C (D.w 7))) := by
   have he := factor h.lo_order.injective h.lo h.lo_roots
-  simpa only [nodeProduct,Fin.prod_univ_three] using he
+  simpa only [nodeProduct,Fin.prod_univ_three] using! he
 
 theorem lead_eq (u v : Bool) :
     (D.Q u v).coeff 8 = (D.P true).coeff 4 * (D.A true v).coeff 4 := by

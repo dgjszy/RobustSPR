@@ -26,7 +26,7 @@ theorem corrected_degree {a : ℝ[X]} (hm : a.Monic) (hn : 1 ≤ a.natDegree)
       (by simp)
   have hc : (corrected a gain).coeff n=1-gain*a.coeff (n-1) := by
     have he : n=(n-1)+1 := by dsimp [n]; omega
-    simp only [corrected,coeff_sub,coeff_smul,smul_eq_mul]
+    simp only [corrected,coeff_sub,AddMonoidAlgebra.coeff_smul_apply,smul_eq_mul]
     rw [show (X^a.natDegree : ℝ[X]).coeff n=1 by simp [n]]
     rw [he,coeff_X_mul,a.eraseLead_coeff_of_ne (n-1) (by dsimp [n]; omega)]
     congr 2 <;> omega
@@ -101,7 +101,6 @@ theorem endpoint_improper_perturbation {a c : ℝ[X]} (ha : IsHurwitz a) (hm : a
         Segment.value a (I*(ω:ℂ))).re := by
     simp [Segment.value,smul_eq_C_mul,add_div,mul_div_assoc,Complex.mul_re,Complex.mul_im]
   rw [heval,hdir]
-  simp only [f,g] at hh
   have hnum : 0 < (Segment.value c (I*(ω:ℂ))/Segment.value a (I*(ω:ℂ))).re+
       ε*(Segment.value (corrected a gain) (I*(ω:ℂ))/Segment.value a (I*(ω:ℂ))).re := by
     apply (div_pos_iff_of_pos_right hL).mp

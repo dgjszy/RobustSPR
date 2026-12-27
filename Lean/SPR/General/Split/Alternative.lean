@@ -107,7 +107,7 @@ private theorem of_prices (ht : ∀ i, 0 < G.t i)
     have hv := hh _ ⟨X, y, hx, rfl⟩
     rw [Fintype.sum_sum_type] at hv
     simpa only [out, Sum.elim_inl, Sum.elim_inr, mul_neg, Finset.sum_neg_distrib, neg_add_eq_sub]
-      using hv
+      using! hv
   refine ⟨D, fun a ↦ hd _, fun j ↦ hd _, ?_, ?_, ?_⟩
   · obtain ⟨a | j, h⟩ := hne
     · exact Or.inl ⟨a, h⟩

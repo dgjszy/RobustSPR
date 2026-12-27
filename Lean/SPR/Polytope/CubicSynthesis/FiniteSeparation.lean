@@ -91,8 +91,8 @@ theorem indexed_finite_separation {ι : Type*} [Fintype ι]
     Subtype.val_injective W V hout hval
   have hroweq := Fintype.sum_of_injective (Subtype.val : J → ι)
     Subtype.val_injective (fun i => W i • r i) (fun i => V i • row i)
-    (fun i hi => by dsimp only; rw [hout i hi,zero_smul])
-    (fun i => by dsimp only; rw [hval i])
+    (fun i hi => by rw [hout i hi,zero_smul])
+    (fun i => by rw [hval i])
   refine ⟨V,hV,fun i hi => by simp [V,hi],?_,?_⟩
   · exact hsumeq.symm.trans hsum
   · exact hroweq.symm.trans hrow

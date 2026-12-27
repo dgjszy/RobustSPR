@@ -1,3 +1,4 @@
+import Mathlib.Topology.Algebra.Module.Cardinality
 import SPR.Polytope.Common.BoundaryDivisibility
 import SPR.Segment.FrequencyIdentities
 

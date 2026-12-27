@@ -93,7 +93,7 @@ theorem hasDerivAt_curve (L : ℝ[X] →ₗ[ℝ] ℝ) {β : ℝ → ℝ} {w d : 
   have hvalue (x j : ℝ) :
       HasDerivAt (fun s : ℝ ↦ (s - x) ^ 2 * ((x + β s) * j))
         (2 * (w - x) * ((x + β w) * j) + d * ((w - x) ^ 2 * j)) w := by
-    convert (((hasDerivAt_id w).sub_const x).pow 2).mul ((hβ.const_add x).mul_const j)
+    convert! (((hasDerivAt_id w).sub_const x).pow 2).mul ((hβ.const_add x).mul_const j)
       using 1 <;> simp <;> ring
   have hslope (x j dj : ℝ) :
       HasDerivAt
@@ -105,10 +105,10 @@ theorem hasDerivAt_curve (L : ℝ[X] →ₗ[ℝ] ℝ) {β : ℝ → ℝ} {w d : 
       (((hβ.const_add x).mul_const dj).add_const j)
     have h₁ := (((hasDerivAt_id w).sub_const x).const_mul 2).mul
       ((hβ.const_add x).mul_const j)
-    convert h₀.sub h₁ using 1 <;> simp <;> ring
+    convert! h₀.sub h₁ using 1 <;> simp <;> ring
   have h := hasDerivAt_directHermite_image L J.a J.b
     (hvalue J.a J.ja) (hvalue J.b J.jb) (hslope J.a J.ja J.da) (hslope J.b J.jb J.db)
-  convert h using 1
+  convert! h using 1
   rw [directHermite_image_add_smul]
   rfl
 

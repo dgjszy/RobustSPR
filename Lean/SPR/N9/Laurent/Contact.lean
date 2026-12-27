@@ -54,7 +54,7 @@ variable (F : Frame)
 theorem slope_shift :
     Middle.slope F.E F.A.m = Middle.slope F.B.E F.B.m := by
   have he : F.A.m - F.I.ρ = F.B.m := add_sub_cancel_right _ _
-  have h := (F.B.E.hasDerivAt (F.A.m - F.I.ρ)).scomp F.A.m
+  have h := (F.B.E.hasDerivAt (F.A.m - F.I.ρ)).scomp (h := fun t ↦ t - F.I.ρ) F.A.m
     ((hasDerivAt_id' F.A.m).sub_const F.I.ρ)
   have hd : F.E.derivative.eval F.A.m = F.B.E.derivative.eval F.B.m := by
     apply (F.E.hasDerivAt F.A.m).unique

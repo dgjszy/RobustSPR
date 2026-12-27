@@ -28,10 +28,10 @@ def times (F G : Jet) : Jet where
 
 theorem At.times (a : F.At t) (b : G.At t) : (F.times G).At t := by
   refine ⟨a.first.mul b.first,?_,?_⟩
-  · convert (a.second.mul b.first).add (a.first.mul b.second) using 1
+  · convert! (a.second.mul b.first).add (a.first.mul b.second) using 1
     simp only [Jet.times]
     ring
-  convert ((a.third.mul b.first).add ((a.second.const_mul 2).mul b.second)).add
+  convert! ((a.third.mul b.first).add ((a.second.const_mul 2).mul b.second)).add
     (a.first.mul b.third) using 1
   simp only [Jet.times]
   ring
@@ -58,17 +58,17 @@ def double (p : ℝ) : Jet where
 
 theorem double_at {p : ℝ} (hp : t < p) : (double p).At t := by
   have h : HasDerivAt (inv p) (inv p t ^ 2) t := by
-    convert ((hasDerivAt_id' t).const_sub p).inv (sub_pos.mpr hp).ne' using 1
+    convert! ((hasDerivAt_id' t).const_sub p).inv (sub_pos.mpr hp).ne' using 1
     · ext z; simp [inv]
     simp [inv]
   constructor
-  · convert h.pow 2 using 1
+  · convert! h.pow 2 using 1
     simp only [double]
     ring
-  · convert (h.pow 3).const_mul 2 using 1
+  · convert! (h.pow 3).const_mul 2 using 1
     simp only [double]
     ring
-  convert (h.pow 4).const_mul 6 using 1
+  convert! (h.pow 4).const_mul 6 using 1
   simp only [double]
   ring
 

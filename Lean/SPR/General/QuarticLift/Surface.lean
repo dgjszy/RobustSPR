@@ -31,7 +31,8 @@ theorem surface_continuous (x : RowSpace (m + 4)) (R P : ℝ) :
       (continuous_fst.comp continuous_snd)).prodMk continuous_fst)
   have hd : Continuous (fun y : ℂ × (RowSpace (m + 1) × ℝ) ↦
       back (rest (rest (rest (rest x)))) y.1) :=
-    continuous_back.comp (continuous_const.prodMk continuous_fst)
+    continuous_back.comp (f := fun y : ℂ × (RowSpace (m + 1) × ℝ) ↦
+      (rest (rest (rest (rest x))), y.1)) (continuous_const.prodMk continuous_fst)
   simp only [surface, plane]
   fun_prop
 

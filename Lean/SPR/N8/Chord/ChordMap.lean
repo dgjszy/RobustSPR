@@ -24,7 +24,6 @@ theorem identity (x y : ℝ) (h : x + y ≠ 0) :
   let t := (P.a*x+P.b*y)/(x+y)
   have he : (x+y)*t = P.a*x+P.b*y := mul_div_cancel₀ _ h
   have hh := congrArg ((x+y)^8 * ·) (P.identity t)
-  dsimp only at hh
   rw [mul_add,D.lower_value he,D.upper_value he,P.width_value' h he] at hh
   apply mul_left_cancel₀ P.Sa.ne'
   rw [← mul_assoc,mul_sub,scale,mul_div_cancel₀ _ P.Sa.ne']

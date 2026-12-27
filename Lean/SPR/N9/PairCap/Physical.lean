@@ -37,7 +37,7 @@ theorem test (hm : D.mass ≤ K) (hk : K ≤ F.headFloor) : D.PairTest K := by
   have he := PairCap.coupled (sub_pos.mpr F.tv) (sub_lt_sub_right F.vd D.τ)
     (sub_lt_sub_right (D.dx.trans (D.xβ.trans D.βh)) D.τ)
     (sub_lt_sub_right (D.dx.trans (D.xβ.trans D.βk)) D.τ)
-    ((div_le_one hp).mpr hm) (by simpa only [sub_sub_sub_cancel_right] using hn)
+    ((div_le_one hp).mpr hm) (by simpa only [sub_sub_sub_cancel_right] using! hn)
   simpa only [PairTest, sub_sub_sub_cancel_right] using he
 
 theorem limit (hm : D.mass ≤ K) (hk : K ≤ F.headFloor) (he : D.k ≤ D.h) :
@@ -46,7 +46,7 @@ theorem limit (hm : D.mass ≤ K) (hk : K ≤ F.headFloor) (he : D.k ≤ D.h) :
   apply PairCap.smaller (sub_pos.mpr F.tv) (sub_lt_sub_right F.vd D.τ)
     (sub_lt_sub_right (D.dx.trans (D.xβ.trans D.βk)) D.τ)
     (sub_le_sub_right he D.τ) ((div_le_one hp).mpr hm)
-  simpa only [sub_sub_sub_cancel_right] using h.normalized hp hk
+  simpa only [sub_sub_sub_cancel_right] using! h.normalized hp hk
 
 end Retained
 end

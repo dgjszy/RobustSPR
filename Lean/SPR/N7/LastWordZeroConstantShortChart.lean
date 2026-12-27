@@ -48,7 +48,7 @@ theorem LastWordZeroConstantFactor.flat_short_fee {p : Fin 3 → ℝ} {x : Fin 7
   have hu₁₂ : u 1 < u 2 := lastWordCayleyCoordinate_strictMono 0
     (hf (hp₀.trans (hp (by decide : (0 : Fin 3) < 1))) (hp (by decide)))
   have hr (i : Fin 3) : q i = u i - (u i)⁻¹ := by
-    simpa only [lastWordCayleyFrequency, zero_add] using
+    simpa only [lastWordCayleyFrequency, zero_add] using!
       (lastWordCayleyFrequency_coordinate 0 (q i)).symm
   have hx' : StrictMono t := fun i _ hij ↦ hf (hx₀.trans_le (hx.monotone (Fin.zero_le i))) (hx hij)
   have hps' : q 0 < t 0 := hf hp₀ hps

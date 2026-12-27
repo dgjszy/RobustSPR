@@ -92,7 +92,7 @@ theorem LowerCertificate.next {d : ℕ} (hd : 2 ≤ d) (D : LowerCertificate d) 
   let μ (x : ℝ) := c / φ x 0
   have hφ0 : φ 0 0 = δ := by simp [hφzero]
   have hμ : ContinuousAt μ 0 :=
-    continuous_const.continuousAt.div (hφ 0).continuousAt (hφ0 ▸ hδ.ne')
+    continuous_const.continuousAt.div₀ (hφ 0).continuousAt (hφ0.trans_ne hδ.ne')
   let target (x : ℝ) (j : Fin (d + 2)) := if j = 0 then 0 else -μ x * φ x j
   have hTarget0 : target 0 = 0 := by
     funext j
@@ -102,7 +102,7 @@ theorem LowerCertificate.next {d : ℕ} (hd : 2 ≤ d) (D : LowerCertificate d) 
     intro j
     by_cases hj : j = 0
     · simpa [target, hj] using (continuousAt_const (y := (0 : ℝ)) (x := (0 : ℝ)))
-    · simpa [target, hj] using (hμ.mul (hφ j).continuousAt).neg
+    · simpa [target, hj] using! (hμ.mul (hφ j).continuousAt).neg
   let dv (x : ℝ) (i : Fin (d + 2)) := correction z β (target x) i
   have hdv0 (i : Fin (d + 2)) : dv 0 i = 0 := by
     simp [dv, hTarget0, correction_zero]

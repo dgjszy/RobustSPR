@@ -17,6 +17,8 @@ open Polynomial SPR.General
 
 noncomputable section
 
+-- Keep the polynomial opaque while Lean checks the dependent fields.
+attribute [local irreducible] WideBoxes.polynomial in
 /-- Full witness of a failed stable box, with its own two cuts and actual contacts. -/
 structure Witness (K : Box 8) where
   stable : K.Stable

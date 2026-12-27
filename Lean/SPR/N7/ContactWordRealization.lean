@@ -124,7 +124,6 @@ theorem height_sign_alternates {k : PhaseWordKind} {h : Fin k.rows → ℝ} {τ 
   have hup := congrArg (fun n : ℕ ↦ (-1 : ℝ) ^ n)
     (show 7 - (k.offset + (i : ℕ)) + (i : ℕ) = 7 - k.offset by omega)
   rw [hidx] at hi
-  dsimp only at hup
   rw [pow_add] at hup
   by_cases he : (i : ℕ) % 2 = 0
   · rw [neg_one_pow_eq_pow_mod_two (i : ℕ), he, pow_zero, mul_one] at hup

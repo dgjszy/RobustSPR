@@ -15,8 +15,7 @@ private theorem arc_margin (hy : 0 < y) (hz : y < Z) (hh : 0 < H) (hg : 0 < G) :
     (2 * y + H + G) * (Z - y) < 4 * arc Z H G y := by
   unfold arc
   field_simp
-  linarith only [mul_pos (sub_pos.mpr hz)
-    (show 0 < 2 * y ^ 2 + 3 * H * y + 3 * G * y + 4 * H * G by positivity)]
+  linarith only [show 0 < 2 * y ^ 2 + 3 * H * y + 3 * G * y + 4 * H * G by positivity]
 
 private theorem positive_defect (hx : 0 < x) (h : x < y) (hz : y < Z)
     (hh : 0 < H) (hg : 0 < G) (b : Bend Z H G x y) (he : x * y ^ 2 < Z * H * G) :

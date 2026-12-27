@@ -17,18 +17,18 @@ def highEnd : Fin 16 → ℝ := ![C.gate.z₀,C.b,C.gate.e₀,C.ξ,C.u,C.v,C.i,C
 theorem separate (i : Fin 15) : C.highEnd i.castSucc ≤ C.lowEnd i.succ := by
   fin_cases i
   · exact C.gate.zs
-  · exact le_rfl
+  · exact le_refl C.b
   · exact C.gate.es
   · exact (C.ξπ).le
-  · exact le_rfl
-  · exact le_rfl
+  · exact le_refl C.u
+  · exact le_refl C.v
   · exact (C.iK).le
-  · exact le_rfl
-  · exact le_rfl
+  · exact le_refl C.f
+  · exact le_refl C.g
   · exact (C.BY).le
   · exact (C.γL).le
-  · exact le_rfl
-  · exact le_rfl
+  · exact le_refl C.w
+  · exact le_refl C.p
   · exact (C.Nδ).le
   · exact (C.ql.trans (C.lz.trans C.ze)).le
 

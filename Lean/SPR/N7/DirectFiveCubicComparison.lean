@@ -58,12 +58,12 @@ theorem direct_four_point_cubic_comparison {P D₁ D₂ D₃ : ℝ → ℝ} {m :
   have hQ (t : ℝ) : Q t = (a - t) * (b - t) * (c - t) := by unfold Q; ring
   have hQ₁ (t : ℝ) : HasDerivAt Q (Q₁ t) t := by
     unfold Q Q₁
-    convert (((((hasDerivAt_id t).const_mul (a * b + a * c + b * c)).const_sub
+    convert! (((((hasDerivAt_id t).const_mul (a * b + a * c + b * c)).const_sub
       (a * b * c)).add (((hasDerivAt_id t).pow 2).const_mul (a + b + c))).sub
       ((hasDerivAt_id t).pow 3)) using 1 <;> simp <;> ring
   have hQ₂ (t : ℝ) : HasDerivAt Q₁ (Q₂ t) t := by
     unfold Q₁ Q₂
-    convert ((((hasDerivAt_id t).const_mul (2 * (a + b + c))).const_add
+    convert! ((((hasDerivAt_id t).const_mul (2 * (a + b + c))).const_add
       (-(a * b + a * c + b * c))).sub (((hasDerivAt_id t).pow 2).const_mul 3))
       using 1 <;> simp <;> ring
   have hQ₃ (t : ℝ) : HasDerivAt Q₂ (-6) t := by

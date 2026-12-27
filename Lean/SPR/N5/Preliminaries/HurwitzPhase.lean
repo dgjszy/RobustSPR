@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import SPR.N5.Preliminaries.HurwitzCoefficients
 
 /-! A continuous increasing phase, with root multiplicities retained.
@@ -146,12 +147,12 @@ theorem frequencyValue_phase {a : Poly5} (ha : IsHurwitz a.toPoly) (ω : ℝ) :
 theorem frequencyValue_phase_re {a : Poly5} (ha : IsHurwitz a.toPoly) (ω : ℝ) :
     evenPart a (ω ^ 2) = rootAmplitude a ω * Real.cos (rootPhase a ω) := by
   have h := congrArg Complex.re (frequencyValue_phase ha ω)
-  simpa [frequencyValue_re, Complex.exp_mul_I] using h
+  simpa [frequencyValue_re, Complex.exp_mul_I, Complex.cos_ofReal_re] using h
 
 theorem frequencyValue_phase_im {a : Poly5} (ha : IsHurwitz a.toPoly) (ω : ℝ) :
     ω * oddPart a (ω ^ 2) = rootAmplitude a ω * Real.sin (rootPhase a ω) := by
   have h := congrArg Complex.im (frequencyValue_phase ha ω)
-  simpa [frequencyValue_im, Complex.exp_mul_I] using h
+  simpa [frequencyValue_im, Complex.exp_mul_I, Complex.sin_ofReal_re] using h
 
 end
 end SPR.N5.Direct

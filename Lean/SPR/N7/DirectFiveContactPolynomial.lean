@@ -47,7 +47,7 @@ theorem fiveContactPolynomial_shape (u v w a b : ℝ) :
     apply natDegree_le_iff_coeff_eq_zero.mpr
     intro n hn
     have h0 : n ≠ 0 := by omega
-    have h1 : 1 ≠ n := by omega
+    have h1 : n ≠ 1 := by omega
     have h2 : n ≠ 2 := by omega
     have h3 : n ≠ 3 := by omega
     have h4 : n ≠ 4 := by omega

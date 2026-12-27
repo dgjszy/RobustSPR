@@ -52,7 +52,7 @@ theorem fixed_open (hs : K.Stable) (f : ℝ[X]) : IsOpen {r | 0 < r ∧ Works K 
     (continuous_linear.prodMk continuous_const)
   apply isOpen_iff_forall_mem_open.mpr
   rintro r ⟨hr, hw⟩
-  refine ⟨_, ?_, isOpen_Ioi.inter ((FixedFactor.open_good n 1).preimage hc),
+  refine ⟨_, ?_, (isOpen_Ioi (a := (0 : ℝ))).inter ((FixedFactor.open_good n 1).preimage hc),
     hr, (good_iff hs hr hw.1).mp hw⟩
   exact fun s h ↦ ⟨h.1, (good_iff hs h.1 hw.1).mpr h.2⟩
 
@@ -60,7 +60,7 @@ theorem open_domain (hs : K.Stable) : IsOpen (domain K) := by
   apply isOpen_iff_forall_mem_open.mpr
   rintro r ⟨hr, hw⟩
   obtain ⟨g, hg⟩ := linear_iff.mp hw
-  exact ⟨_, fun _ h ↦ ⟨h.1, linear_iff.mpr ⟨g, h.2⟩⟩, fixed_open hs g, hr, hg⟩
+  exact ⟨{r | 0 < r ∧ Works K r g}, fun _ h ↦ ⟨h.1, linear_iff.mpr ⟨g, h.2⟩⟩, fixed_open hs g, hr, hg⟩
 
 /-- The orientation σ = 1 selects positive residues, σ = -1 negative ones. -/
 def side (K : RawBox n) (σ : ℝ) : Set ℝ :=
@@ -69,9 +69,11 @@ def side (K : RawBox n) (σ : ℝ) : Set ℝ :=
 theorem open_side (hs : K.Stable) (σ : ℝ) : IsOpen (side K σ) := by
   apply isOpen_iff_forall_mem_open.mpr
   rintro r ⟨hr, f, hf, hp⟩
-  exact ⟨_, fun _ h ↦ ⟨h.1.1, f, h.1.2, h.2⟩, (fixed_open hs f).inter
-    (isOpen_lt continuous_const (continuous_const.mul (f.continuous.comp continuous_neg))),
+  refine ⟨_, ?_, (fixed_open hs f).inter
+    (isOpen_lt (continuous_const (y := (0 : ℝ)))
+      ((continuous_const (y := σ)).mul (f.continuous.comp continuous_neg))),
     ⟨hr, hf⟩, hp⟩
+  exact fun _ h ↦ ⟨h.1.1, f, h.1.2, h.2⟩
 
 theorem orientation (hs : K.Stable) (hk : ¬ K.Solved) :
     (∀ r : ℝ, 0 < r → ∀ f, Works K r f → 0 < f.eval (-r)) ∨

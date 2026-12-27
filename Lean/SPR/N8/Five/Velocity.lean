@@ -22,7 +22,7 @@ open Filter Topology
 theorem simple (t : ℝ) : HasDerivAt I.Aend I.ζ t := by
   have h : HasDerivAt (fun z => z-I.Ω) 1 t :=
     (hasDerivAt_sub_const_iff _).mpr (hasDerivAt_id' t)
-  simpa only [mul_one] using h.const_mul I.ζ
+  simpa only [mul_one] using! h.const_mul I.ζ
 
 theorem speed (hm : 0 < B.H.eval B.m) :
     ∃ d, HasDerivAt I.Zend d B.m ∧ I.Zend B.m * d < I.Aend B.p * I.ζ := by

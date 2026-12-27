@@ -71,7 +71,7 @@ theorem order_ge_three {n : ℕ} (hn : 3 ≤ n) (c : ℝ[X]) (hc : c.Monic)
       change (Pe+Po).coeff (2*0) = _
       change _ = (assemble (Pe+Po) (Qe+Qo)).coeff (2*0)
       rw [coeff_assemble_even,pow_zero,one_mul]
-    simpa [hB0] using mul_pos hzero hA0
+    simpa only [hB0, Nat.zero_mul, mul_zero, pow_zero, one_mul] using! mul_pos hzero hA0
   let x := w^2
   have hx : 0 < x := sq_pos_of_ne_zero hw
   have hb' := hbound hc hd hn hs h hx

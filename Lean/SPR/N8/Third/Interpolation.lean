@@ -80,7 +80,7 @@ theorem three (h : a < b) (h' : b < u) (f : ℝ → ℝ) :
     Lagrange.eval_interpolate_at_node (f ∘ x) hm.injective.injOn (Finset.mem_univ i)
   have hd : T.natDegree ≤ 2 := by
     apply natDegree_le_iff_degree_le.mpr
-    simpa using Lagrange.degree_interpolate_le (s := Finset.univ) (r := f ∘ x)
+    simpa [T] using Lagrange.degree_interpolate_le (s := Finset.univ) (r := f ∘ x)
       hm.injective.injOn
   exact ⟨T,hd,he 0,he 1,he 2⟩
 

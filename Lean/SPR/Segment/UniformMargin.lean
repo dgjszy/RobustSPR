@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Polynomial.CauchyBound
 import SPR.Segment.Definitions
 
 /-!
@@ -26,7 +27,7 @@ theorem blend_monic_degree {a₀ a₁ : ℝ[X]} (hm₀ : a₀.Monic) (hm₁ : a�
   have hcoeff : (blend a₀ a₁ θ).coeff n = 1 := by
     have h₀ : a₀.coeff n = 1 := by simpa only [hd₀] using hm₀.coeff_natDegree
     have h₁ : a₁.coeff n = 1 := by simpa only [hd₁] using hm₁.coeff_natDegree
-    simp only [blend, coeff_add, coeff_smul, smul_eq_mul,
+    simp only [blend, coeff_add, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
       h₀, h₁]
     ring
   have hm := monic_of_natDegree_le_of_coeff_eq_one n hle hcoeff
@@ -57,7 +58,7 @@ theorem uniform_root_bound {a₀ a₁ : ℝ[X]} (hm₀ : a₀.Monic) (hm₁ : a�
       have hn₁ := norm_nonneg (a₁.coeff i)
       calc
         ‖P.coeff i‖ = |(1 - θ) * a₀.coeff i + θ * a₁.coeff i| := by
-          simp [P, blend, coeff_map, coeff_add, coeff_smul,
+          simp [P, blend, coeff_map, coeff_add, AddMonoidAlgebra.coeff_smul_apply,
             ← Complex.ofReal_mul, ← Complex.ofReal_add, -Complex.ofReal_sub]
         _ ≤ |(1 - θ) * a₀.coeff i| + |θ * a₁.coeff i| := abs_add_le _ _
         _ = (1 - θ) * ‖a₀.coeff i‖ + θ * ‖a₁.coeff i‖ := by

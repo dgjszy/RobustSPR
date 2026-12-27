@@ -50,7 +50,7 @@ theorem lastWordEven_width_residue_slope {s a d f A B F κ : ℝ} {W : ℝ[X]}
     field_simp [hP]
     <;> ring
   have hrr : HasDerivAt r (B / (d - s) ^ 2 - A / (d - a) ^ 2 + F / (f - d) ^ 2) d := by
-    convert hr using 1
+    convert! hr using 1
     simp only [id_eq, zero_mul, mul_one, mul_neg, sub_neg_eq_add, zero_add, zero_sub,
       neg_div, sub_neg_eq_add]
     ring

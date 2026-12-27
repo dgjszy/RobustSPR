@@ -39,7 +39,7 @@ theorem atN_unit :
   have hnk := sub_pos.mpr H.kn
   have h : R.z * (R.n - R.k) < (R.n + 2) * (R.n + 2 * R.k) := by
     unfold Frame.z
-    gcongr <;> linarith
+    gcongr <;> linarith [H.n1]
   have h₁ := mul_pos (mul_pos hn (sub_pos.mpr H.k1)) (sub_pos.mpr h)
   apply lt_trans _ H.atN
   have hz' := sub_pos.mpr H.n1

@@ -18,7 +18,7 @@ variable {u v r s k A B C D x : ℝ} {f g : ℝ → ℝ}
 theorem derivative (A B C D x : ℝ) :
     HasDerivAt (poly A B C D) (3 * A * x ^ 2 + 2 * B * x + C) x := by
   have h := hasDerivAt_id' x
-  convert (((((h.const_mul A).add_const B).mul h).add_const C).mul h).add_const D using 1
+  convert! (((((h.const_mul A).add_const B).mul h).add_const C).mul h).add_const D using 1
   simp only [Pi.mul_apply]
   ring
 
@@ -26,7 +26,7 @@ theorem at_zero (hx : x = u ∨ x = v) (hg : DifferentiableAt ℝ g x) :
     HasDerivAt (fun t ↦ W u v t * g t) 0 x := by
   have h := hasDerivAt_id' x
   have hm := ((((h.sub_const u).pow 2).mul ((h.sub_const v).pow 2))).mul hg.hasDerivAt
-  rcases hx with rfl|rfl <;> simpa [W] using hm
+  rcases hx with rfl|rfl <;> simpa [W] using! hm
 
 theorem vanish (hrs : r < s) (hs : s < x) (hk : x < k)
     (hx : x = u ∨ x = v) (hg : DifferentiableAt ℝ g x)

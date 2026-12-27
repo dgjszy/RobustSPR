@@ -14,7 +14,7 @@ open MvPolynomial
 variable {σ : Type*}
 
 private theorem eq_constant_of_degree_zero (p : MvPolynomial σ ℝ)
-    (hp : p.IsHomogeneous 0) : p = C (coeff 0 p) :=
+    (hp : p.IsHomogeneous 0) : p = C (p.coeff 0) :=
   totalDegree_eq_zero_iff_eq_C.mp ((totalDegree_zero_iff_isHomogeneous σ).mpr hp)
 
 private theorem q00_homogeneous_zero (d e f g h m : MvPolynomial σ ℝ)
@@ -86,7 +86,7 @@ theorem quadratic_homogeneous (q : MvPolynomial σ ℝ → MvPolynomial σ ℝ �
     (h0m1 : (q 0 (-1)).IsHomogeneous 0) (h11 : (q 1 1).IsHomogeneous 0) :
     (quadratic q S d h).IsHomogeneous 2 := by
   have h2 : (2 : MvPolynomial σ ℝ).IsHomogeneous 0 := by
-    simpa using (isHomogeneous_C σ (2 : ℝ) :
+    simpa only [map_ofNat] using! (isHomogeneous_C σ (2 : ℝ) :
       (C (2 : ℝ) : MvPolynomial σ ℝ).IsHomogeneous 0)
   have h0 : (2*S^2*q 0 0).IsHomogeneous 2 := (h2.mul (hS.pow 2)).mul h00
   have h1 : (S*d*(q 1 0-q (-1) 0)).IsHomogeneous 2 := (hS.mul hd).mul (h10.sub hm10)
@@ -198,7 +198,7 @@ theorem source_homogeneous (i : Bool) (s aN A B b c CN m t : MvPolynomial σ ℝ
         ((((ht.mul hs).sub hCN).mul ((haN.mul ht).sub ((hb.mul hc).mul hs))).mul hD2))
   have hZ := zero_homogeneous i s aN A B b c CN m t hs haN hCN hA hB hb hc hm ht
   have h2 : (2 : MvPolynomial σ ℝ).IsHomogeneous 0 := by
-    simpa using (isHomogeneous_C σ (2 : ℝ) :
+    simpa only [map_ofNat] using! (isHomogeneous_C σ (2 : ℝ) :
       (C (2 : ℝ) : MvPolynomial σ ℝ).IsHomogeneous 0)
   have hc0 : (if i then B else b).IsHomogeneous 0 := by cases i <;> assumption
   have hc1 : (if i then c else A).IsHomogeneous 0 := by cases i <;> assumption

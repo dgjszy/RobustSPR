@@ -58,7 +58,7 @@ private theorem factoredEarlyContactRatio_deriv {tail : ℝ → ℝ} {a c₁ c�
       ((1 / (c₁ - a) + 1 / (c₂ - a) + 1 / (c₃ - a)) -
         2 * (1 / (u - a) + 1 / (v - a) + j) - (1 / a - 1 / (a + β))) := by
   have h₀ : HasDerivAt (fun t : ℝ ↦ t) (a * (1 / a)) a := by
-    simpa only [one_div, mul_inv_cancel₀ ha.ne'] using hasDerivAt_id a
+    simpa only [one_div, mul_inv_cancel₀ ha.ne'] using! hasDerivAt_id a
   have hnum := normalized_deriv_mul
     (normalized_deriv_mul (normalized_deriv_mul
       (normalized_deriv_add a β (add_pos ha hβ).ne')
@@ -72,7 +72,7 @@ private theorem factoredEarlyContactRatio_deriv {tail : ℝ → ℝ} {a c₁ c�
   have hden₀ : a * (c₁ - a) * (c₂ - a) * (c₃ - a) ≠ 0 :=
     (mul_pos (mul_pos (mul_pos ha (sub_pos.mpr hc₁)) (sub_pos.mpr hc₂)) (sub_pos.mpr hc₃)).ne'
   have h := (normalized_deriv_div hnum hden hden₀).deriv
-  convert h using 1
+  convert! h using 1
   unfold factoredEarlyContactRatio
   ring
 
@@ -251,7 +251,7 @@ private theorem twoPoleEarlyRatio_deriv {tail : ℝ → ℝ} {a c₁ c₂ u v j 
     deriv (twoPoleEarlyRatio tail c₁ c₂ u v) a = twoPoleEarlyRatio tail c₁ c₂ u v a *
       (1 / (c₁ - a) + 1 / (c₂ - a) - 2 * (1 / (u - a) + 1 / (v - a) + j) - 1 / a) := by
   have h₀ : HasDerivAt (fun t : ℝ ↦ t) (a * (1 / a)) a := by
-    simpa only [one_div, mul_inv_cancel₀ ha.ne'] using hasDerivAt_id a
+    simpa only [one_div, mul_inv_cancel₀ ha.ne'] using! hasDerivAt_id a
   have hnum := normalized_deriv_mul (normalized_deriv_mul
     (normalized_deriv_gap_sq a u (sub_pos.mpr hu).ne')
     (normalized_deriv_gap_sq a v (sub_pos.mpr hv).ne')) ht
@@ -260,7 +260,7 @@ private theorem twoPoleEarlyRatio_deriv {tail : ℝ → ℝ} {a c₁ c₂ u v j 
     (normalized_deriv_gap a c₂ (sub_pos.mpr hc₂).ne')
   have hden₀ := (mul_pos (mul_pos ha (sub_pos.mpr hc₁)) (sub_pos.mpr hc₂)).ne'
   have h := (normalized_deriv_div hnum hden hden₀).deriv
-  convert h using 1
+  convert! h using 1
   unfold twoPoleEarlyRatio
   ring
 

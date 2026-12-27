@@ -30,8 +30,8 @@ theorem adjust (f : ℝ[X]) (hf : Friendly J f)
   have hc (g : ℝ[X]) : Continuous (A g) := by
     have ha : Continuous (fun x : RowSpace (m + 1) × ℝ ↦
         Segment.value (polynomial x.1) (axis x.2)) :=
-      value_continuous.comp (show Continuous (fun x : RowSpace (m + 1) × ℝ ↦ (x.1, axis x.2))
-        by unfold axis; fun_prop)
+      value_continuous.comp (f := fun x : RowSpace (m + 1) × ℝ ↦ (x.1, axis x.2))
+        (by unfold axis; fun_prop)
     have hg : Continuous (fun x : RowSpace (m + 1) × ℝ ↦ Segment.value g (axis x.2)) := by
       simp only [Segment.value, ← eval_map]
       exact (g.map (algebraMap ℝ ℂ)).continuous.comp (by unfold axis; fun_prop)

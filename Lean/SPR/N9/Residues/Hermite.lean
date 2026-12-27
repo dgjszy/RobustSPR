@@ -18,7 +18,7 @@ variable {a b u v t : ℝ} {f g : ℝ → ℝ}
 theorem pair_deriv (u v : ℝ) (h : DifferentiableAt ℝ f t) :
     HasDerivAt (paired u v f)
       ((-(v - t) - (u - t)) * f t + (u - t) * (v - t) * deriv f t) t := by
-  convert (((hasDerivAt_id' t).const_sub u).mul
+  convert! (((hasDerivAt_id' t).const_sub u).mul
     ((hasDerivAt_id' t).const_sub v)).mul h.hasDerivAt using 1
   simp only [Pi.mul_apply]
   ring

@@ -28,7 +28,7 @@ theorem kp : 0 < B.p - I.Ω := sub_pos.mpr I.op
 theorem kl : B.p - I.Ω ≤ B.p := sub_le_self _ I.po.le
 theorem χp (B : Data) : 0 < χ B := div_pos (sub_pos.mpr B.xm) (sub_pos.mpr (xp (B := B)))
 theorem χz (B : Data) : χ B < B.m / B.p := by
-  simpa only [sub_zero] using fracFront B.mp B.xpos B.xm
+  simpa only [sub_zero] using! fracFront B.mp B.xpos B.xm
 theorem χ1 (B : Data) : χ B < 1 :=
   (χz B).trans ((div_lt_one B.ppos).mpr B.mp)
 

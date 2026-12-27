@@ -61,8 +61,10 @@ theorem lastWordCayleyCoordinate_strictMono (A : ℝ) :
     StrictMono (lastWordCayleyCoordinate A) := by
   intro s t hst
   by_contra! hcontra
-  have h := (lastWordCayleyFrequency_strictMono A).monotoneOn
-    (lastWordCayleyCoordinate_pos A t) (lastWordCayleyCoordinate_pos A s) hcontra
+  have h : lastWordCayleyFrequency A (lastWordCayleyCoordinate A t) ≤
+      lastWordCayleyFrequency A (lastWordCayleyCoordinate A s) :=
+    (lastWordCayleyFrequency_strictMono A).monotoneOn
+      (lastWordCayleyCoordinate_pos A t) (lastWordCayleyCoordinate_pos A s) hcontra
   rw [lastWordCayleyFrequency_coordinate, lastWordCayleyFrequency_coordinate] at h
   exact hst.not_ge h
 

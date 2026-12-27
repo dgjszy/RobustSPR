@@ -21,7 +21,6 @@ theorem lastWordEven_width_residual_identity {P D B J Q W G : ℝ[X]} {γ ρ : �
     B * (W - C r * P * Q) = D * (C r * P * J - C ρ⁻¹ * D * G) := by
   let r := γ / ρ
   have hScaled := congrArg (fun A : ℝ[X] ↦ C ρ⁻¹ * A) hSpec
-  dsimp only at hScaled
   have hrr : C ρ⁻¹ * C γ = C r := by unfold r; rw [← C_mul, mul_comm, div_eq_mul_inv]
   have hρr : C ρ⁻¹ * C ρ = (1 : ℝ[X]) := by rw [← C_mul, inv_mul_cancel₀ hρ, C_1]
   rw [mul_sub, ← mul_assoc (C ρ⁻¹) (C γ),
@@ -82,7 +81,6 @@ theorem lastWordEven_width_late_values {P B J Q W G : ℝ[X]} {r ρ d e : ℝ}
   have hHd : H.eval d = r * P.eval d * J.eval d := by
     simp only [H, eval_sub, eval_mul, eval_C, hDd, mul_zero, zero_mul, sub_zero]
   have he := congrArg (fun A : ℝ[X] ↦ A.derivative.eval d) hW'
-  dsimp only at he
   simp only [derivative_mul, derivative_sub, derivative_C, zero_mul, zero_add, eval_mul,
     eval_sub, eval_C, eval_add, hDd, hD', hQ', hHd] at he
   have hjet :

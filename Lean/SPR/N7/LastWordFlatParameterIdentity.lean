@@ -32,6 +32,6 @@ theorem lastWordFlat_pole_readout {h q : ℝ} (hh : 0 < h) (hq : h < q) :
     unfold T
     field_simp [hh.ne', hq₀.ne', hd.ne', hn.ne'] <;> ring
   apply (lastWordCayleyFrequency_strictMono 0).injOn (lastWordCayleyCoordinate_pos _ _) hP
-  rw [lastWordCayleyFrequency_coordinate, hv]
+  exact (lastWordCayleyFrequency_coordinate 0 (lastWordFlatFrequency T t)).trans hv.symm
 
 end SPR.N7

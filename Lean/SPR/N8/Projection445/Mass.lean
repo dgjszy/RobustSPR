@@ -41,7 +41,6 @@ theorem mass :
   have hh := P.Q.mass P.A
   have hv := P.unit
   have hh' := congrArg (fun x => x * P.V) hh
-  dsimp only at hh'
   rw [mul_assoc _ _ P.V, mul_assoc _ _ P.V, hv, mul_one] at hh'
   have hs := G.pp
   have hi := G.ip

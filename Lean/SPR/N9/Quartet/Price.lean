@@ -24,7 +24,7 @@ theorem b_initial : HasDerivAt I.b (I.b L.p * ((1 + 2 * I.q) * I.e - I.q)) L.m :
   have h₁ : HasDerivAt (fun z => z - I.Ω) 1 L.m :=
     (hasDerivAt_sub_const_iff _).mpr (hasDerivAt_id' L.m)
   have h₂ := (hasDerivAt_id' L.m).const_sub I.Z
-  convert (h₁.const_mul (1 + L.W.coeff 4)).mul h₂ using 1
+  convert! (h₁.const_mul (1 + L.W.coeff 4)).mul h₂ using 1
   have h₀ := sub_pos.mpr I.pZ
   have h₃ := sub_pos.mpr I.Ωp
   unfold b q e

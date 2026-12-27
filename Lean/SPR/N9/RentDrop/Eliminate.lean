@@ -41,7 +41,7 @@ theorem actual_prices : 0 < D.entry ∧ D.entry < D.entryA := by
 
 theorem rising : 1 < D.dropRatio := by
   have hh := (one_lt_div h.actual_prices.1).mpr h.actual_prices.2
-  simpa only [Real.sqrt_one] using Real.sqrt_lt_sqrt zero_le_one hh
+  simpa only [Real.sqrt_one] using! Real.sqrt_lt_sqrt zero_le_one hh
 
 theorem cap_at {v : ℝ} (hc : D.Charged v) : v < D.cutoff := by
   have hv := D.bc.trans (D.cπ.trans (D.πi.trans hc.earlier))

@@ -39,7 +39,7 @@ theorem lastWordFlat_physical_heights {T x y z s f : ℝ}
   have hu₁₂ : u₁ < u₂ := lastWordCayleyCoordinate_strictMono 0 hxy'
   have hu₂₃ : u₂ < u₃ := lastWordCayleyCoordinate_strictMono 0 hyz'
   have he (a : ℝ) : lastWordFlatPole T a - (lastWordFlatPole T a)⁻¹ = v a := by
-    simpa only [lastWordCayleyFrequency, zero_add] using
+    simpa only [lastWordCayleyFrequency, zero_add] using!
       lastWordCayleyFrequency_coordinate 0 (v a)
   obtain ⟨hs', hf'⟩ := lastWordFlat_head_prices hx hxy hyz hs₀ hf₀ hs hf
   have h := lastWordFlat_two_heights (s := v s) (f := v f) hu₁ hu₁₂ hu₂₃

@@ -24,9 +24,12 @@ theorem large {x b w : ℝ} (hx : 2 ≤ x) (hb : 0 < b) (hw : 0 < w)
   have h₁ := shift₀ (u := x) h₀ (by simp [N,value])
     (by simp [N,value,m,point])
   have hg : 0 < x ^ 2 - 1 := by nlinarith only [hx]
+  have hv : value (point x t w) (m ^ 2 - N 1) = x ^ 2 - 1 := by
+    change x ^ 2 - ((1 : ℕ) : ℝ) = _
+    norm_num
   refine shift₁ (v := b) h₁ (by
-    simpa [N,value,m,g,point] using mul_pos hg (add_pos zero_lt_one ht)) ?_
-  simp only [N,value,m,g,y,point,Nat.cast_one]
+    simpa [↓hv,N,value,g,point] using! mul_pos hg (add_pos zero_lt_one ht)) ?_
+  simp only [↓hv,N,value,g,y,point,Nat.cast_one]
   unfold t
   field_simp
   ring

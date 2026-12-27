@@ -19,7 +19,7 @@ theorem odd_jet {x : ℝ} (hx : 0 < x) :
   have hw := C.width false
   have hd : 0 ≤ C.W.derivative.eval x := by
     have he := (le_div_iff₀ (hw.pos _ hx)).mp (hw.slope_nonneg hx)
-    simpa only [zero_mul] using he
+    simpa only [zero_mul] using! he
   have he : C.odd x + x*((C.cost true*C.W.derivative.eval x*x -
       C.cost true*C.W.eval x*1)/x^2) = C.cost true*C.W.derivative.eval x := by
     unfold odd

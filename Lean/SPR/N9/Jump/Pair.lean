@@ -45,9 +45,9 @@ theorem paid_gain (h : P.h ≤ 1 / 2) (hp : 3 / 2 ≤ P.p) :
     (by linarith only [mul_le_mul_of_nonneg_left h P.bp.le])
   rcases g.ends P.crude hb with hh|hh
   · apply g.paid Jump.left h hp
-    simpa using hh
+    simpa using! hh
   apply g.paid Jump.right h hp
-  simpa using hh
+  simpa using! hh
 
 theorem paid_angle (h : P.h ≤ 1 / 2) (hp : 3 / 2 ≤ P.p) :
     P.angular 1 * (P.p + P.t) * P.barrier P.ell < P.bump P.ell := by

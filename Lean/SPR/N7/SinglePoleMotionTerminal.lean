@@ -46,8 +46,8 @@ theorem singlePole_terminal_of_monotone_price {x y u₀ : ℝ} {a b c price : �
   have hsu₀ : u₀ ∈ S := ⟨hu₀, hQ₀⟩
   have hne : S.Nonempty := ⟨u₀, hsu₀⟩
   have hO : IsOpen O :=
-    (isOpen_lt continuous_const ha).inter (isOpen_lt (hb.pow 2)
-      ((continuous_const.mul ha).mul hc))
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) ha).inter (isOpen_lt (hb.pow 2)
+      (((continuous_const (y := (4 : ℝ))).mul ha).mul hc))
   have hOF : O ⊆ F := by
     intro u hu t
     exact (quadratic_of_strict_discriminant hu.1 hu.2).le

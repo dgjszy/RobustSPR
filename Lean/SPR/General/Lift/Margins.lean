@@ -97,6 +97,8 @@ theorem two_margins {b : ℝ[X]} (hd : b.natDegree = n) (ht : 0 < b.coeff n)
   let good (y : ℝ × (RowSpace n × ℝ)) :=
     0 < B y.2 + y.1 * H y.2 ∧ 0 < B y.2 + y.1 * L y.2
   have ho : IsOpen {y | good y} := by
+    change IsOpen ({y : ℝ × (RowSpace n × ℝ) | 0 < B y.2 + y.1 * H y.2} ∩
+      {y | 0 < B y.2 + y.1 * L y.2})
     apply IsOpen.inter
     · exact isOpen_lt continuous_const
         ((hB.comp continuous_snd).add (continuous_fst.mul (hH.comp continuous_snd)))

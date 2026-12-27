@@ -35,7 +35,7 @@ private theorem factor_bound :
     have h₂ : (1 - K.p * K.z) * K.x + K.p * (K.x - K.p) ≤ 2 * K.x - 1 - K.p := by
       have h₃ : 1 - K.p ≤ K.L := K.wv.le.trans (by linarith only [K.uz, K.hu])
       have h₄ : 1 - K.p ≤ K.x * (K.z - 1) := h₃.trans
-        (by simpa only [one_mul] using mul_le_mul_of_nonneg_right K.hx.le K.hl.le)
+        (by simpa only [one_mul] using! mul_le_mul_of_nonneg_right K.hx.le K.hl.le)
       linarith only [mul_le_mul_of_nonneg_left h₄ K.hp.le, K.hx]
     have h₃ := mul_le_mul_of_nonneg_right h₂ K.hl.le
     unfold L at hy h₃ ⊢

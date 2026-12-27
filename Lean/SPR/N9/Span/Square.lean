@@ -30,7 +30,7 @@ theorem square : L.R = C L.intercept * L.quart ^ 2 := by
     exact L.last.zero true true (by decide) (by decide)
   obtain ⟨p,hp',hs⟩ := Sheet.divide (m := 0) (L.valid.sheet true true) hr.injective hp hz
   have he : L.R = L.quart^2 * p := by
-    simpa only [nodeProduct,Fin.prod_univ_four,quart] using hp'
+    simpa only [nodeProduct,Fin.prod_univ_four,quart] using! hp'
   have hm : L.quart.Monic := by
     unfold quart
     exact (((monic_X_sub_C _).mul (monic_X_sub_C _)).mul

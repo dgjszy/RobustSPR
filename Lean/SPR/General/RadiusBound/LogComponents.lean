@@ -42,9 +42,9 @@ private theorem log_increment_integral {D z : ℂ} (hD : 0 < D.im) (hz : 0 ≤ z
       have hh := ((hasDerivAt_id v).ofReal_comp.const_mul z).const_add D
       simpa only [id_eq, Complex.ofReal_one, mul_one, one_mul, mul_comm z] using hh
     have h := (Complex.hasDerivAt_log (slit_of_im_pos hδ)).scomp v hlin
-    simpa [smul_eq_mul, div_eq_mul_inv, mul_comm] using h
+    simpa [smul_eq_mul, div_eq_mul_inv, mul_comm] using! h
   have hc : ContinuousOn (fun v : ℝ ↦ z/(D+(v : ℂ)*z)) (uIcc (0 : ℝ) 1) := by
-    apply continuous_const.continuousOn.div
+    apply continuous_const.continuousOn.div₀
     · fun_prop
     · intro v hv
       apply shifted_nonzero hD
@@ -80,7 +80,7 @@ theorem shiftedLog_normalized {D : ℂ} {g : ℂ → ℂ} {m : ℝ} (hD : 0 < D.
     have hint : IntervalIntegrable (fun v : ℝ ↦ D*(y/(D+(v : ℂ)*y))) volume 0 1 := by
       have hcon : ContinuousOn (fun v : ℝ ↦ D*(y/(D+(v : ℂ)*y))) (uIcc (0 : ℝ) 1) := by
         apply continuous_const.continuousOn.mul
-        apply continuous_const.continuousOn.div
+        apply continuous_const.continuousOn.div₀
         · fun_prop
         · intro v hv
           have hv0 : 0 ≤ v :=
@@ -114,7 +114,7 @@ theorem shiftedLog_normalized {D : ℂ} {g : ℂ → ℂ} {m : ℝ} (hD : 0 < D.
   · have hlin : HasDerivAt (fun z ↦ D+g z) (m : ℂ) 0 := hg.derivative.const_add D
     have hl := ((Complex.hasDerivAt_log (by simpa [hg.zero] using hslitD)).comp 0 hlin)
       |>.sub_const (Complex.log D) |>.const_mul D
-    convert hl using 1
+    convert! hl using 1
     simp [hg.zero, ← mul_assoc, mul_inv_cancel₀ hne]
 
 end

@@ -135,7 +135,8 @@ theorem IntegralPowerCircuit.degree_bound (p : IntegralPowerCircuit)
       rcases List.mem_cons.mp ha with rfl | hm
       · simp [degree, exponentBound, exponentMax]
       · have hh := decide_eq_true_eq.mp (ih hm)
-        simp only [degree, List.foldr_cons, exponentMax, exponentBound, decide_eq_true_eq]
+        apply decide_eq_true_eq.mpr
+        simp only [degree, List.foldr_cons, exponentMax]
         exact ⟨hh.1.trans (le_max_right _ _), hh.2.1.trans (le_max_right _ _),
           hh.2.2.trans (le_max_right _ _)⟩
   | add p q hp hq =>

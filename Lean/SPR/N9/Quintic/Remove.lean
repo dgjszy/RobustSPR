@@ -28,7 +28,7 @@ theorem terms (hp : p.natDegree ≤ 5) (hq : p.coeff 5 = q)
   have h₂ := (Terms.four c c g r).scale W
   have ht := Terms.lower h₂.degree
   rw [h₂.top] at ht
-  convert (h.minus h₁).plus ht using 1 <;> linarith only [hA]
+  convert! (h.minus h₁).plus ht using 1 <;> linarith only [hA]
 
 theorem eval_corrected (p : ℝ[X]) (r c g j q W t : ℝ) :
     (corrected p r c g j q W).eval t =

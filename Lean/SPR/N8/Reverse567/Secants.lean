@@ -65,7 +65,6 @@ theorem priceEq (P : B.Pivot w) : B.price w * w = B.W w * (w - B.α) := by
 theorem steepOf (P : B.Pivot w) {m : ℝ} (hp : B.G ≤ B.price w * m)
     (hd : (w - B.α) * m * B.diff w < B.full w B.p - B.full w B.q) : B.Steep w := by
   have he := congrArg (fun z => z*m*B.diff w) (priceEq P)
-  dsimp only at he
   unfold Steep
   linarith only [he,mul_lt_mul_of_pos_left hd P.ws,
     mul_le_mul_of_nonneg_right hp (mul_pos P.pw (dpos (wp P))).le]

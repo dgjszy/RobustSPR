@@ -13,7 +13,7 @@ open scoped Topology
 
 theorem generic (M : Profile) {s t : ℝ} (h : s < t) : ∃ x ∈ Ioo s t, ¬ Bad M x := by
   by_contra! hn
-  exact h.not_ge (Cardinal.Real.Ioo_countable_iff.mp ((rare M).mono hn))
+  exact h.not_ge (Cardinal.Real.Ioo_countable_iff.mp ((rare M).mono (fun x hx ↦ hn x hx)))
 
 end
 end SPR.N9.Splice

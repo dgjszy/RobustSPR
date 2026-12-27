@@ -126,12 +126,24 @@ theorem family_value_limit (r : ℕ) (odd : Bool) (i : Fin 3) (ω : ℝ) :
     Tendsto (fun n => Segment.value (family r odd (epsilon n) i) (I*(ω:ℂ))) atTop
       (𝓝 (Segment.value (boundary r odd i) (I*(ω:ℂ)))) := by
   have hc : Continuous (fun ε : ℝ => Segment.value (family r odd ε i) (I*(ω:ℂ))) := by
-    cases odd <;>
-      simp only [family,multiplier,Segment.value,shiftedQuadratic,eval₂_mul,eval₂_finset_prod,
-        eval₂_add,eval₂_pow,eval₂_C,eval₂_X,Bool.false_eq_true,if_false,if_true,eval₂_one]
-    all_goals fun_prop
+    let z := I * (ω : ℂ)
+    have ha : Continuous (fun ε : ℝ ↦ Segment.value (if odd then X + C ε else 1) z) := by
+      cases odd <;> simp only [Segment.value, eval₂_add, eval₂_C, eval₂_X,
+        Bool.false_eq_true, ite_false, ite_true, eval₂_one, Complex.coe_algebraMap] <;> fun_prop
+    have hb : Continuous (fun ε : ℝ ↦ ∏ T ∈ nodes r, Segment.value (shiftedQuadratic ε T) z) := by
+      apply continuous_finsetProd
+      intro T _
+      simp only [Segment.value, shiftedQuadratic, eval₂_add, eval₂_mul, eval₂_C, eval₂_pow,
+        eval₂_X, Complex.coe_algebraMap]
+      have h₁ : Continuous (fun ε : ℝ ↦ ((2 * ε : ℝ) : ℂ)) :=
+        Complex.continuous_ofReal.comp (continuous_const.mul continuous_id)
+      have h₂ : Continuous (fun ε : ℝ ↦ ((ε^2 + T : ℝ) : ℂ)) :=
+        Complex.continuous_ofReal.comp ((continuous_id.pow 2).add continuous_const)
+      exact ((continuous_const (y := z^2)).fun_add (h₁.fun_mul (continuous_const (y := z)))).fun_add h₂
+    simp only [family, multiplier, Segment.value, eval₂_mul, eval₂_finsetProd]
+    exact (ha.fun_mul hb).fun_mul (continuous_const (y := Segment.value (seed i) z))
   have hh := hc.tendsto 0 |>.comp epsilon_limit
-  simpa only [family_zero] using hh
+  simpa only [family_zero] using! hh
 
 end
 end SPR.Polytope.Transfer

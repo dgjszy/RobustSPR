@@ -56,7 +56,6 @@ theorem constant :
 theorem slope₁ :
     D.Q.b + 2 * P.T + 2 * P.X = P.B + P.toLayout.S + P.H + P.L + P.A + 3 + P.u := by
   have h := congrArg (fun p : ℝ[X] ↦ p.coeff 1) D.forward
-  dsimp only at h
   simp only [coeff_sub,lowerSide,widthSide,Form.expr,pow_succ,pow_zero,
     first,mul_coeff_zero,coeff_add,coeff_X,coeff_C,D.monic] at h
   norm_num [coeff_one] at h
@@ -67,7 +66,6 @@ theorem slope₂ :
       ((P.B + P.toLayout.S) * P.H * P.L + P.B * P.toLayout.S * (P.H + P.L)) * (P.A * P.R)
       + P.B * P.toLayout.S * P.H * P.L * (P.R + P.A * (3 * P.R - (P.u + 2 * P.v + 3 * P.w))) := by
   have h := congrArg (fun p : ℝ[X] ↦ p.coeff 1) D.backward
-  dsimp only at h
   simp only [coeff_sub,lowerSide,widthSide,Form.expr,pow_succ,pow_zero,
     first,mul_coeff_zero,coeff_add,coeff_X,coeff_C] at h
   norm_num [coeff_one] at h

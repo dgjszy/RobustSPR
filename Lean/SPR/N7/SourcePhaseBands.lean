@@ -46,12 +46,12 @@ theorem sourcePhaseBands_phase {K : Box 7} (hs : K.Stable) {a : ℝ[X]} (ha : K.
   change ∀ i : Fin 3, rootPhase a (Real.sqrt ((sourceRoots hs ha).odd i)) =
     ((2 * (i : ℕ) + 2 : ℕ) : ℝ) * quarter at ho
   fin_cases i
-  · convert he 0 using 1 <;> norm_num
-  · convert ho 0 using 1 <;> norm_num
-  · convert he 1 using 1 <;> norm_num
-  · convert ho 1 using 1 <;> norm_num
-  · convert he 2 using 1 <;> norm_num
-  · convert ho 2 using 1 <;> norm_num
+  · convert! he 0 using 1 <;> norm_num
+  · convert! ho 0 using 1 <;> norm_num
+  · convert! he 1 using 1 <;> norm_num
+  · convert! ho 1 using 1 <;> norm_num
+  · convert! he 2 using 1 <;> norm_num
+  · convert! ho 2 using 1 <;> norm_num
 
 private theorem sourcePhaseBands_adjacent {K : Box 7} (hs : K.Stable)
     {a b : ℝ[X]} (ha : K.Contains a) (hb : K.Contains b) (i : Fin 5) :

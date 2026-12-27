@@ -19,10 +19,11 @@ theorem low_joint (x : RowSpace (m + 4)) (R P : ℝ) :
   have hz : Continuous z := by unfold z axis; fun_prop
   have hc : Continuous (fun y : ℝ × (RowSpace (m + 1) × ℝ) ↦
       Segment.value (polynomial (rest (rest x))) (z y)) :=
-    value_continuous.comp (continuous_const.prodMk hz)
+    value_continuous.comp (f := fun y ↦ (rest (rest x), z y)) (continuous_const.prodMk hz)
   have hv : Continuous (fun y : ℝ × (RowSpace (m + 1) × ℝ) ↦
       Segment.value (polynomial y.2.1) (z y)) :=
-    value_continuous.comp ((continuous_fst.comp continuous_snd).prodMk hz)
+    value_continuous.comp (f := fun y : ℝ × (RowSpace (m + 1) × ℝ) ↦ (y.2.1, z y))
+      ((continuous_fst.comp continuous_snd).prodMk hz)
   simp only [low, Segment.pairing, candidate_eq, source, Segment.value, axis, z,
     eval₂_add, eval₂_mul, eval₂_C, eval₂_pow, eval₂_X, Complex.coe_algebraMap] at *
   fun_prop

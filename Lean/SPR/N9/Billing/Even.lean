@@ -78,7 +78,7 @@ theorem tangent : S.j₁ * S.E.eval S.b ≤ S.j₀ * S.E.eval S.a * S.scale ^ 4 
   rw [← S.scale_eq,mul_pow]
   have h₂ := mul_nonneg (S.eWidth.coeff (exponent i)) (pow_nonneg S.L.ap.le (exponent i))
   have h₃ := mul_nonneg h₂ (Nat.cast_nonneg (α := ℝ) (exponent i))
-  convert mul_le_mul_of_nonneg_left h₁ h₃ using 1
+  convert! mul_le_mul_of_nonneg_left h₁ h₃ using 1
   unfold Price.coeff
   ring
 

@@ -129,7 +129,7 @@ theorem trade (hn : 1 ≤ n) (hs : K.Stable) (ht : K.NegativeTests)
     refine ⟨a, ⟨hmem.1, fun j ↦ ⟨(hmem.2 j).1, (hmem.2 j).2.trans ?_⟩⟩, hw⟩
     by_cases hj : j = i
     · subst j
-      simpa only [A, pinch, if_pos rfl] using hu.le
+      simpa only [A, pinch, if_pos rfl] using! hu.le
     · simp only [A, pinch, if_neg hj, cut]
       have hu' := mul_le_mul_of_nonneg_right t.property.2 (sub_nonneg.mpr (K.ordered j))
       linarith

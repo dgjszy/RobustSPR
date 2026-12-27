@@ -18,10 +18,11 @@ noncomputable section
 
 variable {n : ℕ} {K : RawBox n}
 
+set_option maxHeartbeats 400000 in
 theorem inside (hs : K.Stable) (ht : K.NegativeTests) :
     ∃ J : RawBox n, J.Inside K ∧ J.Stable ∧ J.NegativeTests := by
   obtain ⟨k, _, v, q, w, _, hw, hn⟩ := Witness.finite_tests ht
-  obtain ⟨ε, he, hb⟩ := Metric.isOpen_iff.mp (Witness.open_columns v q)
+  obtain ⟨ε, he, hb⟩ := Metric.isOpen_iff.mp (Witness.open_columns (n := n) v q)
     (K.lower, K.upper, w) hn
   let d (i) := min ((K.upper i - K.lower i) / 3) (ε / 2)
   have hd (i) : 0 ≤ d i := le_min (div_nonneg (sub_nonneg.mpr (K.ordered i))
@@ -35,7 +36,9 @@ theorem inside (hs : K.Stable) (ht : K.NegativeTests) :
       have h : d i ≤ (K.upper i - K.lower i) / 3 := min_le_left ..
       linarith [K.ordered i] }
   have hi : J.Inside K := by
-    refine ⟨fun i ↦ ⟨le_add_of_nonneg_right (hd i), sub_le_self _ (hd i)⟩, ?_⟩
+    constructor
+    · intro i
+      exact ⟨le_add_of_nonneg_right (a := K.lower i) (hd i), sub_le_self (K.upper i) (hd i)⟩
     intro i h
     change K.lower i + d i < K.upper i - d i at h
     have hp : 0 < d i := lt_min (by linarith [hd i]) (by linarith)
@@ -44,12 +47,13 @@ theorem inside (hs : K.Stable) (ht : K.NegativeTests) :
   have hdist : (J.lower, J.upper, w) ∈ Metric.ball (K.lower, K.upper, w) ε := by
     simp only [Metric.mem_ball, Prod.dist_eq, max_lt_iff, dist_self, he, and_true]
     constructor
-    · refine (dist_pi_lt_iff he).mpr fun i ↦ ?_
+    · refine (dist_pi_lt_iff (f := J.lower) (g := K.lower) he).mpr fun i ↦ ?_
       simpa [J, Real.dist_eq, abs_of_nonneg (hd i)] using he' i
-    · refine (dist_pi_lt_iff he).mpr fun i ↦ ?_
+    · refine (dist_pi_lt_iff (f := J.upper) (g := K.upper) he).mpr fun i ↦ ?_
       simpa [J, Real.dist_eq, sub_right_comm, abs_of_nonneg (hd i)] using he' i
-  have hg : Witness.Negative J.lower J.upper v q w := hb hdist
-  exact ⟨J, hi, hj, hg.tests hw hj⟩
+  have hg := @hb (J.lower, J.upper, w) hdist
+  change Witness.Negative J.lower J.upper v q w at hg
+  exact ⟨J, hi, hj, Witness.Negative.tests (K := J) hg hw hj⟩
 
 /-- No change of the original endpoints is needed in this dichotomy. -/
 theorem blocks (hs : K.Stable) (ht : K.NegativeTests) (hn : Even n) :

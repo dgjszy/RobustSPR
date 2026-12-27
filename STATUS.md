@@ -1,6 +1,6 @@
 # RobustSPR 项目状态
 
-**v1.0.0 · 2026-12-27**　[版本快照](https://github.com/dgjszy/RobustSPR/tree/v1.0.0) · [使用与目录](README.md) · [合库来源](docs/Migration.md)
+**v1.1.0 · 2026-12-27**　[版本快照](https://github.com/dgjszy/RobustSPR/tree/v1.1.0) · [使用与目录](README.md) · [合库来源](docs/Migration.md)
 
 ## 已在 Lean 中证明的阶数分类
 
@@ -20,16 +20,20 @@
 
 ## 版本核验
 
-本版沿用 [`7053232`](https://github.com/dgjszy/RobustSPR/commit/70532327afaf6873d49b0806737c16580094ca86) 的全部 Lean 源码、构建配置和依赖锁。里程碑提交只同步文档。Lean 与 mathlib 均为 `v4.30.0`，精确修订见 [lake-manifest.json](lake-manifest.json)。
+本版从 [v1.0.0](https://github.com/dgjszy/RobustSPR/releases/tag/v1.0.0) 的 Lean 与 mathlib 4.30.0 升级到 4.37.1，精确修订见 [lake-manifest.json](lake-manifest.json)。保留原有分类定理、各阶公开入口及审计的公理白名单。九阶两份大型证书仍由 `decide +kernel` 检查，构建时通过 `LEAN_NAT_MAX_SIZE` 调整整数资源上限。
 
-- 共 7,279 个 Lean 文件。使用本地增量缓存，默认构建通过 15,755 项任务。
-- 单独执行 [Audit.lean](Audit.lean) 检查 106,138 条公开及私有定理。传递公理仅有 `propext`、`Classical.choice`、`Quot.sound`。
-- 复核时可在具备私库读取权限的环境中运行以下命令。
+- 共 7,279 个 Lean 文件。使用新版 mathlib 缓存，在独立目录从源码重编所有项目模块。最终 `lake build` 通过 33,007 项任务。
+- [Audit.lean](Audit.lean) 检查 106,862 条定理声明，含 19,476 条私有定理。计数包括 Lean 生成的辅助证明，可能随工具链版本变化。传递公理仅有 `propext`、`Classical.choice`、`Quot.sound`。
+- 独立执行 `lake env lean Audit.lean` 得到相同计数。临时负例给私有定理引入额外公理，审计按预期拒绝。
+- 分别核验了 README 示例和三个分母约定下的原始量词。以 `import SPR` 重放旧九阶外部证明时，对一条余子式定理采用[局部展开设置](docs/Migration.md#从-lean-4300-升级到-4371)后通过。
+- 新工具链仍会报告部分旧名称弃用和代码风格警告。
+
+在具备私库读取权限的环境中，可运行以下命令复核。
 
 ```sh
-git clone --branch v1.0.0 --single-branch https://github.com/dgjszy/RobustSPR.git RobustSPR-v1.0.0
-cd RobustSPR-v1.0.0
+git clone --branch v1.1.0 --single-branch https://github.com/dgjszy/RobustSPR.git RobustSPR-v1.1.0
+cd RobustSPR-v1.1.0
 lake exe cache get
-LEAN_NUM_THREADS=2 lake build
+LEAN_NAT_MAX_SIZE=536870912 LEAN_NUM_THREADS=2 lake build
 lake env lean Audit.lean
 ```

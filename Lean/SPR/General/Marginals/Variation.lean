@@ -59,14 +59,14 @@ theorem continuous_tighten {X : Type*} [TopologicalSpace X] {H : X → RawBox n}
     intro i
     have hi := (continuous_apply i).comp hl
     by_cases he : i = Fin.last n
-    · simpa only [tighten, if_pos he] using hi
-    · simpa only [tighten, if_neg he] using hf.mul hi
+    · simpa only [tighten, if_pos he] using! hi
+    · simpa only [tighten, if_neg he] using! hf.mul hi
   · apply continuous_pi
     intro i
     have hi := (continuous_apply i).comp hu
     by_cases he : i = Fin.last n
-    · simpa only [tighten, if_pos he] using hf.mul hi
-    · simpa only [tighten, if_neg he] using hi
+    · simpa only [tighten, if_pos he] using! hf.mul hi
+    · simpa only [tighten, if_neg he] using! hi
 
 /-- A strictly failed input still fails strictly after a small increase. -/
 theorem small_change (hs : K.Stable) (ht : K.NegativeTests)

@@ -1,4 +1,3 @@
-import Mathlib
 import SPR.N5.Definitions.Basic
 
 /-!

@@ -67,7 +67,7 @@ theorem weak_coefficients (hs : K.Stable) {b : ℝ[X]} (hd : b.natDegree ≤ n)
     exact div_nonneg (hw _ ha w) (Complex.normSq_nonneg _)
   simp only [Segment.value, eval₂_mul, eval₂_C, Complex.coe_algebraMap, mul_comm (r : ℂ),
     div_mul_eq_div_div, Complex.div_ofReal_re] at h
-  simpa only [zero_mul] using (le_div_iff₀ hr).mp h
+  simpa only [zero_mul] using! (le_div_iff₀ hr).mp h
 
 /-- Strict column sums rule out even the zero-constant and lower-degree faces. -/
 theorem Negative.tests {v : Fin k → Fin 4} {q : Fin k → ℚ} {w : Fin k → ℝ}

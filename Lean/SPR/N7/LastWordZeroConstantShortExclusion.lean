@@ -102,7 +102,7 @@ theorem LastWordZeroConstantFactor.reject_short {p : Fin 3 → ℝ} {x : Fin 7 �
       have hpRead (i : Fin 3) : lastWordLatePhysical m T (q i) = p i := hpInv i
       have hxRead (i : Fin 7) : lastWordLatePhysical m T (t i) = x i := hxInv i
       simpa only [hpRead, hxRead, hα, hβ] using hmove)
-    (by simpa only [S, lastWordFlatAmplitude, mul_one] using hL') hCost.1 (by
+    (by simpa only [S, lastWordFlatAmplitude, mul_one] using! hL') hCost.1 (by
       dsimp only
       rw [one_mul]
       simp only [mul_one]

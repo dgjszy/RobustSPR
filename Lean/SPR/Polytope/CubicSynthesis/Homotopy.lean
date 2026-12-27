@@ -59,8 +59,10 @@ theorem continuation (α β γ : Parameter → Fin 3 → ℝ)
           compactG p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2) := by
         dsimp [compactG]
         fun_prop
-      exact hb.comp (ca.prodMk (cb.prodMk (cc.prodMk
-        (continuous_const.prodMk (continuous_subtype_val.comp
+      exact hb.comp (f := fun p : Parameter × (Fin 3 × Parameter) =>
+        (α p.1 p.2.1, β p.1 p.2.1, γ p.1 p.2.1, v, (p.2.2 : ℝ)))
+        (ca.prodMk (cb.prodMk (cc.prodMk
+        (continuous_const.prodMk (continuous_subtypeVal.comp
           (continuous_snd.comp continuous_snd))))))
     have he : ∀ᶠ σ in 𝓝 τ, ∀ q : K, 0 < f (σ,q) := by
       have hh := isCompact_univ.eventually_forall_of_forall_eventually

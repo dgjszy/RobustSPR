@@ -27,7 +27,7 @@ theorem deficit :
   have he (a : ℝ) : HasDerivAt (fun t => t-a) 1 B.m :=
     (hasDerivAt_sub_const_iff _).mpr (hasDerivAt_id' B.m)
   have hf : HasDerivAt B.U ((B.m-B.v)+(B.m-B.u)) B.m := by
-    simpa only [one_mul,mul_one] using (he B.u).mul (he B.v)
+    simpa only [one_mul,mul_one] using! (he B.u).mul (he B.v)
   refine ⟨_,(B.D.hasDerivAt B.m).fun_div (hf.const_mul I.ω) (mul_pos hw hu).ne',?_⟩
   have h₁ : 2*B.U B.m < B.m*((B.m-B.v)+(B.m-B.u)) := by
     unfold Layout.U

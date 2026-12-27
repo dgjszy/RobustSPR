@@ -73,6 +73,9 @@ theorem test_independent (h : L.test G) : independentNine L.table := by
   refine Fin.addCases (m := 5) (n := 5) ?_ ?_ i <;> intro j <;>
     simp only [joinBlocks, Fin.addCases_left, Fin.addCases_right, coeff_zero, Pi.zero_apply]
 
+-- Use the determinant identities without expanding the matrix entries.
+attribute [local irreducible] table signedMinor Matrix.det
+
 theorem test_rejects (h : L.test G) : ¬ L.oriented := by
   intro hs
   have hz := test_zero h

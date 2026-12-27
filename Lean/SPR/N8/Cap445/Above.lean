@@ -32,7 +32,7 @@ theorem above_rep {v : ℝ} (hs : 0 < s) (hv : 0 ≤ v) (ha : 0 < (a : ℝ))
     (ht : t = 4 + (5 * s + 8) * v) :
     Represents (above.data (a : ℝ) (s - (2 + 4 * v)) v) s t v (highLen a s t) := by
   have hp : 0 < t := by rw [ht]; positivity
-  rw [data, add_sub_cancel, ← ht]
+  simp only [data, add_sub_cancel, ← ht]
   exact ⟨zero_lt_one, by positivity, by ring, by ring, by ring,
     (div_mul_cancel₀ _ (show 80 * s + 8 * a * (s + 1) + a * t * s ≠ 0 by positivity)).symm⟩
 

@@ -16,7 +16,7 @@ open Polynomial Set
 variable {n : ℕ} (K : RawBox n)
 
 /-- The compact set of physical rows, with the leading endpoint included. -/
-def rows : Set (RowSpace n) :=
+noncomputable def rows : Set (RowSpace n) :=
   (fun x : RowSpace n × ℝ ↦ compactRow (n := n) (numeratorPoly x.1) x.2) ''
     (Icc K.lower K.upper ×ˢ Icc 0 1)
 

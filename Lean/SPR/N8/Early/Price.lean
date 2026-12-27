@@ -59,7 +59,7 @@ private theorem price_deriv {g : ℝ → ℝ} {a b c₁ c₂ c₃ u v j : ℝ}
     (normalized_deriv_gap a c₃ (sub_pos.mpr hc₃).ne')
   have hp : (c₁-a)*(c₂-a)*(c₃-a) ≠ 0 :=
     (mul_pos (mul_pos (sub_pos.mpr hc₁) (sub_pos.mpr hc₂)) (sub_pos.mpr hc₃)).ne'
-  convert (normalized_deriv_div hn hd hp).deriv using 1
+  convert! (normalized_deriv_div hn hd hp).deriv using 1
   unfold price
   ring
 

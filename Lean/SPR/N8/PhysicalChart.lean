@@ -84,7 +84,6 @@ theorem Matches.up_iff (h : k.Matches T) (i : Fin k.rows) :
     change 8 - (k.offset + i.val) + (k.offset + i.val) = 8
     omega
   have ht := congrArg (fun n : ℕ ↦ (-1 : ℝ)^n) he
-  dsimp only at ht
   rw [pow_add, pow_add, neg_one_pow_eq_pow_mod_two i.val] at ht
   have haux {x y z : ℝ} (hp : 0 < x * (y * z)) (hy : y = 1 ∨ y = -1) :
       0 < z ↔ (0 < x ∧ y = 1) ∨ (x < 0 ∧ y = -1) := by

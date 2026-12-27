@@ -77,7 +77,7 @@ theorem square : L.R = (C L.lower * X + C L.intercept) * L.quart ^ 2 := by
     exact L.last.zero true false (by decide) (by decide)
   obtain ⟨p,hp',hs⟩ := Sheet.divide (m := 1) (L.valid.sheet true false) hr.injective hp hz
   have he : L.R = L.quart^2 * p := by
-    simpa only [nodeProduct,Fin.prod_univ_four,quart] using hp'
+    simpa only [nodeProduct,Fin.prod_univ_four,quart] using! hp'
   have h₀ : Terms p 0 (p.coeff 1) (p.coeff 0) := ⟨hs.degree,rfl,rfl⟩
   have ht := (((((((h₀.times L.a).times L.b).times L.x).times L.y).times L.a).times
     L.b).times L.x).times L.y

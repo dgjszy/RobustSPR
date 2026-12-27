@@ -42,7 +42,6 @@ theorem pole_cost (hs : C.row = 6) (L : Twin.Pair) {N : Twin.Pair} (hn : C.Fact 
   have he := mul_lt_mul_of_pos_left (C.chunk_high hs L hd C.dx) hh
   rw [← C.dt_read hs L hn] at he
   apply lt_of_mul_lt_mul_left _ (mul_pos (sub_pos.mpr hd) hv).le
-  dsimp only
   rw [sq,sq (C.d - C.τ),sq (C.span C.d)] at he
   rw [sq]
   convert he using 1 <;> simp only [mul_assoc, mul_left_comm, mul_comm]

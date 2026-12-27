@@ -34,7 +34,6 @@ theorem first_cut :
     (fun _ _ _ h ↦ h) es).scale (second L.r L.c L.s L.d L.k L.h)
   refine ⟨S,((hr.plus hs).plus hS).change ?_ ?_ ?_ ?_⟩
   · intro t ht h₁ h₂
-    dsimp only
     rw [Z,decompose L.rs (L.sv.trans L.vk) h₁ h₂ ht L.kh,tail,scale₀,scale₀,
       ← neg_sub L.r,← neg_sub L.s]
     simp only [div_neg_eq_neg_div]

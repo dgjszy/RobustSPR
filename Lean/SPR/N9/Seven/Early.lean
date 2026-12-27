@@ -33,7 +33,7 @@ theorem slope_identity :
     exact A.nonneg _ ht
   have hh : HasDerivAt B.H
       (-(B.P.M B.P.w) * B.allowance * (B.o - B.P.w) - B.P.H B.P.w) B.P.w := by
-    simpa only [H,mul_neg_one,← sub_eq_add_neg] using
+    simpa only [H,mul_neg_one,← sub_eq_add_neg] using!
       B.slopeH.mul ((hasDerivAt_id' B.P.w).const_sub B.o)
   have he := hm.hasDerivAt_eq_zero (h.sub (k.mul (hh.add A.diff)))
   rw [A.thirdEq] at he

@@ -117,7 +117,6 @@ theorem quadratic_contact_top_positive {p : ℝ[X]} (hd : p.natDegree ≤ 2)
       rw [← he]; exact hz)
   have hdiff : p.coeff 1+2*p.coeff 2*r=0 := by
     have hh := congrArg (fun q : ℝ[X] => q.derivative.eval r) he
-    dsimp only at hh
     rw [hder] at hh
     simp at hh
     nlinarith
@@ -134,12 +133,10 @@ theorem quadratic_zero_constant_contact {p : ℝ[X]} (hd : p.natDegree ≤ 2)
   have he := quadratic_representation hd
   have hroot : p.coeff 0+p.coeff 1*r+p.coeff 2*r^2=0 := by
     have hh := congrArg (fun q : ℝ[X] => q.eval r) he
-    dsimp only at hh
     rw [hz] at hh
     simpa using hh.symm
   have hdiff : p.coeff 1+2*p.coeff 2*r=0 := by
     have hh := congrArg (fun q : ℝ[X] => q.derivative.eval r) he
-    dsimp only at hh
     rw [hder] at hh
     simp at hh
     nlinarith

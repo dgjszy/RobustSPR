@@ -135,7 +135,7 @@ theorem balanced_word_impossible {K : Box 7} (hs : K.Stable) (hf : ¬ K.HasSPR)
     obtain ⟨h₆, he⟩ := septic_even_axis_eval_scaled hJ₀.1 hJ₀.2.1 (hs _ hJ₀)
     change 0 < (evenAxis J₀).eval 0
     rw [he]
-    simpa only [sub_zero] using mul_pos h₆ (mul_pos (mul_pos (J.even_pos 0) (J.even_pos 1)) (J.even_pos 2))
+    simpa only [sub_zero] using! mul_pos h₆ (mul_pos (mul_pos (J.even_pos 0) (J.even_pos 1)) (J.even_pos 2))
   have hUk : 0 < U.eval (F.odd 1) := by
     rw [← hEOdd]
     change 0 < (evenEnd K false).eval (E.odd 1)
@@ -147,7 +147,7 @@ theorem balanced_word_impossible {K : Box 7} (hs : K.Stable) (hf : ¬ K.HasSPR)
     exact middle_odd_eval_even_pos J h₆ he
   exact balanced_exclusion_of_root_charts R F hB₆ zero_lt_one hH₆ zero_lt_one hBe
     (by simpa only [map_one, one_mul] using hBo)
-    hFe (by simpa only [map_one, one_mul] using hFo)
+    hFe (by simpa only [map_one, one_mul] using! hFo)
     ((rEven 0 0).1 (by decide)) ((sEven 0 0 (by decide)).2 (by decide))
     ((sEven 1 0 (by decide)).1 (by decide)) ((rOdd 1 0).2 (by decide)) ((rOdd 2 0).1 (by decide))
     ((sEven 2 1 (by decide)).2 (by decide)) ((sEven 3 1 (by decide)).1 (by decide))

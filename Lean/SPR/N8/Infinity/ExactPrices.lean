@@ -36,7 +36,6 @@ theorem exact_left (hu : u ∈ Ico (0 : ℝ) 1) :
   have hf := add_pos c.pp zero_lt_one
   have hp := M.left _ (M.inside_left hu)
   apply lt_of_mul_lt_mul_left _ M.v_pos_lo.le
-  dsimp only
   rw [← mul_assoc,← mul_assoc (M.lo M.v) (M.L₁ _ _),M.mixed he.ne' hf.ne',
     M.p_read,← M.transform₁ he.ne']
   convert mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hp (pow_pos he 7))
@@ -70,7 +69,6 @@ theorem exact_right (hu : u ∈ Ico (0 : ℝ) 1) :
   rw [M.q_read,mul_neg_one,← sub_eq_add_neg] at hb
   rw [mul_neg,← sub_eq_add_neg _ (c.o*u)] at ha
   apply lt_of_mul_lt_mul_left _ M.v_pos_lo.le
-  dsimp only
   rw [← mul_assoc,← mul_assoc (M.lo M.v) (M.L₀ _ _),M.mixed he.ne' hf.ne',
     M.q_read,← M.transform₀ he.ne']
   exact scaled_right he hf M.v_pos ha hb hp

@@ -51,7 +51,7 @@ theorem weak_eval (t : ℝ) :
     (D.P false).eval t = (D.P false).coeff 4 *
       ((t-D.w 1)*(t-D.w 3)*(t-D.w 5)*(t-D.w 7)) := by
   have he := congrArg (eval t) (Shift.factor h.w_order.injective h.hi h.w_zero)
-  simpa only [eval_mul,eval_C,eval_nodeProduct,Fin.prod_univ_four] using he
+  simpa only [eval_mul,eval_C,eval_nodeProduct,Fin.prod_univ_four] using! he
 
 theorem third (e u : Bool) (h₁ : D.z e u 1 < x) (h₂ : x < D.z e u 2) :
     0 < (D.A e u).eval x := by

@@ -18,7 +18,7 @@ theorem epsilon_limit : Tendsto epsilon atTop (𝓝 0) := by
   have hh : Tendsto (fun n : ℕ => (n:ℝ)+1) atTop atTop :=
     tendsto_atTop_mono (fun n => (by linarith : (n:ℝ) ≤ (n:ℝ)+1))
       tendsto_natCast_atTop_atTop
-  simpa [epsilon] using tendsto_inv_atTop_zero.comp hh
+  simpa [epsilon] using! tendsto_inv_atTop_zero.comp hh
 
 theorem pairing_positive_of_spr {a p : ℝ[X]} (h : Segment.FrequencySPR a p) (ω : ℝ) :
     0 < Segment.pairing a p ω := by

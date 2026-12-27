@@ -50,9 +50,9 @@ theorem Fits.inj (h : Fits n d p) :
 
 theorem codeBound {m : E} (h : ∀ i, m i ≤ d i) (a : ℕ) : code d m a < count d a := by
   induction a with
-  | zero => simp [code, count]
+  | zero => simp [Certificate.Radix.code, count]
   | succ a ih =>
-    rw [code, count]
+    rw [Certificate.Radix.code, count]
     have ht := Nat.mul_le_mul_right (d a + 1) (Nat.succ_le_of_lt ih)
     rw [Nat.succ_mul] at ht
     have := h a

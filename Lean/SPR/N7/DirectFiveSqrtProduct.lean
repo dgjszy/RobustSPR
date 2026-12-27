@@ -32,7 +32,7 @@ private theorem multiplier_first (b c d : ℝ) {r : ℝ} (hr : 0 < r) :
     HasDerivAt (cubicRootMultiplier b c d) (cubicRootMultiplierFirst b d r) r := by
   have h := (((((hasDerivAt_id r).pow 2).neg.add ((hasDerivAt_id r).const_mul b)).sub_const c).add
     ((hasDerivAt_const r d).div (hasDerivAt_id r) hr.ne'))
-  convert h using 1
+  convert! h using 1
   unfold cubicRootMultiplierFirst
   norm_num only [Pi.pow_apply, Nat.cast_ofNat, Nat.reduceSub, pow_one, id_eq, mul_one, zero_mul, zero_sub]
   ring
@@ -41,7 +41,7 @@ private theorem multiplier_second (b d : ℝ) {r : ℝ} (hr : 0 < r) :
     HasDerivAt (cubicRootMultiplierFirst b d) (cubicRootMultiplierSecond d r) r := by
   have h := (((hasDerivAt_id r).const_mul (-2)).add_const b).sub
     ((hasDerivAt_const r d).div ((hasDerivAt_id r).pow 2) (pow_ne_zero _ hr.ne'))
-  convert h using 1
+  convert! h using 1
   unfold cubicRootMultiplierSecond
   norm_num only [Pi.pow_apply, Nat.cast_ofNat, Nat.reduceSub, pow_one, id_eq, mul_one, zero_mul, zero_sub]
   field_simp [hr.ne']
@@ -51,7 +51,7 @@ private theorem multiplier_third (d : ℝ) {r : ℝ} (hr : 0 < r) :
     HasDerivAt (cubicRootMultiplierSecond d) (cubicRootMultiplierThird d r) r := by
   have h := ((hasDerivAt_const r (2 * d)).div ((hasDerivAt_id r).pow 3)
     (pow_ne_zero _ hr.ne')).const_add (-2)
-  convert h using 1
+  convert! h using 1
   unfold cubicRootMultiplierThird
   norm_num only [Pi.pow_apply, Nat.cast_ofNat, Nat.reduceSub, pow_one, id_eq, mul_one, zero_mul, zero_sub]
   field_simp [hr.ne']
@@ -89,7 +89,7 @@ theorem hasDerivAt_cubicRootProductFirst {δ : ℝ} (hδ : 0 ≤ δ) (b c d : �
     HasDerivAt (cubicRootProductFirst δ b c d) (cubicRootProductSecond δ b c d r) r := by
   have h₁ := (hasDerivAt_outerSqrtFirst hδ hr).mul (multiplier_first b c d hr)
   have h₂ := (hasDerivAt_outerSqrt hδ hr).mul (multiplier_second b d hr)
-  convert h₁.add h₂ using 1
+  convert! h₁.add h₂ using 1
   unfold cubicRootProductSecond
   ring
 
@@ -99,7 +99,7 @@ theorem hasDerivAt_cubicRootProductSecond {δ : ℝ} (hδ : 0 ≤ δ) (b c d : �
   have h₁ := (hasDerivAt_outerSqrtSecond hδ hr).mul (multiplier_first b c d hr)
   have h₂ := ((hasDerivAt_outerSqrtFirst hδ hr).const_mul 2).mul (multiplier_second b d hr)
   have h₃ := (hasDerivAt_outerSqrt hδ hr).mul (multiplier_third d hr)
-  convert (h₁.add h₂).add h₃ using 1
+  convert! (h₁.add h₂).add h₃ using 1
   unfold cubicRootProductThird
   ring
 

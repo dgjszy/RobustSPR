@@ -41,7 +41,7 @@ theorem lastWordCayley_cubic_deflate {R : ℝ[X]} {r : ℝ}
       have hi₁ : i ≠ 1 := by omega
       have hi₂ : i ≠ 2 := by omega
       simp [lastWordCayleyQuadratic, coeff_add, coeff_C_mul, coeff_C, coeff_X, coeff_X_pow,
-        hi₀, Ne.symm hi₁, hi₂]
+        hi₀, hi₁, hi₂]
   exact hQ.trans (congrArg ((X - C r) * ·) he)
 
 /-- Factoring the actual sextic at its three ordered reference roots

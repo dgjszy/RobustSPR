@@ -31,10 +31,13 @@ theorem upper_top : 0 < (C.sheet true true).coeff 9 := by
 
 theorem falling (ht : C.M.t 0 = 0) : C.Lp.coeff 16 < 0 := by
   have h : (C.F false*C.H false).coeff 7 < 0 := by
-    erw [coeff_mul_add_eq_of_natDegree_le (C.edge false false) C.cubic]
+    have hd : (C.F false).natDegree ≤ 4 := C.edge false false
+    rw [show 7 = 4 + 3 by decide, coeff_mul_add_eq_of_natDegree_le hd C.cubic]
     exact mul_neg_of_pos_of_neg (C.Fp false) (neg_pos.mp C.μp)
-  erw [C.cross,coeff_add,coeff_mul_add_eq_of_natDegree_le C.small7 C.upper9,
-    coeff_mul_add_eq_of_natDegree_le C.large8 C.lower8,C.top_zero ht,mul_zero,add_zero]
+  have hs := coeff_mul_add_eq_of_natDegree_le C.small7 C.upper9
+  have hl := coeff_mul_add_eq_of_natDegree_le C.large8 C.lower8
+  norm_num only at hs hl
+  rw [C.cross, coeff_add, hs, hl, C.top_zero ht, mul_zero, add_zero]
   exact mul_neg_of_neg_of_pos h C.upper_top
 
 end Chart

@@ -59,7 +59,6 @@ private theorem costly {t x : ℝ} (ht : 0 < t) (hx : t < x) (hξ : x < T.ξ)
     (mul_pos ht (sub_pos.mpr (hx.trans hξ)))).trans_le h₁
   have ha := mul_lt_mul_of_pos_left hm (mul_pos (ht.trans hx) (sub_pos.mpr hξ))
   have hb := congrArg (fun y : ℝ ↦ t*(T.ξ-t)*y) h₂
-  dsimp only at hb
   unfold line at ha hb
   apply lt_of_mul_lt_mul_left _ (sub_pos.mpr hx).le
   linarith only [ha,hb]

@@ -28,7 +28,7 @@ theorem affine_rate (ht : t ≤ C.v) :
     Rate t (affine C) ((C.i-C.K)/affine C t) := by
   unfold Rate
   rw [mul_div_cancel₀ _ (affine_pos ht).ne']
-  convert ((((hasDerivAt_id' t).sub_const C.u).mul_const (C.K-C.i)).const_sub
+  convert! ((((hasDerivAt_id' t).sub_const C.u).mul_const (C.K-C.i)).const_sub
     ((C.K-C.u)*(C.v-C.i))) using 1
   ring
 

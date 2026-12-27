@@ -33,7 +33,7 @@ private theorem hasDerivAt_shift (h t : ℝ) : HasDerivAt (fun x : ℝ ↦ x + h
 private theorem deriv_shift_mul {f : ℝ → ℝ} {h t : ℝ} (hf : DifferentiableAt ℝ f t) :
     deriv (fun x ↦ (x + h) * f x) t = (t + h) * deriv f t + f t := by
   have hd := ((hasDerivAt_shift h t).mul hf.hasDerivAt).deriv
-  simpa only [one_mul, add_comm] using hd
+  simpa only [one_mul, add_comm] using! hd
 
 /-- Multiplication by a linear factor retains the lower Hermite difference in each formula. -/
 theorem shifted_product_hermite {f : ℝ → ℝ} {u v h : ℝ} (huv : u < v)
@@ -92,10 +92,12 @@ theorem remove_increasing_factor {g : ℝ → ℝ} {u v h k : ℝ}
   have hdata := shifted_product_hermite (h := h) huv hdu hdv
   have hreplace : (fun t ↦ (t + h) * d t) =ᶠ[𝓝 u] g := by
     filter_upwards [Ioi_mem_nhds hu] with t ht
+    change 0 < t at ht
     change (t + h) * (g t / (t + h)) = g t
     field_simp [(add_pos ht hh).ne']
   have hreplace' : (fun t ↦ (t + h) * d t) =ᶠ[𝓝 v] g := by
     filter_upwards [Ioi_mem_nhds hv] with t ht
+    change 0 < t at ht
     change (t + h) * (g t / (t + h)) = g t
     field_simp [(add_pos ht hh).ne']
   have huEq : (u + h) * d u = g u := hreplace.eq_of_nhds
@@ -125,11 +127,11 @@ def projectiveBase (A D E t : ℝ) : ℝ := t^2 / (A * t^2 + D * t + E)
 private theorem projectiveBase_hasDerivAt {A D E t : ℝ} (ht : A * t^2 + D * t + E ≠ 0) :
     HasDerivAt (projectiveBase A D E) (t * (D * t + 2 * E) / (A * t^2 + D * t + E)^2) t := by
   have hnum : HasDerivAt (fun t : ℝ ↦ t^2) (2 * t) t := by
-    simpa using (hasDerivAt_id t).pow 2
+    simpa using! (hasDerivAt_id t).pow 2
   have hden : HasDerivAt (fun t : ℝ ↦ A * t^2 + D * t + E) (A * (2 * t) + D) t := by
-    simpa only [mul_one] using
+    simpa only [mul_one] using!
       (HasDerivAt.add (hnum.const_mul A) ((hasDerivAt_id t).const_mul D)).add_const E
-  convert hnum.div hden ht using 1
+  convert! hnum.div hden ht using 1
   ring
 
 private theorem projective_den_pos {A D E t : ℝ}
@@ -242,6 +244,7 @@ theorem remove_projectiveFactors {fs : List (ℝ × ℝ)} {f : ℝ → ℝ} {u v
     let drop (t : ℝ) := g t + (k - h) * (g t / (t + h))
     have heq {x : ℝ} (hx : 0 < x) : drop =ᶠ[𝓝 x] d := by
       filter_upwards [Ioi_mem_nhds hx] with t ht
+      change 0 < t at ht
       change ((t + h) / (t + k)) * d t + (k - h) * (((t + h) / (t + k)) * d t / (t + h)) = d t
       field_simp [(add_pos ht hh).ne', (add_pos ht (hh.trans hhk)).ne']
       ring

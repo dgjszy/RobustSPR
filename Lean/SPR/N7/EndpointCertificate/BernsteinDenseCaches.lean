@@ -65,7 +65,6 @@ theorem inputTensor_eq (deg : Index) (p : List Term) :
   dsimp only
   apply congrArg (Array.ofFn (n := deg.2.1 + 1))
   funext j
-  dsimp only
   apply congrArg (Array.ofFn (n := deg.2.2 + 1))
   funext k
   rw [List.filter_filter]

@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Topology.Order.Compact
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic
 
 /-!
 # One positive perturbation on a compact domain

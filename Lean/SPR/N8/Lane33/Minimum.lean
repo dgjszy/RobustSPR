@@ -72,7 +72,6 @@ theorem smaller (h : 1 ≤ B.z + B.s) : B.minimum = B.second := by
   have h₂ := mul_le_mul_of_nonneg_left
     (one_le_mul_of_one_le_of_one_le H.n1.le h₁.le) H.sp.le
   have e := congrArg (fun a => B.n * a) H.sn
-  dsimp only at e
   rw [show B.z = B.n - 1 by unfold n; ring] at h₂
   linarith only [e, h₂]
 

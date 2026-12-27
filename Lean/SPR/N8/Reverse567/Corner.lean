@@ -56,7 +56,6 @@ theorem Data.factorB :
   field_simp
   have ht := congrArg (fun t => (B.h-B.b)*(B.l-B.b)*(B.b-B.r)*(B.b-B.ρ)*
     (B.s-B.b)*(B.γ-B.b)*(B.b-B.π)*(B.δ-B.b)*t) H.balance
-  dsimp only at ht
   linarith only [ht,congrArg (fun t => B.ρ*B.π*B.γ*B.δ*t) hr]
 
 set_option maxHeartbeats 600000 in

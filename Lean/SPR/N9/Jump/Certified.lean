@@ -71,7 +71,8 @@ theorem certified (h : check a n = true)
   have hw : 0 ≤ value (pt p b e l 0 0) (start a n) := by
     refine pull hv ?_ ?_ ?_
     · norm_num [value,N]
-    · simp only [value,N,pt,Nat.cast_one,mul_one,mul_div_cancel₀ _ hi.ne']
+    · simp only [value,N,pt,Nat.cast_one,mul_one]
+      exact mul_div_cancel₀ _ hi.ne'
     · intro j hj
       match j with
       | 0 | 1 | 2 | 3 | 4 | 5 | _ + 6 => first | rfl | exact False.elim (hj rfl)

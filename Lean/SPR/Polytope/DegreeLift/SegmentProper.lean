@@ -55,7 +55,7 @@ theorem segment_exact_proper {a₀ a₁ : ℝ[X]} (hm₀ : a₀.Monic) (hm₁ : 
       natDegree_add_le_of_degree_le (by omega)
         ((natDegree_smul_le _ _).trans (by rw [natDegree_X_pow]))
     apply natDegree_eq_of_le_of_coeff_ne_zero hle
-    simpa [b,coeff_add,coeff_smul] using hne
+    simpa [b,coeff_add,AddMonoidAlgebra.coeff_smul_apply] using hne
   · simpa [b,hd] using h1 ε hε (hεδ.trans (min_le_right _ _))
 
 end

@@ -20,6 +20,7 @@ variable {L} {p : ℝ[X]} (h : L.Residual p)
 include h
 
 
+set_option maxHeartbeats 800000 in
 theorem descends : p.eval L.d < p.eval L.c := by
   have hp := h.pos (L.pos_c true)
   have hq := h.pos (L.pos_d true)

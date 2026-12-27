@@ -76,8 +76,8 @@ theorem strict_product_at_root (x : ℝ) (hx : 0 < x) (u v : Bool) :
         exact mul_ne_zero hx.ne' hG
     have hz := (mul_eq_zero.mp heq.symm).resolve_left hQ
     have hbad := hs _ (parityCorner_mem K u v)
-    exact (axes_not_both_zero hbad hx) ⟨by rwa [evenAxis_parityCorner],
-      by rwa [oddAxis_parityCorner]⟩
+    exact (axes_not_both_zero hbad hx) ⟨by rw [evenAxis_parityCorner]; exact he,
+      by rw [oddAxis_parityCorner]; exact hz⟩
   · intro ho
     have hh := hw' v u
     rw [ho, mul_zero, add_zero] at hh
@@ -95,8 +95,8 @@ theorem strict_product_at_root (x : ℝ) (hx : 0 < x) (u v : Bool) :
       · simpa only [comparisonEven, if_neg h] using hF
     have hz := (mul_eq_zero.mp heq.symm).resolve_left hP
     have hbad := hs _ (parityCorner_mem K v u)
-    exact (axes_not_both_zero hbad hx) ⟨by rwa [evenAxis_parityCorner],
-      by rwa [oddAxis_parityCorner]⟩
+    exact (axes_not_both_zero hbad hx) ⟨by rw [evenAxis_parityCorner]; exact hz,
+      by rw [oddAxis_parityCorner]; exact ho⟩
 
 /-- The signs of the reduced weak axes coincide with the quadrant table. -/
 theorem PhaseChart.Realizes.signed_axes (h : PhaseChart.Realizes T B k p q)

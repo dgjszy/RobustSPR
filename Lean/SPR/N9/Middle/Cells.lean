@@ -43,7 +43,7 @@ theorem cell0 (H : Cube x b v (2 * m) r)
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | _ + 8 => first | rfl | exact False.elim (hj rfl)
   cases e <;> cases l <;> simpa only [basic,total,price,angle,base,subtract,quotient,
     den,g₀,g₁,value,Fold.args,N,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
-    Bool.false_eq_true, Nat.succ_ne_zero, ↓reduceIte] using hf
+    Bool.false_eq_true, Nat.succ_ne_zero, ↓reduceIte] using! hf
 
 set_option maxHeartbeats 2000000 in
 -- Evaluate the full price and angle expression for all four endpoint choices.
@@ -64,7 +64,7 @@ theorem cell1 (H : Cube x b u (4 * m - 2) r)
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | _ + 8 => first | rfl | exact False.elim (hj rfl)
   cases e <;> cases l <;> simpa only [basic,total,price,angle,base,subtract,quotient,
     den,g₀,g₁,value,Fold.args,N,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
-    Bool.false_eq_true, Nat.succ_ne_zero, ↓reduceIte] using ht
+    Bool.false_eq_true, Nat.succ_ne_zero, ↓reduceIte] using! ht
 
 set_option maxHeartbeats 2000000 in
 -- Evaluate the full price and angle expression for all four endpoint choices.
@@ -93,6 +93,6 @@ theorem cell2 (H : Cube x v u (4 * m - 3) r)
       | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | _ + 8 => first | rfl | exact False.elim (hj rfl)
   cases e <;> cases l <;> simpa only [basic,total,price,angle,base,subtract,quotient,
     den,g₀,g₁,value,Fold.args,N,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,
-    Bool.false_eq_true, Nat.succ_ne_zero, ↓reduceIte] using hf
+    Bool.false_eq_true, Nat.succ_ne_zero, ↓reduceIte] using! hf
 end
 end SPR.N9.Middle

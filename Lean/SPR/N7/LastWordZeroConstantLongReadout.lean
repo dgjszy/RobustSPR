@@ -122,7 +122,7 @@ theorem LastWordZeroConstantFactor.long_readout {p : Fin 3 → ℝ} {x : Fin 7 �
   have hq : StrictMono q := fun i _ hij ↦ hFlat (hpPos i) (hp hij)
   have huOrd : StrictMono u := fun _ _ hi ↦ lastWordCayleyCoordinate_strictMono 0 (hq hi)
   have hr (i : Fin 3) : q i = u i - (u i)⁻¹ := by
-    simpa only [lastWordCayleyFrequency, zero_add] using
+    simpa only [lastWordCayleyFrequency, zero_add] using!
       (lastWordCayleyFrequency_coordinate 0 (q i)).symm
   have hq₀₁ := hq (show (0 : Fin 3) < 1 by decide)
   have hq₁₂ := hq (show (1 : Fin 3) < 2 by decide)
@@ -163,6 +163,7 @@ theorem LastWordZeroConstantFactor.long_readout {p : Fin 3 → ℝ} {x : Fin 7 �
   have hQi₁ : u 2 < Q⁻¹ := by
     apply ((lastWordCayleyFrequency_strictMono 0).lt_iff_lt (hu 2) (inv_pos.mpr hQ)).mp
     have h : lastWordCayleyFrequency 0 (u 2) = q 2 := lastWordCayleyFrequency_coordinate _ _
+    change lastWordCayleyFrequency 0 (u 2) < lastWordCayleyFrequency 0 Q⁻¹
     rw [h, lastWordCayleyFrequency, zero_add, inv_inv, ← hQi]
     exact hwT
   have hDw : D ≤ ((u 2) ^ 2)⁻¹ := by

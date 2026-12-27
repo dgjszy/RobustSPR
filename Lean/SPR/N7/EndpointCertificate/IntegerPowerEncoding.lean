@@ -87,7 +87,7 @@ theorem encodePowerTerms_coeff_bound (p : List IntegralPowerTerm) (i : ℕ) :
     simp only [encodePowerTerms, List.map_cons, List.sum_cons, coeff_add, integralPowerBudget]
     apply (abs_add_le _ _).trans
     apply add_le_add _ ih
-    rw [coeff_monomial]
+    rw [coeff_monomial, Finsupp.single_apply]
     split_ifs
     · exact le_rfl
     · simpa only [abs_zero] using abs_nonneg a.2

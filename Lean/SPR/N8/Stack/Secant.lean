@@ -46,7 +46,7 @@ theorem strictly :
   have hh := B.rel_lower A.xy B.xt
   rw [B.reading] at hh
   refine lt_of_lt_of_le ?_ hh
-  convert mul_lt_mul_of_pos_left he (mul_pos hc B.dp) using 1
+  convert! mul_lt_mul_of_pos_left he (mul_pos hc B.dp) using 1
   unfold den
   ring
 

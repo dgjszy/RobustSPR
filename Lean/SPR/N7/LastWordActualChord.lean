@@ -213,7 +213,7 @@ theorem lastWord_actual_chord {F H V G : ℝ[X]} {t : Fin 7 → ℝ} {p : Fin 3 
   dsimp only at hschur
   rw [hη, hA, hB] at hschur
   have hchord := lastWord_schur_chord hp₀ hxb hby hyc hcz hub hcv hSb hSy hSc
-    (by simpa only [sub_zero] using lastWord_schur_common_scale hr hA₀ hB₀ hschur)
+    (by simpa only [sub_zero] using! lastWord_schur_common_scale hr hA₀ hB₀ hschur)
   exact lastWord_chord_charge_neg hub hby hyc hcv hchord
 
 end SPR.N7

@@ -16,13 +16,13 @@ def growth (a : ℝ) (f g : ℝ → ℝ) (t : ℝ) := excess a f g t / (t-a)^3
 variable {a m : ℝ} {f g : ℝ → ℝ}
 
 theorem line_deriv (t : ℝ) : HasDerivAt (line a f g) (g a) t := by
-  simpa only [one_mul] using
+  simpa only [one_mul] using!
     ((((hasDerivAt_id' t).sub_const a).mul_const (g a)).const_add (f a))
 
 theorem grow {t : ℝ} (ht : a < t) (df : HasDerivAt f (g t) t) :
     HasDerivAt (rest a f g) (growth a f g t) t := by
   have h := sub_pos.mpr ht
-  convert (df.sub (line_deriv (a := a) (f := f) (g := g) t)).div
+  convert! (df.sub (line_deriv (a := a) (f := f) (g := g) t)).div
     (((hasDerivAt_id' t).sub_const a).pow 2)
     (sq_pos_of_pos h).ne' using 1
   simp only [growth,excess,line,Pi.pow_apply,Pi.sub_apply]

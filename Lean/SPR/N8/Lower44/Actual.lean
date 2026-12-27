@@ -69,7 +69,6 @@ theorem lower (z : ℝ) :
     (normalized R h N)
   unfold trueH gain cubic
   apply mul_left_cancel₀ N.sp.ne'
-  dsimp only at ht
   linarith only [he,ht]
 
 end

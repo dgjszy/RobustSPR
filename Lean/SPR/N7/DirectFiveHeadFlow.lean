@@ -47,7 +47,7 @@ theorem hasDerivAt_relative (hab : J.a ≠ J.b) {β : ℝ → ℝ} {w d t : ℝ}
   have hd : outer w (β w) t ≠ 0 :=
     mul_ne_zero (pow_ne_zero _ (sub_ne_zero.mpr hwt)) htβ
   have hquot := hP.div hD hd
-  convert hquot using 1
+  convert! hquot using 1
   norm_num only [leval_apply, id_eq, Nat.cast_ofNat, Nat.reduceSub, pow_one]
   change _ =
     (((J.lastPartial w (β w)).eval t + d * (J.shiftPartial w).eval t) *

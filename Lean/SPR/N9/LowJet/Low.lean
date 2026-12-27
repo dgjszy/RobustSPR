@@ -23,7 +23,6 @@ theorem x1 : P.x < 1 := (div_lt_one P.qp).mpr P.pq
 theorem xq : P.x * P.q = P.p := div_mul_cancel₀ _ P.qp.ne'
 theorem T₁_x : P.T₁ * (P.p + P.x) = (P.p + 1) * (P.p + P.x * P.L) := by
   have h := congrArg (fun z => P.x * z) P.T₁_eq
-  dsimp at h
   linarith only [h,congrArg (fun z => (P.T₁ - (P.p + 1)) * z) P.xq]
 
 theorem cap_ge : P.Γ ≤ P.capΓ :=

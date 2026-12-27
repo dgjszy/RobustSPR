@@ -22,9 +22,10 @@ private theorem one_sub_mul_slit (v : ℝ) {z : ℂ} (hz : 0 < z.im) :
     right
     simpa [Complex.mul_im] using mul_ne_zero hv hz.ne'
 
+set_option maxHeartbeats 1000000 in
 theorem traceKernel_normalized (v : ℝ) : NormalizedPick (fun z ↦ traceKernel z v) 1 := by
   have hn (z : ℂ) : AnalyticAt ℂ (fun z : ℂ ↦ 1-(v : ℂ)*z) z := by fun_prop
-  refine ⟨fun z hz ↦ analyticAt_id.div (hn z) (slitPlane_ne_zero (one_sub_mul_slit v hz)),
+  refine ⟨fun z hz ↦ analyticAt_id.fun_div (hn z) (slitPlane_ne_zero (one_sub_mul_slit v hz)),
     ?_, by unfold traceKernel; fun_prop (disch := simp),
     by simp [traceKernel], ?_⟩
   · intro z hz
@@ -36,7 +37,7 @@ theorem traceKernel_normalized (v : ℝ) : NormalizedPick (fun z ↦ traceKernel
   · unfold traceKernel
     have hd : HasDerivAt (fun z : ℂ ↦ 1-(v : ℂ)*z) (-(v : ℂ)) 0 := by
       simpa using ((hasDerivAt_id (0 : ℂ)).const_mul (v : ℂ)).const_sub 1
-    simpa using (hasDerivAt_id (0 : ℂ)).div hd (by simp)
+    simpa using! (hasDerivAt_id (0 : ℂ)).fun_div hd (by simp)
 
 theorem positiveKernelSum_normalized {N : ℕ} (v w : Fin N → ℝ)
     (hw : ∀ j, 0 ≤ w j) :
@@ -100,8 +101,8 @@ theorem traceLog_derivative {N : ℕ} (s v : Fin N → ℝ) :
     simpa using ((hasDerivAt_id (0 : ℂ)).const_mul (v j : ℂ)).const_sub 1
   have he (j : Fin N) : HasDerivAt (fun z : ℂ ↦ Complex.log (1-(v j : ℂ)*z))
       (-(v j : ℂ)) 0 := by
-    have h := (hasDerivAt_log (show (1-(v j : ℂ)*0) ∈ slitPlane by simp)).comp 0 (hd j)
-    simpa using h
+    have h := (hasDerivAt_log (show (1-(v j : ℂ)*0) ∈ slitPlane by simp)).comp 0 (h := fun z : ℂ ↦ 1-(v j : ℂ)*z) (hd j)
+    simpa using! h
   unfold traceLog
   push_cast
   simpa using HasDerivAt.fun_sum (u := Finset.univ) (fun j _ ↦ (he j).const_mul (-(s j : ℂ)))
@@ -115,8 +116,8 @@ private theorem integral_traceKernel {z : ℂ} (hz : 0 < z.im) (v : ℝ) :
   have hd (u : ℝ) : HasDerivAt (fun u : ℝ ↦ -Complex.log (1-(u : ℂ)*z)) (traceKernel z u) u := by
     have hl : HasDerivAt (fun u : ℝ ↦ 1-(u : ℂ)*z) (-z) u := by
       simpa using (((hasDerivAt_id u).ofReal_comp).mul_const z).const_sub (1 : ℂ)
-    have hh := ((hasDerivAt_log (one_sub_mul_slit u hz)).scomp u hl).neg
-    simpa [traceKernel, smul_eq_mul, div_eq_mul_inv, mul_comm] using hh
+    have hh := ((hasDerivAt_log (one_sub_mul_slit u hz)).scomp u (h := fun x : ℝ ↦ 1-(x : ℂ)*z) hl).neg
+    simpa [traceKernel, smul_eq_mul, div_eq_mul_inv, mul_comm] using! hh
   have hh := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun u _ ↦ hd u)
     ((continuous_traceKernel hz).intervalIntegrable 0 v)
   simpa using hh

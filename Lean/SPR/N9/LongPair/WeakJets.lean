@@ -30,7 +30,7 @@ private theorem split4 {a b c d : ℝ} {P : ℝ[X]}
     · exact hc
     · exact he
   simpa only [nodeProduct,Fin.prod_univ_four,Matrix.cons_val_zero,Matrix.cons_val_one,
-    Matrix.cons_val_succ,mul_assoc] using Shift.factor (quartet hab hbc hcd).injective hd hz
+    Matrix.cons_val_succ,mul_assoc] using! Shift.factor (quartet hab hbc hcd).injective hd hz
 
 theorem jetX :
     jet C.span C.Xw = const C.hi*(C.S C.r*C.S C.s*C.S C.h*C.S C.l) := by

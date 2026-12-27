@@ -33,7 +33,7 @@ theorem main : Strong F.toParams F.path F.rate F.curve := by
     (sub_nonneg.mpr F.J1.le) zero_le_one F.a1.le
   have hb := (hj.step (sub_nonneg.mpr F.IB.le) F.Ip.le (F.IB.trans F.BA).le).step
     (sub_nonneg.mpr (F.CI.trans F.IB).le) F.Cp.le F.CA.le
-  convert hb.step F.νp le_rfl F.ap.le using 1 <;>
+  convert! hb.step F.νp le_rfl F.ap.le using 1 <;>
     simp only [curve,rate,first,second] <;> ring
 
 theorem curve_pos : F.a^2 < F.curve := F.main.2

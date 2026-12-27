@@ -43,7 +43,7 @@ theorem cubic :
 theorem poles :
     Reading L.a L.b (Envelope.poles L.γ L.j) ((1-L.drop L.γ)*(1-L.drop L.j))
       (-L.drop L.γ-L.drop L.j) := by
-  simpa only [sub_eq_add_neg] using (L.line L.bγ).mul (L.line (L.bγ.trans L.γj))
+  simpa only [Envelope.poles, sub_eq_add_neg] using (L.line L.bγ).mul (L.line (L.bγ.trans L.γj))
 
 theorem cancel_value (p : ℝ[X]) {t : ℝ} (ht : t < L.γ) :
     L.R p t * (Envelope.poles L.γ L.j).eval t = p.eval t :=

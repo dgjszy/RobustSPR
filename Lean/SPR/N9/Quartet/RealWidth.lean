@@ -58,7 +58,7 @@ theorem f_rate {t : ℝ} (ht : L.h < t) :
     Rate t L.f (L.height t + (mean L.E t - 3) / t) := by
   have hh := L.ypos.trans (L.yh.trans ht)
   have hd := polynomial L.E (L.even.pos _ hh)
-  convert divide (hd.mul (rise ht)) (third (unit hh)) (pow_pos hh 3) using 1
+  convert! divide (hd.mul (rise ht)) (third (unit hh)) (pow_pos hh 3) using 1
   unfold height mean
   field_simp
   ring

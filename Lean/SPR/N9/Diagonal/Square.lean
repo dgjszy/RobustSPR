@@ -32,7 +32,7 @@ private theorem four {u v : Bool} {a b x y : ℝ}
     exact hy'
   obtain ⟨p,hp',hs⟩ := Sheet.divide (m := 1) (L.valid.sheet u v) hr.injective hp hz
   have he : L.D.Q u v = ((X-C a)*(X-C b)*(X-C x)*(X-C y))^2 * p := by
-    simpa only [nodeProduct,Fin.prod_univ_four] using hp'
+    simpa only [nodeProduct,Fin.prod_univ_four] using! hp'
   have h₀ : Terms p 0 (p.coeff 1) (p.coeff 0) := ⟨hs.degree,rfl,rfl⟩
   have ht := (((((((h₀.times a).times b).times x).times y).times a).times b).times x).times y
   rw [show p*(X-C a)*(X-C b)*(X-C x)*(X-C y)*(X-C a)*(X-C b)*(X-C x)*(X-C y)

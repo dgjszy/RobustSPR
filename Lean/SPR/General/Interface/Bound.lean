@@ -25,7 +25,7 @@ theorem corner (K : RawBox n) (hn : 0 < n) :
     split <;> exact (by constructor <;> first | exact K.ordered i | exact le_rfl)
   refine ⟨_, K.contains_polynomial v hv, ?_, ?_⟩
   · simpa [v] using polynomial_coeff v (0 : Fin (n + 1))
-  · simpa [v] using polynomial_coeff v (⟨1, by omega⟩ : Fin (n + 1))
+  · simpa [v] using! polynomial_coeff v (⟨1, by omega⟩ : Fin (n + 1))
 
 /-- Every extra-degree strict numerator satisfies the shared ratio bound. -/
 theorem bound (hn : 0 < n) (hd : f.natDegree ≤ n + 1)

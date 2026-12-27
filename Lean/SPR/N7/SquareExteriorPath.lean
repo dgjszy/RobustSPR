@@ -128,7 +128,7 @@ theorem exteriorAt_spec {r₀ x₀ x₁ x : ℝ} (hr : r₀ ∈ Ioc (0 : ℝ) 1)
     exact ⟨hmono.antitoneOn hx ⟨h10, le_rfl⟩ hx.2,
       hmono.antitoneOn ⟨le_rfl, h10⟩ hx hx.1⟩
   have hcont : ContinuousOn A.rootSum (Icc 0 r₀) := by
-    apply ContinuousOn.div
+    apply ContinuousOn.div₀
     · unfold g₁
       fun_prop
     · unfold g₂

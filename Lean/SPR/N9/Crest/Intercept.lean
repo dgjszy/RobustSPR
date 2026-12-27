@@ -52,7 +52,6 @@ theorem intercept_c :
   rw [← P.eq_V t] at he
   unfold C
   have he' := congrArg (fun x => x * (P.q - P.p)) he
-  dsimp only at he'
   linarith only [he']
 
 end Source

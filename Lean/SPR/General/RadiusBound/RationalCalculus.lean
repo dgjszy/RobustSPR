@@ -35,7 +35,7 @@ theorem hasDerivAt_cayley (v : ℝ) :
   have hl : HasDerivAt (fun t : ℝ ↦ (t : ℂ)+1) 1 v := by
     simpa using ((hasDerivAt_id v).ofReal_comp).add_const (1 : ℂ)
   have hh := (hl.sub_const I).div (hl.add_const I) (cayley_den_ne v)
-  convert hh using 1
+  convert! hh using 1
   unfold cayley
   field_simp [cayley_den_ne, I_ne_zero]
   ring
@@ -79,19 +79,21 @@ theorem diskSlope_at_cayley (v : ℝ) : diskSlope (cayley v) = slope v := by
   rw [hh, he]
   field_simp [hD,hQ]
 
+attribute [local irreducible] numerator cayley denominator
+
 /-- The bounded rational slope is the actual derivative of the fixed primitive. -/
 theorem hasDerivAt_primitive (v : ℝ) : HasDerivAt primitive (slope v) v := by
   have hc := hasDerivAt_cayley v
   have hh (j : ℕ) := (hc.pow j).const_mul (k j)
   have hsum := HasDerivAt.fun_sum (u := Finset.range 16) (fun j _ ↦ hh j)
   have hlin : HasDerivAt (fun v : ℝ ↦ -(v : ℂ)) (-1) v := by
-    simpa using ((hasDerivAt_id v).ofReal_comp).neg
+    simpa using! ((hasDerivAt_id v).ofReal_comp).neg
   have he := hlin.add (hsum.div_const (denominator : ℂ))
   rw [← diskSlope_at_cayley]
-  convert he using 1
+  refine he.congr_deriv ?_
   unfold diskSlope
-  congr 2
   rw [Finset.mul_sum]
+  apply congrArg (fun z : ℂ ↦ -1 + z / (denominator : ℂ))
   apply Finset.sum_congr rfl
   intro j _
   ring

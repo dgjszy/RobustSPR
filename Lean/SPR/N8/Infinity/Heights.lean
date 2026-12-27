@@ -55,16 +55,15 @@ theorem readings (r : Fin 8) :
   simp only [height,point]
   cases hd : turnGrid p
   · simp only [hd,A,B,G,T,coord,Bool.false_eq_true,↓reduceIte,eval_X,eval_mul] at ha ht ⊢
-    erw [ha,ht]
+    rw [ha,ht]
     constructor <;> ring!
-  · have hp := S.rows.pos (idx true r)
+  · have hp := S.rows.pos (idx (m := 8) true r)
     simp only [hd,A,B,G,T,coord,↓reduceIte,eval_neg,reflected h₁ hp,reflected h₂ hp,
       reflected (end_degree K _).1 hp,reflected (end_degree K _).2 hp] at ha ht ⊢
-    erw [ha,ht]
+    rw [ha,ht]
     constructor
     · ring!
     · field_simp
-      ring!
 
 end
 end SPR.N8.Infinity

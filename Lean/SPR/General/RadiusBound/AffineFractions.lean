@@ -84,7 +84,7 @@ theorem real_affine_fractions {N : ℕ} {A B : ℝ[X]} {a : Fin N → ℝ}
       (leadingCoeff_ne_zero.mpr hAn)
     have hQ' : Q = C (Q.coeff 0) := by
       conv_lhs => rw [hq]
-      rw [h1,map_zero,zero_mul,add_zero]
+      simp [h1]
     refine ⟨?_,h1⟩
     rw [hhigh N le_rfl, hQ', coeff_mul_C, ← hdeg, coeff_natDegree]
     simp
@@ -107,7 +107,7 @@ theorem quotient_euler_of_fractions {N : ℕ} {A B : ℝ[X]} {a : Fin N → ℝ}
   have hs (j : Fin N) :
       HasDerivAt (fun y ↦ residue A B a j/(y-a j)) (-(residue A B a j)/(x-a j)^2) x := by
     have hd := (hasDerivAt_id x).sub_const (a j)
-    convert (hasDerivAt_const x (residue A B a j)).div hd (sub_ne_zero.mpr (hx j)) using 1
+    convert! (hasDerivAt_const x (residue A B a j)).fun_div hd (sub_ne_zero.mpr (hx j)) using 1
     simp
   have hsum := HasDerivAt.fun_sum (u := Finset.univ) (fun j _ ↦ hs j)
   have hfrac := hlin.add hsum

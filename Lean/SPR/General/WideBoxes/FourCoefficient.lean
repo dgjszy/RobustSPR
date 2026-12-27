@@ -202,7 +202,7 @@ theorem hurwitz_minor_pos {p : ℝ[X]} (hp : IsHurwitz p) (hc : 0 < p.leadingCoe
   have H (m : ℕ) : ∀ (p : ℝ[X]), p.natDegree = m → IsHurwitz p → 0 < p.leadingCoeff →
       ∀ (i : ℤ), 1 ≤ i → i + 2 ≤ (m : ℤ) → 0 < minor (coeffAt p) i := by
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro p hm hp hl i hi hd
       have hp0 := leadingCoeff_ne_zero.mp hl.ne'
       have hnu : ¬ IsUnit p := fun h ↦ by

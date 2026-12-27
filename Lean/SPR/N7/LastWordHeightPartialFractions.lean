@@ -42,7 +42,6 @@ theorem lastWord_source_partial_fractions {F H : ℝ[X]} {p : Fin 3 → ℝ} {ρ
     rw [hF, coeff_C_mul, hc, mul_one]
   have hQread : Q.coeff 0 = κ := by
     have hread := congrArg (fun R : ℝ[X] ↦ R.coeff 3) hQ
-    dsimp only at hread
     rw [coeff_add, finsetSum_coeff] at hread
     have hzero :
         (∑ i : Fin 3, (C (F.leadingCoeff * residue F H p i) * nodeOmit p i).coeff 3) = 0 := by

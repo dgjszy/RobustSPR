@@ -56,7 +56,7 @@ theorem hurwitz_coprime_reflect {p q : ℝ[X]} (hp : IsHurwitz p) (hq : IsHurwit
   intro z
   by_contra h
   push Not at h
-  have hpz : z.re < 0 := hp z (by simpa [IsRoot, eval_map, value] using h.1)
+  have hpz : z.re < 0 := hp z (by simpa [IsRoot, eval_map, aeval_def] using h.1)
   have hqr : value (reflect q) z = 0 := h.2
   rw [value_reflect] at hqr
   have hqz : (-z).re < 0 := hq (-z) (by

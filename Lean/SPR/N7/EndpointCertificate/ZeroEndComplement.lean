@@ -9,6 +9,7 @@ closed parameter region, using the exact cube parametrization.
 
 namespace SPR.N7.EndpointCertificate
 
+set_option maxRecDepth 8192 in
 /-- The complement `A_*` of equation (20) is strictly positive on the
 closed zero-end parameter region. -/
 theorem zeroEndComplement_pos {c k ℓ : ℝ} (hk : k ∈ Set.Icc 0 (5 / 6))

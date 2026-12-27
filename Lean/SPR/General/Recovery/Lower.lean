@@ -60,7 +60,7 @@ theorem sharp (hn : 2 ≤ n) (hs : K.Stable) (hw : ∀ i, K.lower i < K.upper i)
     have hf (i) : K.lower i < K.upper i ↔ i ∈ (Finset.univ : Finset (Fin (n + 1))) :=
       iff_of_true (hw i) (Finset.mem_univ i)
     obtain ⟨J,hj,hw',_,ha,hb⟩ := lower hn hs hf (by simp; omega : 2 * m < _)
-      (fun i ↦ (t i : ℝ)) (fun i ↦ by dsimp; exact_mod_cast ht i) zero_lt_one
+      (fun i ↦ (t i : ℝ)) (fun i ↦ by exact_mod_cast ht i) zero_lt_one
     exact hb (h J hj (fun i ↦ (hw' i).mpr (Finset.mem_univ i)) ha)
   intro hh
   obtain ⟨s,hp,hf⟩ := sample hn hs

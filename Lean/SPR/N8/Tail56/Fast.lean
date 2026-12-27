@@ -38,7 +38,7 @@ def fastDiv (L : Twin.Pair) (t : ℝ) := L.val t/t^2
 
 theorem fast_deriv (L : Twin.Pair) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fastDiv L) (2 * (L.m * t - L.p) / t ^ 3) t := by
-  convert (L.deriv t).fun_div ((hasDerivAt_id' t).fun_pow 2) (sq_pos_of_pos ht).ne' using 1
+  convert! (L.deriv t).fun_div ((hasDerivAt_id' t).fun_pow 2) (sq_pos_of_pos ht).ne' using 1
   unfold Twin.Pair.val Twin.quad
   field_simp
   ring

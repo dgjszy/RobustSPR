@@ -92,15 +92,15 @@ theorem after (odd u : Bool) (k : Fin 4) (hu : choice odd r = u)
 
 theorem sign (odd : Bool) :
     Signed (!(choice odd r)) ((block b odd).eval a.x) := by
-  simpa only [a.cell] using R.block_sign a.live odd
+  simpa only [a.cell] using! R.block_sign a.live odd
 
 theorem ne (odd u : Bool) (hu : choice odd r = u) :
     (edge K odd u).eval a.x ≠ 0 := by
-  simpa only [a.cell,hu] using R.axis_ne a.live odd
+  simpa only [a.cell,hu] using! R.axis_ne a.live odd
 
 theorem zero (u v : Bool) (hu : choice false r = u) (hv : choice true r = v) :
     (face K b false u v).eval a.x = 0 := by
-  simpa only [a.cell,hu,hv,Bool.not_false] using R.face_zero a.live false
+  simpa only [a.cell,hu,hv,Bool.not_false] using! R.face_zero a.live false
 
 end Mark
 end SPR.N9

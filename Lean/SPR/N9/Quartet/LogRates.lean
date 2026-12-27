@@ -27,12 +27,12 @@ theorem factor_rate {t : ℝ} (ht : 0 < t) (hl : t < L.l) :
     (((down hu).square.mul (unit ht)).mul (down hl))
     (mul_pos (mul_pos (sq_pos_of_pos (sub_pos.mpr hu)) ht) (sub_pos.mpr hl))
   have h₁ : 1 / (t + I.g) - 1 / t = -(I.g / (t * (t + I.g))) := by field_simp; ring
-  convert hh using 1
+  convert! hh using 1
   unfold slope debt
   linarith only [h₁]
 
 theorem b_rate : Rate L.p I.b (I.e - I.q) := by
-  simpa only [zero_add,sub_eq_add_neg] using
+  simpa only [zero_add,sub_eq_add_neg] using!
     ((Rate.constant (1 + L.W.coeff 4)).mul (rise I.Ωp)).mul (down I.pZ)
 
 theorem upper_rate : 2 * I.slope L.p ≤ 1 / (L.l - L.p) + I.slope L.p := by
@@ -43,7 +43,7 @@ theorem main {t a : ℝ} (ht : 0 < t) (hl : t < L.l) (hg : HasDerivAt I.gamma a 
     HasDerivAt I.G (I.G t * I.slope t + I.factor t * a) t := by
   have hd := I.factor_rate ht hl
   unfold Rate at hd
-  convert hd.mul hg using 1
+  convert! hd.mul hg using 1
   unfold G
   ring
 

@@ -9,6 +9,7 @@ after the exact scaling of both gaps.
 
 namespace SPR.N7.EndpointCertificate
 
+set_option maxRecDepth 8192 in
 /-- A checked subdivision of the published leaf choices
 forbids the three strict signs on the free midpoint triangle. -/
 theorem midpointSigns_impossible

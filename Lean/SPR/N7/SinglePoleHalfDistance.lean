@@ -162,7 +162,6 @@ theorem singlePole_moment_forces_gamma {a b k γ w₀ w₁ w₂ w₃ : ℝ}
     _ = w₀ * p₀ + w₁ * p₁ + w₂ * p₂ + w₃ * p₃ := by
       have he := congrArg (fun z : ℝ ↦ z * (P * x)) hsum
       unfold p₀ p₁ p₂ p₃
-      dsimp only at he
       unfold S μ C
       unfold x at he ⊢
       linear_combination -he

@@ -92,7 +92,6 @@ theorem Valid.rate {g : ℝ} (hg : 0 < g) (h : g * A.K * (A.x + 1) ≤ A.K * A.x
     linarith only [mul_lt_mul_of_pos_left hr A.Qp,mul_lt_mul_of_pos_left hz A.jp]
   apply lt_of_mul_lt_mul_right _ (mul_pos A.kp A.cp).le
   have hd := congrArg (fun t => A.B^2*A.μ*t*A.K) A.cw
-  dsimp only at hd
   linarith only [hd,mul_lt_mul_of_pos_left H.weakA A.bp,
     mul_lt_mul_of_pos_left hb (mul_pos A.ep A.cp)]
 

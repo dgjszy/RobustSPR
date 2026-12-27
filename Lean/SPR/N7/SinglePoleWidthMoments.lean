@@ -156,7 +156,6 @@ theorem SinglePoleBaseline.width_moment_equation (E : SinglePoleBaseline) :
       field_simp [hL.ne', hM.ne']
     rw [hG] at hder
     have he := congrArg (fun t : ℝ ↦ (k * γ) * t) hder
-    dsimp only at he
     have hK : k * γ * (U * V) = 1 := by
       calc
         _ = (k * U) * (γ * V) := by ring

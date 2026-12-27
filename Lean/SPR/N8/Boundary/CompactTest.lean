@@ -32,8 +32,9 @@ theorem small_multiple {f : ℝ → ℝ} {g : Bool → ℝ → ℝ} (hf : Contin
       apply isOpen_universal_compact isCompact_Icc
         (p := fun x : ℝ × ℝ ↦ 0 < g v x.2 ∨ 0 < f x.2 + x.1 * g v x.2)
       have hc := (hg v).comp (continuous_snd (X := ℝ))
-      exact (isOpen_lt continuous_const hc).union (isOpen_lt continuous_const
-        ((hf.comp continuous_snd).add (continuous_fst.mul hc)))
+      exact (isOpen_lt (continuous_const (y := (0 : ℝ))) hc).union
+        (isOpen_lt (continuous_const (y := (0 : ℝ)))
+          ((hf.comp continuous_snd).add (continuous_fst.mul hc)))
     apply mem_nhdsWithin_of_mem_nhds (ho.mem_nhds _)
     intro y hy
     rcases (hn y hy).eq_or_lt with hz | h
@@ -72,9 +73,9 @@ theorem continuous_divided (η : ℝ) (u v : Bool) :
     fun_prop
   have hh (P : ℝ[X]) : Continuous (fun x : (ℝ × ℝ) × ℝ ↦ compactScalarEval 3 P x.2) :=
     continuous_scalar (p := fun _ ↦ P) (fun _ ↦ continuous_const) continuous_snd _
-  exact ((hh G).mul (continuous_scalar he continuous_snd _)).add
-    (continuous_const.mul (((continuous_const.sub continuous_snd).mul (hh M)).mul
-      (continuous_scalar ho continuous_snd _)))
+  exact ((hh G).mul (continuous_scalar he continuous_snd 4)).add
+    ((continuous_const (y := η)).mul ((((continuous_const (y := (1:ℝ))).sub continuous_snd).mul (hh M)).mul
+      (continuous_scalar ho continuous_snd 3)))
 
 /-- Strictness of all four compactified pairings persists jointly in c and r. -/
 theorem divided_open (η : ℝ) (u v : Bool) :

@@ -32,7 +32,6 @@ theorem corrected (hx : b*x < 1) (hm : m*x < 1) (hh : h*x < 1)
     div_mul_cancel₀ _ (sub_pos.mpr hh).ne'
   rw [add_comm,← lt_sub_iff_add_lt,div_lt_iff₀ (sub_pos.mpr hm)]
   have hd := congrArg (fun z : ℝ => (m-b)*z) he
-  dsimp only at hd
   linarith only [hd,mul_lt_mul_of_pos_right ht (sub_pos.mpr hx)]
 
 variable {M : Face} (p : Peak M)

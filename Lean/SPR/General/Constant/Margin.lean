@@ -23,8 +23,10 @@ theorem margin (h : Rejects K m zero) :
     y.1 < (numeratorPoly y.2).coeff 0 ∨
       ∃ a, K.Contains a ∧ ∃ w : ℝ, Segment.pairing a (numeratorPoly y.2) w < 0
   have ho : IsOpen {y | P y} := by
-    apply IsOpen.union
-      (isOpen_lt continuous_fst ((RawBox.continuous_coeff 0).comp continuous_snd))
+    change IsOpen ({y : ℝ × RowSpace m | y.1 < (numeratorPoly y.2).coeff 0} ∪
+      {y | ∃ a, K.Contains a ∧ ∃ w : ℝ, Segment.pairing a (numeratorPoly y.2) w < 0})
+    refine IsOpen.union
+      (isOpen_lt continuous_fst ((RawBox.continuous_coeff 0).comp continuous_snd)) ?_
     apply isOpen_iff_mem_nhds.mpr
     rintro y ⟨a,ha,w,hw⟩
     let f (x : ℝ × RowSpace m) := Segment.pairing a (numeratorPoly x.2) w
@@ -87,7 +89,7 @@ even if they have been prescribed before producing any of the extensions. -/
 theorem impose (h : Rejects K m zero) :
     ∃ R : ℝ, ∃ hr : 0 < R, ∀ u : ℕ → ℝ, ∀ hu : ∀ j, 0 < u j, Rejects K m
       (exceeds (fun j ↦ if j ≤ m then R else u j)
-        (fun j ↦ by dsimp only; split <;> first | exact hr | exact hu j)) := by
+        (fun j ↦ by split <;> first | exact hr | exact hu j)) := by
   obtain ⟨r,hr,hb⟩ := margin h
   refine ⟨r⁻¹,inv_pos.mpr hr,fun u hu b hn hd hp hx ↦ ?_⟩
   obtain ⟨x,hx',c,hc,he⟩ := Pole.compact_vectors hn hd hp

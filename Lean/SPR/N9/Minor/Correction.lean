@@ -21,7 +21,7 @@ def rem (b a t : ℝ) := a / (b + t)
 theorem quadraticD (a b c t : ℝ) :
     HasDerivAt (quadratic a b c) (b + 2 * t * c) t := by
   have h := hasDerivAt_id' t
-  convert (h.mul ((h.mul_const c).const_add b)).const_add a using 1
+  convert! (h.mul ((h.mul_const c).const_add b)).const_add a using 1
   ring
 
 theorem quadratic_eq (a b c : ℝ) :
@@ -36,7 +36,7 @@ theorem quadratic_eq (a b c : ℝ) :
 
 theorem remD {b t : ℝ} (a : ℝ) (hp : 0 < b + t) :
     HasDerivAt (rem b a) (-a / (b + t) ^ 2) t := by
-  simpa only [rem,zero_mul,zero_sub,mul_one] using
+  simpa only [rem,zero_mul,zero_sub,mul_one] using!
     (hasDerivAt_const t a).fun_div ((hasDerivAt_id' t).const_add b) hp.ne'
 
 theorem correction {b a : ℝ} (hb : 0 < b) (ha : 0 < a) :

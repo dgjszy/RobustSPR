@@ -68,7 +68,6 @@ theorem top :
   have h := mul_lt_mul_of_pos_left (upper_price K) (mul_pos (T.distances I).ip (L.late L.vp))
   rw [multiplier]
   refine h.trans_eq ?_
-  dsimp only
   rw [mul_right_comm,capprice T I,uk T (I := I)]
   ring
 

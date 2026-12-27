@@ -50,7 +50,6 @@ theorem candidate_quotient_top (q : EvenGeometry B) (hB : B.RobustlyHurwitz)
     compute_degree!
   have htop := coeff_mul_add_eq_of_natDegree_le hd (q.quotient_degree_le q.candidate c)
   have hc := congrArg (fun p : ℝ[X] => p.coeff 6) hf
-  dsimp only at hc
   rw [q.contact_source_top,htop] at hc
   have hdegree : ((X-Polynomial.C (q.contactNode c))^2 : ℝ[X]).natDegree = 2 := by
     compute_degree!

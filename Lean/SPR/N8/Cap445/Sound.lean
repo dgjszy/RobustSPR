@@ -22,7 +22,7 @@ theorem eval (k : Chart) (a c e j : ℕ) (u v t : ℝ) :
     value (vec u v t) (k.formula a c e j) =
       k.gap (k.data (a : ℝ) u v) (c : ℝ) (e : ℝ)
         (j + ((j + 1 : ℕ) : ℝ)*t) (k.pieces*(1+t)) := by
-  cases k <;> norm_num [formula, data, gap, value, vec, shifted]
+  cases k <;> rfl
 
 theorem verified (k : Chart) {a c e j : ℕ} (h : k.test a c e = true)
     (hj : j < k.pieces) {u v t : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (ht : 0 ≤ t) :

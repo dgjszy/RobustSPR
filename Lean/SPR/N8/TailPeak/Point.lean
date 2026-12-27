@@ -23,7 +23,7 @@ structure Point extends Frame where
 theorem Frame.obtain_point (F : Frame) : ∃ P : Point, P.toFrame = F := by
   have hp (x : ℝ) (hx : x ∈ Icc F.m F.p) : 0 < F.W x := F.wp (F.jm.trans_le hx.1)
   have hc : ContinuousOn (fun z => F.K z/F.W z) (Icc F.m F.p) := by
-    apply ContinuousOn.div
+    apply ContinuousOn.div₀
     · unfold K Layout.S Layout.R Layout.V core Layout.X Twin.Pair.val Twin.quad
       fun_prop
     · unfold W

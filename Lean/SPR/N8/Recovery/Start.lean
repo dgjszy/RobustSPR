@@ -31,7 +31,8 @@ theorem tend_quotient {x : ℕ → ℝ} {t : ℝ} (hx : Tendsto x atTop (𝓝 t)
     simp only [eval_eq_sum_range' (hd _),coeff_divX,taylor_coeff]
     fun_prop
   simp only [Layer.even_end,even_lower,quotient]
-  exact hc.continuousAt.tendsto.comp (u.tend_c.prodMk_nhds hx)
+  have h := hc.continuousAt.tendsto.comp (u.tend_c.prodMk_nhds hx)
+  exact h
 
 theorem strip_constant {t A B H : ℝ} {E : ℝ[X]} (ht : 0 < t)
     (hp : 0 ≤ A) (he : 0 ≤ E.eval 0) (hz : A * E.eval t + t * B * H = 0) :

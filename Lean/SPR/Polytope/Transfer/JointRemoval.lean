@@ -32,7 +32,7 @@ theorem factors_value_nonzero {S : Finset ℝ} {T : ℝ} (hT : 0 ≤ T) (hn : T 
   classical
   have he : Segment.value (factors S) (I*(Real.sqrt T:ℂ))=
       ∏ U ∈ S, ((U-T : ℝ):ℂ) := by
-    simp [factors,Segment.value,eval₂_finset_prod,quadratic,pow_succ,
+    simp [factors,Segment.value,eval₂_finsetProd,quadratic,pow_succ,
       Complex.mul_re,Complex.mul_im]
     apply Finset.prod_congr rfl
     intro U hU

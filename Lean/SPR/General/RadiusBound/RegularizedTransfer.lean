@@ -29,7 +29,7 @@ private theorem kernel_den_ne_zero {z : ℂ} (hz : 0 < z.im) (v : ℝ) :
 /-- Continuity of the trace kernel, even at the zero node (v=0). -/
 theorem continuous_traceKernel {z : ℂ} (hz : 0 < z.im) : Continuous (traceKernel z) := by
   unfold traceKernel
-  apply Continuous.div
+  apply Continuous.div₀
   · exact continuous_const
   · fun_prop
   · exact kernel_den_ne_zero hz
@@ -160,7 +160,7 @@ theorem regularized_trace_test {N M : ℕ} (s v : Fin N → ℝ)
     norm_cayleyAt_lt_one x (by simpa [Complex.mul_im] using hε)
   have hp : Continuous p := by
     unfold p cayleyAt
-    apply Continuous.div
+    apply Continuous.div₀
     · fun_prop
     · fun_prop
     · intro r h
@@ -169,7 +169,7 @@ theorem regularized_trace_test {N M : ℕ} (s v : Fin N → ℝ)
       linarith only [he, hε]
   have hg : ContinuousOn (Function.uncurry g) (sphere (0 : ℂ) |(1 : ℝ)| ×ˢ (univ : Set ℝ)) := by
     change ContinuousOn (fun u : ℂ×ℝ ↦ 2*I*u.1*p u.2/(1-u.1*p u.2)) _
-    apply ContinuousOn.div
+    apply ContinuousOn.div₀
     · exact (((continuous_const.mul continuous_fst).mul (hp.comp continuous_snd))).continuousOn
     · exact (continuous_const.sub (continuous_fst.mul (hp.comp continuous_snd))).continuousOn
     · intro u hu h
@@ -284,7 +284,7 @@ theorem oriented_trace_test_bound {N M : ℕ} (s v : Fin N → ℝ)
   have hG : Continuous g := by
     apply hQ.continuous.comp
     unfold cayleyAt
-    apply Continuous.div
+    apply Continuous.div₀
     · fun_prop
     · fun_prop
     · intro u hu

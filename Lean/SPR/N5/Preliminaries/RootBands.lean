@@ -77,7 +77,7 @@ theorem Box5.rootBands (K : Box5) (hK : K.RobustlyHurwitz) (hw : K.FullWidth) :
   have hOA (t : ℝ) : K.oddLower t = (t-A.o₁)*(t-A.o₂) := A.odd_eval t
   have hOC (t : ℝ) : K.oddUpper t = (t-C.o₁)*(t-C.o₂) := C.odd_eval t
   have hEB (t : ℝ) : K.evenUpper t = K.upper.a1 * ((t-B.e₁)*(t-B.e₂)) := B.even_eval t
-  have hOB (t : ℝ) : K.oddUpper t = 1 * ((t-B.o₁)*(t-B.o₂)) := by simpa using B.odd_eval t
+  have hOB (t : ℝ) : K.oddUpper t = 1 * ((t-B.o₁)*(t-B.o₂)) := by simpa using! B.odd_eval t
   have heq := ordered_factor_roots_unique (ne_of_gt ha) (ne_of_gt ha)
     (A.e₁_lt_o₁.trans A.o₁_lt_e₂) (B.e₁_lt_o₁.trans B.o₁_lt_e₂) hEA hEB
   have hoq := ordered_factor_roots_unique (a := 1) one_ne_zero one_ne_zero

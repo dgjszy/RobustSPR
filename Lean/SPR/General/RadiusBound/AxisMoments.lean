@@ -260,13 +260,13 @@ theorem moment_budget {n : ℕ} {c : ℝ[X]} (hc : c.Monic) (hd : c.natDegree=n)
   let R (x : ℝ) := (9/4)*pivotPairing F J q x
   have hL : ContinuousAt L x := by
     unfold L
-    apply (continuousAt_const.sub hdel).abs.mul
-    apply ContinuousAt.add
+    apply (continuousAt_const.sub hdel).abs.fun_mul
+    apply ContinuousAt.fun_add
     · exact continuousAt_const.mul
         ((axisWronskian F J).continuous.continuousAt.min
           (axisWronskianOne F J).continuous.continuousAt)
     · exact ((F.continuous.comp continuous_neg).continuousAt.mul
-        (J.continuous.comp continuous_neg).continuousAt).mul ((hf.pow _).max (hj.pow _))
+        (J.continuous.comp continuous_neg).continuousAt).mul ((hf.pow 2).max (hj.pow 2))
   have hR : ContinuousAt R x := by
     unfold R pivotPairing
     fun_prop

@@ -18,12 +18,12 @@ private theorem jetF : Jet Q.full 1 (-2*Q.e + Q.μ) := by
   have hh : Jet Q.f 1 (-2*Q.e) := by
     refine ⟨Q.toShape.at_zero,?_⟩
     have h := hasDerivAt_id' (0:ℝ)
-    convert ((h.const_mul (2*Q.e)).const_sub 1).add ((h.pow 2).const_mul Q.C) using 1
+    convert! ((h.const_mul (2*Q.e)).const_sub 1).add ((h.pow 2).const_mul Q.C) using 1
     norm_num
-  simpa only [one_mul] using hh.mul (Jet.head Q.μ)
+  simpa only [one_mul] using! hh.mul (Jet.head Q.μ)
 
 private theorem jetZ : Jet Q.Z 1 (2 * (-G.x + -G.y) + (2 * G.Δ + (-2*Q.e + Q.μ))) := by
-  simpa only [one_mul,one_pow] using ((Jet.minus G.x).mul (Jet.minus G.y)).square.mul
+  simpa only [one_mul,one_pow] using! ((Jet.minus G.x).mul (Jet.minus G.y)).square.mul
     ((Jet.head G.Δ).square.mul Q.jetF)
 
 private theorem jet_add (a : ℝ) : Jet (fun x => 1 + x / a) 1 (1 / a) := by
@@ -32,7 +32,7 @@ private theorem jet_add (a : ℝ) : Jet (fun x => 1 + x / a) 1 (1 / a) := by
 private theorem jetOdd :
     Jet (fun t => od G t * low G t * Q.tail t) 1
       (1 / G.s + -G.d + -G.j + 1 / G.c + (-G.K + -G.N + 1 / G.i) + (-Q.ζ + -Q.o)) := by
-  simpa only [one_mul] using
+  simpa only [one_mul] using!
     (((((jet_add G.s).mul (Jet.minus G.d)).mul (Jet.minus G.j)).mul (jet_add G.c)).mul
       (((Jet.minus G.K).mul (Jet.minus G.N)).mul (jet_add G.i))).mul
         ((Jet.minus Q.ζ).mul (Jet.minus Q.o))

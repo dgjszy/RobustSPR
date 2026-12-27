@@ -25,3 +25,21 @@ RobustSPR 的首个提交取自完成九阶验收后的本地正式源码。下�
 ## 维护
 
 在仓库根目录使用 Lake。根包 `RobustSPR` 的 [本地证明包](../Lean/lakefile.toml) 沿用原有的内部包名 `nth_order_spr`，以保持已有模块的标识。两者共用一个工具链、依赖锁与编译输出目录，全部源码均在本库。新定理按主题接入 `RobustSPR/` 和 `Main.lean`，并在 `Audit.lean` 中核对公开陈述和公理。
+
+## 从 Lean 4.30.0 升级到 4.37.1
+
+先按 [README](../README.md) 中的命令构建，首次编译两份九阶整数证书时需要设置 `LEAN_NAT_MAX_SIZE`。旧代码可继续使用 `import SPR`。
+
+若在外部证明里重新组装九阶余子式判据，新版 Lean 可能在类型推断期间展开行列式并触及递归上限。可在相关定理前局部限制展开。下面的例子只对这一条证明生效。
+
+```lean
+import SPR
+
+open SPR.N9.StaticEnd
+
+attribute [local irreducible] Grid.table Grid.signedMinor Matrix.det in
+example {L : Grid} (h : L.M.box.HasSPR) : L.oriented :=
+  Grid.oriented_of_synthesis h
+```
+
+库内的[余子式证明](../Lean/SPR/N9/Cofactors/Physical.lean)也采用这一方式。直接引用 `SPR.General.Direct.orderClassification` 无需这项设置。

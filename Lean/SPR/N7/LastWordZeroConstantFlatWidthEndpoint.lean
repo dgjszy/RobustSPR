@@ -43,7 +43,10 @@ theorem zeroConstantFlatWidth_polynomial {h s d μ : ℝ} {W : ℝ[X]}
     have he : lastWordCayleyFrequency 0 (h⁻¹) = T := by
       simp only [lastWordCayleyFrequency, T, directPhysicalEndpoint, zero_add, inv_inv]
     exact ((lastWordCayleyFrequency_strictMono 0).lt_iff_lt hq (inv_pos.mpr hh)).mp
-      (by rw [lastWordCayleyFrequency_coordinate, he]; exact ht)
+      (by
+        change lastWordCayleyFrequency 0 (lastWordCayleyCoordinate 0 t) < lastWordCayleyFrequency 0 h⁻¹
+        rw [lastWordCayleyFrequency_coordinate, he]
+        exact ht)
   have hqt : q - q⁻¹ = t := by
     have he : lastWordCayleyFrequency 0 q = t := lastWordCayleyFrequency_coordinate _ _
     simpa only [lastWordCayleyFrequency, zero_add] using he

@@ -63,7 +63,7 @@ theorem LastWordZeroConstantFactor.flat_pole_bounds {p : Fin 3 → ℝ} {x : Fin
     have hn := mul_lt_mul_of_pos_left he hh
     rwa [mul_inv_cancel₀ hh.ne'] at hn
   have he (t : ℝ) : lastWordFlatPole T t - (lastWordFlatPole T t)⁻¹ = lastWordFlatFrequency T t := by
-    simpa only [lastWordCayleyFrequency, zero_add] using
+    simpa only [lastWordCayleyFrequency, zero_add] using!
       lastWordCayleyFrequency_coordinate 0 (lastWordFlatFrequency T t)
   have ha : a 0 = q - q⁻¹ := (he _).symm
   have hM' : 2 * M = (u 0 - (u 0)⁻¹) + (u 1 - (u 1)⁻¹) + (u 2 - (u 2)⁻¹) + (k - k⁻¹) := by

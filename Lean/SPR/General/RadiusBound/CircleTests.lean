@@ -161,7 +161,7 @@ theorem diskKernel_test {Q : ℂ → ℂ} (hQ : Differentiable ℂ Q) {p : ℂ} 
   have hc₁ : ContinuousOn (fun w ↦ Q w⁻¹*(diskKernelCorrection p w)) (sphere (0 : ℂ) |(1 : ℝ)|) := by
     apply (hQ.continuous.comp_continuousOn continuous_inv_on_unitSphere).mul
     unfold diskKernelCorrection
-    apply ContinuousOn.div
+    apply ContinuousOn.div₀
     · fun_prop
     · fun_prop
     · exact hd
@@ -186,7 +186,7 @@ theorem diskKernel_test {Q : ℂ → ℂ} (hQ : Differentiable ℂ Q) {p : ℂ} 
   rw [htest]
   unfold unitMean
   have hcont : ContinuousOn (fun w ↦ (w/(w-p))*Q w) (sphere (0 : ℂ) |(1 : ℝ)|) := by
-    apply (continuous_id.continuousOn.div (continuous_id.sub continuous_const).continuousOn ?_).mul
+    apply (continuous_id.continuousOn.div₀ (continuous_id.sub continuous_const).continuousOn ?_).mul
       hQ.continuous.continuousOn
     intro w hw
     apply sub_ne_zero.mpr

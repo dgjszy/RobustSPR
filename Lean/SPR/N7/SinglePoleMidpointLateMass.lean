@@ -52,8 +52,9 @@ theorem midpoint_early_value_of_mass {l m v : ℝ} {I : ℝ[X]} (w : Fin 4 → �
   change (1 - v) / (2 * a) -
     (1 - v) * (w 2 + (2 * (l + m) - 1 / 2 - v) * w 3 + (1 + v) * w 3) =
       (1 - v) ^ 2 / a * F
+  rw [show (1 - v) ^ 2 / a * F = (1 - v) / a * ((1 - v) * F) by ring, hmass]
   field_simp [ha.ne']
-  linear_combination -2 * (1 - v) * hmass
+  ring
 
 /-- On the closed midpoint interval the late residual is
 strictly positive for every compatible unit ordinary width. -/

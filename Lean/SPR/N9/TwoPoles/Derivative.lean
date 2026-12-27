@@ -52,7 +52,7 @@ theorem change_rate {t : ℝ} (ht : C.outside t) :
   have hr := C.even_rate ht
   have hd := C.blade_rate ht.1
   unfold Rate at hr hd
-  convert hr.div hd hb.ne' using 1
+  convert! hr.div hd hb.ne' using 1
   unfold changeRate evenQuote
   field_simp
 

@@ -33,7 +33,6 @@ theorem product_intercept {X Y U V : ℝ} (hx : 0 < x) (h : x < y)
   have he := congrArg (fun z : ℝ => z * x)
     (congrArg₂ (· * ·) (rate_eq hy U) (rate_eq hy V))
   rw [cut,lt_div_iff₀ (sub_pos.mpr h)]
-  dsimp only at he
   linarith only [hh,he]
 
 /-- If the inverse gain is at most one, the loss is bounded by the

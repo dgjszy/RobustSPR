@@ -35,8 +35,8 @@ theorem singlePole_width_path_terminal {a b c : ℝ → ℝ}
   · exact Or.inl he
   right
   intro hd
-  have hO : IsOpen O := (isOpen_lt continuous_const ha).inter
-    (isOpen_lt (hb.pow 2) ((continuous_const.mul ha).mul hc))
+  have hO : IsOpen O := (isOpen_lt (continuous_const (y := (0 : ℝ))) ha).inter
+    (isOpen_lt (hb.pow 2) (((continuous_const (y := (4 : ℝ))).mul ha).mul hc))
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hO r hd
   let δ := min (ε / 2) ((1 - r) / 2)
   let r' := r + δ

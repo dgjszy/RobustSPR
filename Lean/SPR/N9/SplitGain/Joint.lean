@@ -37,7 +37,6 @@ theorem joined :
     simp [V]
   refine ⟨V,(hT.plus hU).change (fun _ _ _ _ ↦ rfl) ?_ ?_ ?_⟩
   · intro t _ _ _
-    dsimp only
     rw [group,add (fun x ↦ x.f t),add_assoc]
   · rw [add (fun x ↦ x.m),add_assoc]
   rw [add (fun x ↦ x.next L.v),add_assoc]

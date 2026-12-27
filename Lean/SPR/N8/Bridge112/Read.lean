@@ -46,7 +46,6 @@ theorem direct_top (W : Witness K) :
   have hd (e : Bool) := ((W.even_four false e).top (E_zero W.stable _ _)
     (W.band_pos _ _ _)).2
   have hg := congrArg (fun P : ℝ[X] => P.coeff 4) (even_gap K false)
-  dsimp only at hg
   rw [coeff_sub,coeff_eq_zero_of_natDegree_lt (show (ev false (evenWidth K)).natDegree < 4
     from Nat.lt_succ_of_le (evenWidth_degree K))] at hg
   rw [← hd,← hd]

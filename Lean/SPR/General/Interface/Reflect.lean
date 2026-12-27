@@ -50,7 +50,8 @@ theorem reflect_succ (ha : a.natDegree ≤ n) :
     rw [coeff_X_mul, coeff_reflect, coeff_reflect]
     by_cases h : i ≤ n
     · rw [revAt_le h, revAt_le (Nat.succ_le_succ h), Nat.succ_sub_succ_eq_sub]
-    · simp [revAt, h, show ¬ i + 1 ≤ n + 1 by omega,
+    · rw [revAt_eq_self_of_lt (show n + 1 < i + 1 by omega),
+        revAt_eq_self_of_lt (show n < i by omega),
         coeff_eq_zero_of_natDegree_lt (show a.natDegree < i by omega),
         coeff_eq_zero_of_natDegree_lt (show a.natDegree < i + 1 by omega)]
 

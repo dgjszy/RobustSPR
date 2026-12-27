@@ -52,7 +52,7 @@ theorem scaled (h : D.Valid) (a b : Site D) :
       unfold Point.slope
       rw [← neg_sub (truePoint a.pin).y,← neg_sub (truePoint a.pin).t,neg_div_neg_eq]
     rw [hs,symmetric_kernel]
-    convert hr using 1
+    convert! hr using 1
     unfold t truePoint
     ring
 

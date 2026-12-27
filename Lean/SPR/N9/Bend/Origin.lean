@@ -22,7 +22,7 @@ variable {f g : ℝ → ℝ} {d e : ℝ}
 theorem mul (h : UnitAt f d) (k : UnitAt g e) :
     UnitAt (fun t => f t * g t) (d + e) := by
   refine ⟨by rw [h.value,k.value,mul_one],?_⟩
-  simpa only [h.value,k.value,mul_one,one_mul] using h.slope.mul k.slope
+  simpa only [h.value,k.value,mul_one,one_mul] using! h.slope.mul k.slope
 
 theorem power (h : UnitAt f d) (n : ℕ) :
     UnitAt (fun t => f t ^ n) (n * d) := by
@@ -50,18 +50,18 @@ variable (P : Shape)
 theorem unit_A : UnitAt P.A P.a₁ := by
   have hh := (((UnitAt.unit.mul (UnitAt.pos P.V)).mul
     (UnitAt.pos P.M)).mul (UnitAt.pos P.Q)).power 2
-  simpa only [A,a₁,Nat.cast_ofNat] using (UnitAt.neg P.τ).mul hh
+  simpa only [A,a₁,Nat.cast_ofNat] using! (UnitAt.neg P.τ).mul hh
 
 theorem unit_E (i : ℕ) : UnitAt (P.E i) (P.e₁ i) := by
   have hh := ((UnitAt.neg P.p).mul (UnitAt.pos P.s)).mul
     ((UnitAt.pos P.H).mul (UnitAt.pos P.L))
-  simpa only [E,e₁,B,add_assoc,mul_neg,sub_eq_add_neg] using
+  simpa only [E,e₁,B,add_assoc,mul_neg,sub_eq_add_neg] using!
     hh.mul ((UnitAt.neg P.n).power i)
 
 theorem unit_F (i : ℕ) : UnitAt (P.F i) (P.f₁ i) := by
   have hh := (UnitAt.neg P.n).mul
     (((UnitAt.pos P.D).mul (UnitAt.pos P.J)).mul (UnitAt.pos P.Z))
-  simpa only [F,f₁,W,Y,w₁,add_assoc,mul_neg,sub_eq_add_neg] using
+  simpa only [F,f₁,W,Y,w₁,add_assoc,mul_neg,sub_eq_add_neg] using!
     (hh.mul (UnitAt.pos P.c)).mul ((UnitAt.neg P.n).power i)
 
 end Shape

@@ -25,13 +25,13 @@ theorem axes_reflect_seven {p : ℝ[X]} (hp : p.natDegree ≤ 7) :
   constructor
   · ext j
     by_cases hj : j < 4
-    · interval_cases j <;> norm_num [coeff_evenAxis, coeff_oddAxis, coeff_reflect, revAt]
+    · interval_cases j <;> norm_num [coeff_evenAxis, coeff_oddAxis, coeff_reflect, revAt_le]
     · rw [coeff_eq_zero_of_natDegree_lt ((evenAxis_degree_le hdeg).trans_lt (by omega)),
         coeff_neg, coeff_reflect, revAt_eq_self_of_lt (by omega),
         coeff_eq_zero_of_natDegree_lt ((oddAxis_degree_le hp).trans_lt (by omega)), neg_zero]
   · ext j
     by_cases hj : j < 4
-    · interval_cases j <;> norm_num [coeff_evenAxis, coeff_oddAxis, coeff_reflect, revAt]
+    · interval_cases j <;> norm_num [coeff_evenAxis, coeff_oddAxis, coeff_reflect, revAt_le]
     · rw [coeff_eq_zero_of_natDegree_lt ((oddAxis_degree_le hdeg).trans_lt (by omega)),
         coeff_neg, coeff_reflect, revAt_eq_self_of_lt (by omega),
         coeff_eq_zero_of_natDegree_lt ((evenAxis_degree_le hp).trans_lt (by omega)), neg_zero]
@@ -148,7 +148,7 @@ theorem FiniteContactWitness.reflected_origin_moments {K : Box 7} (hs : K.Stable
     have h := T.moment f
     rw [numeratorPoly_eq_of_degree hp, htop, zero_mul, sub_zero, hindex,
       Finset.sum_image (fun i _ j _ h ↦ k.rowIndex_strictMono.injective h)] at h
-    simpa only [f, a, t, weight, pairingSpectrum_eval_frequency (ha _) hp] using h
+    simpa only [f, a, t, weight, pairingSpectrum_eval_frequency (ha _) hp] using! h
   obtain ⟨hw', hm'⟩ := reflect_seven_zero_end_moments ha ht hw hm
   have hrows : k.rows = 7 := by simp [k, physicalPhaseWordKind, h₀, PhaseWordKind.rows]
   refine ⟨hrows, T.zeroMass_pos.mpr h₀, fun i ↦ ⟨?_, inv_pos.mpr (ht i), hw' i⟩, hm'⟩

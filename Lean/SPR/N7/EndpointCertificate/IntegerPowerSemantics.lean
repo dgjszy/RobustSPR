@@ -116,7 +116,7 @@ theorem IntegralPowerCircuit.test_eq_of_base {p q : IntegralPowerCircuit} {B : �
     unfold U V
     rw [eval_sub, encodePowerTerms_eval, encodePowerTerms_eval,
       ← IntegralPowerCircuit.test_eq_termSum, ← IntegralPowerCircuit.test_eq_termSum]
-    simpa only [Int.cast_id, sub_eq_zero] using he
+    simpa only [Int.cast_id, sub_eq_zero] using! he
   have hzero := intPolynomial_zero_of_bounded_value hB (U - V) hcoeff hval
   have h := congrArg (decodePowerEval x y z) (sub_eq_zero.mp hzero)
   unfold U V at h

@@ -35,7 +35,6 @@ theorem midpointWidth_mass_balance {L M v : ℝ} (w : Fin 4 → ℝ)
   norm_num only [h0, h1, h2, h3, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at *
   norm_num
   have he := congrArg (fun x : ℝ ↦ ((1 - v) * (1 / L + 1 / M - 3 / 2) - 1 / 2) * x) hs
-  dsimp only at he
   simp only [sub_zero, one_mul, mul_one, div_eq_mul_inv] at *
   constructor <;> intro hbal <;> nlinarith only [hbal, he]
 

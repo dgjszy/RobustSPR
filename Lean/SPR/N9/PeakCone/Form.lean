@@ -74,8 +74,7 @@ theorem Test.sound {j : Test} {A E L : Range} (h : j.pass A E L)
     {a e l : ℝ} (ha : A.Has a) (he : E.Has e) (hl : L.Has l) :
     0 ≤ j.read a e l := by
   have hc := certified h ha he hl
-  cases j <;> simpa only [Test.read,mix,cost,alone,future,rising,limit,gap,probe,
-    total,slope,bend,den,N,value,args] using hc
+  cases j <;> exact hc
 
 end
 end SPR.N9.PeakCone

@@ -30,8 +30,7 @@ theorem square {n z : ℝ} (hn : 0 < n) (hz : 1 < z) :
   have hp := zero_lt_one.trans hz
   unfold f
   field_simp
-  linarith only [mul_nonneg (sub_nonneg.mpr hz.le) (add_nonneg (sq_nonneg (n - z))
-    (show 0 ≤ 4 * n by positivity))]
+  linarith only [sq_nonneg (n - z), hn]
 
 namespace Domain
 

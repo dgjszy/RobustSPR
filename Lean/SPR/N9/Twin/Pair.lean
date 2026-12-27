@@ -53,7 +53,7 @@ theorem deriv {r : ℝ} (hx : P.x ≠ r) (hy : P.y ≠ r) :
   have hd := sub_pos.mpr P.xy
   have h := ((((hasDerivAt_const r P.y).sub (hasDerivAt_id' r)).log h₂).sub
     (((hasDerivAt_const r P.x).sub (hasDerivAt_id' r)).log h₁)).div_const P.length
-  convert h using 1
+  convert! h using 1
   simp only [Pi.sub_apply]
   rw [P.factors,P.len]
   field_simp

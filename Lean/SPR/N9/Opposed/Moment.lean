@@ -51,7 +51,6 @@ private theorem cubic_bound (z : ℝ) (hz : 0 ≤ z) :
   have aux {x i : ℝ} (h : 0 ≤ x) (hi : i ≤ 4) :
       0 ≤ x*(i-z)^2*(4+z-i) := mul_nonneg (mul_nonneg h (sq_nonneg _)) (by linarith)
   have he := congrArg (fun r : ℝ ↦ r*z^2*(4+z)) m.sum
-  dsimp only at he
   unfold last base mean
   linarith only [he, aux m.h₀ (show (0:ℝ) ≤ 4 by norm_num),
     aux m.h₁ (show (1:ℝ) ≤ 4 by norm_num), aux m.h₂ (show (2:ℝ) ≤ 4 by norm_num),

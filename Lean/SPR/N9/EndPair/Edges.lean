@@ -39,8 +39,9 @@ theorem reads {L : Rates} (he : C.E = C.P.expand L) : C.P.Readings C.ρ C.π L :
 
 theorem odd_gap : C.Dₒ = RightPair.gap C.η C.ξ C.B C.K C.L C.N C.W (C.μ/C.θ) := by
   have ho : C.A.W true = C.A.A true true - C.H false := rfl
-  erw [Dₒ,normal,ho,C.H_fact,C.four true true (Or.inr rfl),mul_sub,← mul_assoc,focus,
-    ← map_mul,inv_mul_cancel₀ C.θp.ne',map_one,one_mul,← mul_assoc,← map_mul,
+  have hθ : (C.A.A true true).coeff 4 ≠ 0 := C.θp.ne'
+  rw [Dₒ,normal,ho,C.H_fact,C.four true true (Or.inr rfl),mul_sub,← mul_assoc,focus,
+    ← map_mul,inv_mul_cancel₀ hθ,map_one,one_mul,← mul_assoc,← map_mul,
     mul_neg,← div_eq_inv_mul,map_neg,neg_mul,sub_neg_eq_add]
   rfl
 

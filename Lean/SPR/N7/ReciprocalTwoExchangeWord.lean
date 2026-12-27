@@ -130,9 +130,9 @@ private theorem reciprocal_exchange_exclusion_of_rows {K : Box 7} (hs : K.Stable
   have hQu : Q.eval (y 2) = 0 := hcontact 2
   have hQv : Q.eval (y 3) = 0 := hcontact 3
   have hQw (htail : lowerTail = false) : Q.eval (y 4) = 0 := by
-    simpa only [upperOld, htail] using hcontact 4
+    simpa only [upperOld, htail] using! hcontact 4
   have hLw (htail : lowerTail = true) : L.eval (y 4) = 0 := by
-    simpa only [upperOld, htail] using hcontact 4
+    simpa only [upperOld, htail] using! hcontact 4
   let r (i : Fin 3) := (R.odd i.rev)⁻¹
   let c (i : Fin 3) := (R.even i.rev)⁻¹
   let f (i : Fin 3) := (F.odd i.rev)⁻¹

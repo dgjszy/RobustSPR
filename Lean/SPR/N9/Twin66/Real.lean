@@ -49,7 +49,7 @@ theorem upper :
   rw [Window.bar,A.first,A.last,B.top] at h
   change B.q.eval L.v/L.v - (A.m-L.v)^2*(L.p-L.v)^2*
     (1 + L.W.coeff 4 + B.q.eval 0/(L.v*(A.m*L.p)^2)) ≤ _ ∧ _ at h
-  simpa only [show A.window.v = L.v from rfl,A.unit,one_pow,mul_one,div_one] using h
+  simpa only [show A.window.v = L.v from rfl,A.unit,one_pow,mul_one,div_one] using! h
 
 end Marked
 

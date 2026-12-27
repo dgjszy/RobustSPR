@@ -50,7 +50,7 @@ theorem secondary {f : ℝ → ℝ} (hf : Continuous f)
   intro t
   have h := P.two t
   rw [he,Plot.B,Frame.U] at h
-  simp only [Pi.mul_apply,Pi.add_apply,Frame.U]
+  simp only [Pi.mul_apply,Pi.sub_apply,Pi.add_apply,Frame.U]
   linear_combination h
 
 end Bridge

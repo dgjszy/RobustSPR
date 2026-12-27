@@ -32,14 +32,14 @@ theorem readS (hc : pair u.cuts) (t : ℝ) :
     (u.lowerSpectrum false).eval t = u.top * (frame T g).S t := by
   rw [Shift.Run.lowerSpectrum,eval_add,eval_mul,eval_mul,
     (weak T g t).1,(weak T g t).2,divided T g,Frame.S,minus]
-  simpa only [one_mul] using gain (ends hc).2 (-u.Q.coeff 3) (-(frame T g).L t)
+  simpa only [one_mul] using! gain (ends hc).2 (-u.Q.coeff 3) (-(frame T g).L t)
     ((u.H false).eval t) ((frame T g).X t) ((frame T g).C t) 1
 
 theorem readQ (hc : pair u.cuts) (t : ℝ) :
     (u.lowerSpectrum true).eval t = u.top * (frame T g).Q t := by
   rw [Shift.Run.lowerSpectrum,eval_add,eval_mul,eval_mul,
     (weak T g t).1,(weak T g t).2,divided T g,Frame.Q,plus]
-  simpa only [one_mul] using gain (ends hc).2 (-u.Q.coeff 3) (-(frame T g).L t)
+  simpa only [one_mul] using! gain (ends hc).2 (-u.Q.coeff 3) (-(frame T g).L t)
     ((u.H true).eval t) ((frame T g).X t) ((frame T g).C t) 1
 
 theorem readP (hc : pair u.cuts) (t : ℝ) :

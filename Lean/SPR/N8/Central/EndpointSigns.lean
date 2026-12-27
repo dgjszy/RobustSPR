@@ -49,7 +49,7 @@ theorem signs {e U H z m δ : ℝ} (he : 0 ≤ e) (hu : 0 < U) (hh : 0 < H)
     change 0 ≤ ((4:ℕ):ℝ)*b*Q e U H z m δ -
       (((2:ℕ):ℝ)*b-e*(H*U^2*(H+δ)*(((4:ℕ):ℝ)*H^3+((6:ℕ):ℝ)*H^2*δ+
         ((4:ℕ):ℝ)*H*δ^2+δ^3+U*(((2:ℕ):ℝ)*H+δ+z)^2)))^2 at hq
-    simpa only [b,Nat.cast_zero,Nat.cast_ofNat] using hq
+    simpa only [b,Nat.cast_zero,Nat.cast_ofNat] using! hq
   clear hq
   change 0 ≤ R₁ e U H z m δ at hr
   have hp : 0 < Q (0:ℝ) U H z 0 δ := (mul_pos hu (pow_pos hh 7)).trans_le (sub_nonneg.mp hb)

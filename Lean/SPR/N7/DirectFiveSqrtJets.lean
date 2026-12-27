@@ -34,7 +34,7 @@ theorem hasDerivAt_outerSqrt {δ r : ℝ} (hδ : 0 ≤ δ) (hr : 0 < r) :
     HasDerivAt (outerSqrt δ) (outerSqrtFirst δ r) r := by
   have hD : 0 < r * (r + δ) := mul_pos hr (add_pos_of_pos_of_nonneg hr hδ)
   have h : HasDerivAt (fun t : ℝ ↦ t * (t + δ)) (2 * r + δ) r := by
-    convert (hasDerivAt_id r).mul ((hasDerivAt_id r).add_const δ) using 1
+    convert! (hasDerivAt_id r).mul ((hasDerivAt_id r).add_const δ) using 1
     simp
     ring
   have hs := (Real.hasDerivAt_sqrt hD.ne').comp r h

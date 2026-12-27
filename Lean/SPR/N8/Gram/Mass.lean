@@ -57,12 +57,12 @@ theorem coeffPos (p : M) (m : E) : (pos p).coeff m = max (p.coeff m) 0 := by
   · rw [Finset.sum_eq_single_of_mem m hm]
     · simp
     · intro i _ h
-      simp [coeff_monomial, h]
+      simp [coeff_monomial, Ne.symm h]
   · have he := not_ne_iff.mp (mt MvPolynomial.mem_support_iff.mpr hm)
     rw [he, max_self]
     exact Finset.sum_eq_zero fun i hi => by
       have h : i ≠ m := by rintro rfl; contradiction
-      simp [coeff_monomial, h]
+      simp [coeff_monomial, Ne.symm h]
 
 theorem posSupport (p : M) : (pos p).support ⊆ p.support := by
   intro i hi

@@ -20,8 +20,7 @@ private theorem split_four (p : ℝ[X]) (hd : p.natDegree ≤ 4) (hc : 0 < p.coe
   have ht := hd.antisymm (le_natDegree_of_ne_zero hc.ne')
   have h := factor_of_distinct_roots hn hd e hm.injective he
   rw [leadingCoeff,ht] at h
-  refine h.trans ?_
-  congr 1
+  refine h.trans (congrArg (C (p.coeff 4) * ·) ?_)
   rw [Fin.prod_univ_four,Fin.prod_univ_four]
   ring
 

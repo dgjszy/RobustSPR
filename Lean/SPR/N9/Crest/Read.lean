@@ -76,7 +76,9 @@ theorem third (hp : 0 < p) (hq : p < q) (hc : b ≤ 1 / 2)
     · norm_num [N,value,pt]
       unfold J at hJ
       linarith only [hJ]
-    · norm_num [N,value,pt]
+    · have sub (x y : Expr) : value (pt p (q - p) u 0 0 0) (x - y) =
+          value (pt p (q - p) u 0 0 0) x - value (pt p (q - p) u 0 0 0) y := rfl
+      norm_num [N,value,pt,sub]
       have he : (J - 2 * (q - p)) * u = 2 * J * b - 2 * (q - p) :=
         mul_div_cancel₀ _ hd.ne'
       unfold J at he

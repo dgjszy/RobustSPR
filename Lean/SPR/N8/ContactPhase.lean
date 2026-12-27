@@ -159,9 +159,9 @@ theorem ReferencePhase.gap_mem {b a : ℝ[X]} (B : ReferencePhase b)
         show B.angle u - rootPhase a u = -f u by simp [f], Real.cos_neg] at h
       exact nonneg_of_mul_nonneg_right h (div_pos (B.amplitude_pos hu') (rootAmplitude_pos hs u))
   have hu := cos_gap_le_pi_div_two hc h0.2 hnonneg hw
-  have hl := cos_gap_le_pi_div_two hc.neg (by have := h0.1; linarith)
+  have hl := cos_gap_le_pi_div_two (f := fun u ↦ -f u) hc.neg (neg_le.mp h0.1)
     (fun u hu ↦ by simpa only [Real.cos_neg] using hnonneg u hu) hw
-  exact ⟨by change -(Real.pi / 2) ≤ f w; linarith, hu⟩
+  exact ⟨neg_le.mp hl, hu⟩
 
 /-- At a positive contact the source angle is exactly one quadrant above
 or below the reference, according to the sign of the physical height. -/

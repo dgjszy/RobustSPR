@@ -59,7 +59,7 @@ theorem success (hs : J.Stable) (hl : lower J < upper J) (hh : Strict J)
       K.Stable ∧ K.Solved := by
   obtain ⟨x, hx⟩ := matching hl hh hr hr'
   have ht : Tendsto (fun e : ℝ ↦ e ^ 2) (𝓝 0) (𝓝 0) := by
-    simpa using (continuous_id.pow 2 : Continuous (fun e : ℝ ↦ e ^ 2)).tendsto 0
+    simpa using! (continuous_id.pow 2 : Continuous (fun e : ℝ ↦ e ^ 2)).tendsto 0
   have hsg := stable hs ((rate_pos J).trans hr) (scale_pos J) (gap J hr)
   filter_upwards [ht.eventually hsg, hx.all (scale_pos J)] with e hst hh
   intro he

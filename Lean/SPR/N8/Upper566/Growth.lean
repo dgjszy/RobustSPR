@@ -41,7 +41,7 @@ theorem smooth {t : ℝ} (ht : 0 < t) (hp : t < V.scene.p) :
   have hx := Late566.PairPrice.slope V.radius hr.le he
   have hy := Late566.PairPrice.point V.radius hr.le he
   have hd : HasDerivAt R.back R.unit t := by
-    simpa only [mul_one]  using (((hasDerivAt_id' t).const_mul R.unit).const_add R.τ)
+    simpa only [mul_one]  using! (((hasDerivAt_id' t).const_mul R.unit).const_add R.τ)
   have hl : HasDerivAt V.scene.L (2*(R.back t-R.L.m)*R.unit/R.unit^2) t := by
     change HasDerivAt R.residual _ _
     unfold Reading.residual Twin.Pair.val Twin.quad

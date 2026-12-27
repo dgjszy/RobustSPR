@@ -58,7 +58,8 @@ theorem tube_sign {P : ℝ → Vec → ℝ}
     (hc : Continuous fun z : ℝ × Vec ↦ P z.1 z.2)
     (h : ∀ v ∈ Icc K.lower K.upper, 0 < P 0 v) :
     ∀ᶠ s : ℝ in 𝓝 0, ∀ v ∈ Icc K.lower K.upper, 0 < P s v :=
-  tube isCompact_Icc (isOpen_lt continuous_const hc) h
+  tube (D := Icc K.lower K.upper) (U := {x | 0 < P x.1 x.2})
+    isCompact_Icc (isOpen_lt (continuous_const (y := (0 : ℝ))) hc) h
 
 theorem stability {h : ℝ} (hp : 0 < h) {d : Fin 7 → ℝ}
     (hd : ∀ i, 0 < d i) (hm : StrictMono d)

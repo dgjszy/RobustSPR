@@ -35,7 +35,7 @@ theorem other (R : Form.Rising F.diff (B.H.coeff 3 + F.w) B.u B.v B.x B.y) :
     ∃ ρ Ω, 0 < ρ ∧ ρ < B.ε ∧ B.y < Ω ∧ Ω < B.p ∧
       ∀ t, F.gap t = (F.w - B.D.coeff 4) * ((t + ρ) * (t - Ω) * B.U t) := by
   have h : Form 4 (F.w - B.D.coeff 4) F.gap := by
-    simpa only [mul_one,one_mul,sub_zero,gap] using
+    simpa only [mul_one,one_mul,sub_zero,gap] using!
       ((Form.linear 0).mul (F.form.mul B.Vform)).sub (Form.poly B.dw.degree)
   have hu : F.gap B.u = 0 := by rw [gap,F.u,mul_div_cancel₀ _ B.upos.ne',sub_self]
   have hv : F.gap B.v = 0 := by rw [gap,F.v,mul_div_cancel₀ _ B.vpos.ne',sub_self]

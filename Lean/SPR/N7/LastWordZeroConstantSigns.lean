@@ -63,7 +63,9 @@ theorem LastWordZeroConstantFactor.ordinary_readings {p : Fin 3 → ℝ} {x : Fi
   let t := lastWordCayleyFrequency A q
   have ht : 0 < t := by
     have hpos := (lastWordCayleyFrequency_strictMono A) hh hq₀ hq
-    rwa [lastWordCayleyFrequency_coordinate] at hpos
+    change lastWordCayleyFrequency A (lastWordCayleyCoordinate A 0) < t at hpos
+    rw [lastWordCayleyFrequency_coordinate] at hpos
+    exact hpos
   have h := hW t ht
   rw [he] at h
   simp only [eval_mul, eval_C, directResidualWidthShape, eval_add, eval_sub,

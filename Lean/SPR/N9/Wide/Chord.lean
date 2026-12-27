@@ -48,7 +48,7 @@ theorem slopeH : HasDerivAt B.P.H (-(B.P.M B.P.w) * B.allowance) B.P.w := by
   have hm : Rate B.P.w B.P.M (0 + -B.P.right B.P.β + -B.P.right B.P.N) :=
     ((Rate.constant B.P.g).mul (B.down B.P.wβ)).mul (B.down B.P.wn)
   unfold Rate at hm
-  convert hm.mul ((hasDerivAt_id' B.P.w).const_sub B.P.η) using 1
+  convert! hm.mul ((hasDerivAt_id' B.P.w).const_sub B.P.η) using 1
   unfold Distances.allowance
   ring
 
@@ -77,7 +77,7 @@ theorem slope_identity :
     exact A.nonneg _ ht
   have hh : HasDerivAt B.H
       (-(B.P.M B.P.w) * B.allowance * (B.o - B.P.w) - B.P.H B.P.w) B.P.w := by
-    simpa only [H,mul_neg_one,← sub_eq_add_neg] using
+    simpa only [H,mul_neg_one,← sub_eq_add_neg] using!
       B.slopeH.mul ((hasDerivAt_id' B.P.w).const_sub B.o)
   have he := hm.hasDerivAt_eq_zero (h.sub (k.mul (hh.add A.diff)))
   rw [A.thirdEq] at he

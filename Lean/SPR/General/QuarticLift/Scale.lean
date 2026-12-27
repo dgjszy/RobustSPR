@@ -53,10 +53,12 @@ theorem high_continuous (v : RowSpace (m + 1)) (P u : ℝ) :
   let w (p : (ℝ × ℝ) × RowSpace (m + 4)) := axis (-(p.1.2 / Real.sqrt u))
   have hw : Continuous w := by unfold w axis; fun_prop
   have hd : Continuous (fun p ↦ back (rest (rest (rest (rest p.2)))) (w p)) :=
-    continuous_back.comp ((show Continuous (fun p : (ℝ × ℝ) × RowSpace (m + 4) ↦
+    continuous_back.comp (f := fun p : (ℝ × ℝ) × RowSpace (m + 4) ↦
+      (rest (rest (rest (rest p.2))), w p))
+      ((show Continuous (fun p : (ℝ × ℝ) × RowSpace (m + 4) ↦
       rest (rest (rest (rest p.2)))) by fun_prop).prodMk hw)
   have he : Continuous (fun p ↦ back (rest v) (w p)) :=
-    continuous_back.comp (continuous_const.prodMk hw)
+    continuous_back.comp (f := fun p ↦ (rest v, w p)) (continuous_const.prodMk hw)
   unfold w at hd he
   simp only [high, beam]
   unfold axis at *

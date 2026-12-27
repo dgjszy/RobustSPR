@@ -47,7 +47,7 @@ theorem price_rate {t : ℝ} (ht : C.h < t) : Rate t C.outerPrice (C.priceRate t
   have d := rate_linear ht
   unfold Rate at h d ⊢
   have hn := (sub_pos.mpr ht).ne'
-  convert h.div d hn using 1
+  convert! h.div d hn using 1
   unfold outerPrice priceRate
   field_simp
 

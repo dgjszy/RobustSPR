@@ -51,7 +51,7 @@ theorem eRate_ok {y : ℝ} (hp : 0 < y) (hu : y < S.L.u) :
   have h₄ := mul_pos (mul_pos S.L.θp (S.wave hu)) (sub_pos.mpr hk)
   have h₅ := mul_pos (mul_pos h₄ (sub_pos.mpr hj)) (sub_pos.mpr hz)
   have h₆ := mul_pos (mul_pos h₅ (sub_pos.mpr hN)) (sub_pos.mpr hw)
-  convert Quartet.divide h₀ h₃ h₆ using 1
+  convert! Quartet.divide h₀ h₃ h₆ using 1
   rw [eRate]
   unfold SPR.N8.Middle.slope
   ring
@@ -65,7 +65,7 @@ theorem oRate : Rate S.a S.odd (S.base - S.p + slope S.O S.a) := by
   have h₃ := (h₂.mul (Quartet.down S.L.aN)).mul (Quartet.down S.L.aW₄)
   have h₄ := mul_pos (mul_pos S.L.θp S.L.mp) (S.wave S.L.au)
   have h₅ := mul_pos (mul_pos h₄ (sub_pos.mpr S.L.aN)) (sub_pos.mpr S.L.aW₄)
-  convert Quartet.divide h₁ h₃ h₅ using 1
+  convert! Quartet.divide h₁ h₃ h₅ using 1
   rw [base,p,n,V,K,H,D,N,R₁]
   unfold SPR.N8.Middle.slope
   rw [show S.L.u - S.L.a = 1 from S.ueq]

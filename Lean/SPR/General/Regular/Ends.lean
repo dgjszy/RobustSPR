@@ -55,7 +55,7 @@ theorem source (H : Weak K b) :
   rw [he] at hh
   simp only [ratioRe, eval₂_mul, eval₂_C, Complex.coe_algebraMap, mul_comm (r : ℂ),
     div_mul_eq_div_div, Complex.div_ofReal_re] at hh
-  simpa only [zero_mul] using (le_div_iff₀ hr).mp hh
+  simpa only [zero_mul] using! (le_div_iff₀ hr).mp hh
 
 theorem lead (H : Weak K b) : 0 < b.leadingCoeff ∧ n ≤ b.natDegree + 1 := by
   obtain ⟨p, hm, hd, hs, hw⟩ := H.source

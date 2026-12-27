@@ -37,7 +37,7 @@ theorem coefficientsCheck_of_indices (xs ys : List Expr) (n : ℕ)
           unfold polynomialCheck at hh ⊢
           simpa only [Poly.beq'_eq] using Eq.symm (show (.num 0 : Expr).toPoly_k = y.toPoly_k from
             by simpa only [Poly.beq'_eq] using hh)
-        simpa only [coefficientsCheck,coefficientsZeroCheck,hh',ht,Bool.and_self] using ht
+        simpa only [coefficientsCheck,coefficientsZeroCheck,hh',ht,Bool.and_self] using! ht
     | cons x xs =>
       cases ys with
       | nil =>

@@ -41,7 +41,7 @@ theorem right : I.a L.v * P.R L.v + I.b L.v * I.Y L.v = 0 :=
 theorem remainder : Nonempty (Remainder P) := by
   have h : Form 7 (-(1 + L.W.coeff 4)) P.rem := by
     have hh := (I.af.mul P.form).raise (show 2 + 4 < 7 by decide)
-    simpa only [zero_add,mul_one] using hh.add (I.bf.mul I.yf)
+    simpa only [zero_add,mul_one] using! hh.add (I.bf.mul I.yf)
   obtain ⟨C,hc,he⟩ := Form.pair (n := 5) h P.left P.right L.uv
   exact ⟨⟨C,hc,he⟩⟩
 

@@ -25,7 +25,7 @@ theorem quadratic_dvd_of_axis_zero {p : ℝ[X]} {ω : ℝ} (hω : ω ≠ 0)
     by_cases hj : j ≤ 1
     · interval_cases j <;> simp
     · simp [coeff_eq_zero_of_natDegree_lt (show r.natDegree < j by omega),coeff_X,
-        coeff_C,show j ≠ 0 by omega,show 1 ≠ j by omega]
+        coeff_C,show j ≠ 0 by omega,show j ≠ 1 by omega]
   have hqzero : Segment.value q (I*(ω:ℂ))=0 := by
     apply Complex.ext <;> simp [Segment.value,q,pow_succ,Complex.mul_re,Complex.mul_im] <;> ring
   have hzero : Segment.value r (I*(ω:ℂ))=0 := by

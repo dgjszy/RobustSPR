@@ -55,7 +55,7 @@ theorem apply_blocks (L : Grid) {E O : ℝ[X]} (he : E.natDegree ≤ 4)
   unfold Matrix.mulVec dotProduct
   rw [Fin.sum_univ_add (a := 5) (b := 5)]
   simp only [table, of_apply, joinBlocks, Fin.addCases_left, Fin.addCases_right,
-    Finset.mul_sum, mul_comm, mul_left_comm]
+    Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
 
 /-- A last-column cofactor, expressed as a determinant with a unit column. -/
 def signedMinor (A : Mat) (i : Fin 10) := A.cramer (Pi.single i 1) 9

@@ -54,7 +54,7 @@ theorem IntegralPowerCircuit.coeff_nonnegative
     rw [← Int.natCast_natAbs] at h
     exact_mod_cast h
   · exact hcheck.1
-  · simpa only [Nat.shiftLeft_eq, one_mul, Nat.pow_mul] using hcheck.2
+  · simpa only [Nat.shiftLeft_eq, one_mul, Nat.pow_mul] using! hcheck.2
 
 /-- If the encoded value is strictly positive then the same
 coefficient list is not the zero list. -/

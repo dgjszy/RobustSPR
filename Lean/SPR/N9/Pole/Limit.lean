@@ -61,7 +61,7 @@ theorem Expansion.exterior {p : ℝ[X]} (H : Expansion p a y e n r)
   rw [h.eq H hb hh hy hz]
   have h₄ := scale (fee_pos hs hu hv hw (hy.trans hz)) hq (h₂.trans hz)
     (extra (ha.trans hb) hu hv hw (hy.trans hz) hs) h₃.le ht
-  convert h₄ using 1
+  convert! h₄ using 1
   linarith only [H.fourth]
 
 end

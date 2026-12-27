@@ -60,7 +60,7 @@ theorem triple (ha : x < a) (hb : x < b) (hc : x < c) (y : ℝ) :
     (Reading.linear hc.ne)
   rw [nodeProduct,Fin.prod_univ_three]
   simp only [Matrix.cons_val_zero,Matrix.cons_val_one]
-  convert z using 1
+  convert! z using 1
   unfold gap
   ring
 

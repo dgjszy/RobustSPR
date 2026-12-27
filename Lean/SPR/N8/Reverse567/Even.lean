@@ -30,7 +30,6 @@ theorem Data.gainProduct (ht : B.i < t) :
     B.G * w < B.W w * B.U t * (w - B.α) := by
   have he := mul_lt_mul_of_pos_right (H.gain P (B.ui.trans ht)) P.pw
   have hh := congrArg (fun z => z*B.U t) (priceEq P)
-  dsimp only at hh
   linarith only [he,hh]
 
 theorem Data.lift (ht : B.i < t) : t - w < B.liftE w t := by

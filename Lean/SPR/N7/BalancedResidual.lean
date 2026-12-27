@@ -22,7 +22,7 @@ theorem quadratic_tail_derivative {a w d m : ℝ} (hp : 0 < (w - a) ^ 2 + d ^ 2)
     HasDerivAt (fun t ↦ m * ((w - t) ^ 2 + d ^ 2))
       ((m * ((w - a) ^ 2 + d ^ 2)) * (-2 * ((w - a) / ((w - a) ^ 2 + d ^ 2)))) a := by
   have h := ((((hasDerivAt_id a).const_sub w).pow 2).add_const (d ^ 2)).const_mul m
-  convert h using 1
+  convert! h using 1
   dsimp
   field_simp [hp.ne']
 

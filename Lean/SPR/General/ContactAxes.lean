@@ -175,6 +175,7 @@ private theorem replace_actual {n : ℕ} {K : Box n} {a : ℝ[X]} (ha : K.Contai
   rw [Function.update_eq_self]
   exact (eq_monicPoly_of_monic ha.1 ha.2.1).symm
 
+set_option maxHeartbeats 1000000 in
 private theorem axis_derivative_zero_of_contact {n : ℕ} {K : Box n} (hs : K.Stable)
     {a b p : ℝ[X]} (ha : K.Contains a)
     (hw : ∀ a', K.Contains a' → ∀ t : ℝ, 0 ≤ ratioRe a' b t)
@@ -197,8 +198,9 @@ private theorem axis_derivative_zero_of_contact {n : ℕ} {K : Box n} (hs : K.St
   have hR := (hr (K.upper j) (K.lower j)).hasDerivAt
   have hR₀ : (K.upper j - K.lower j) * r w ≠ 0 :=
     mul_ne_zero (sub_ne_zero.mpr hj.ne') hr₀
-  have he := derivative_zero_of_contact_change (hs a₀ ha₀) (hs a₁ ha₁)
-    (hw a₀ ha₀) (hw a₁ ha₁) h₀ hp hR₀ (hE _ _) hd hR
+  have he := derivative_zero_of_contact_change (f := fun t ↦ p.eval (t ^ 2))
+    (r := fun t ↦ (K.upper j - K.lower j) * r t) (hs a₀ ha₀) (hs a₁ ha₁)
+    (hw a₀ ha₀) (hw a₁ ha₁) h₀ hp hR₀ (hE (K.upper j) (K.lower j)) hd hR
   apply (mul_eq_zero.mp he).resolve_right
   simpa using hw₀
 

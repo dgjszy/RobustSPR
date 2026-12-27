@@ -50,9 +50,9 @@ theorem input_spec {q : Region} {z : Input} (h : Inside q z) (i : ℕ) :
       old z y i * weight q (new q z y) (inputPiece q i).deg := by
   obtain ⟨a,u,k,w⟩ := h
   match i with
-  | 0 => simpa [inputPiece,weight] using Span.top_eq a (v := new q z y) (i := 0) rfl
-  | 1 => simpa [inputPiece,weight] using Span.top_eq u (v := new q z y) (i := 1) rfl
-  | 2 => simpa [inputPiece,weight] using Span.top_eq k (v := new q z y) (i := 2) rfl
+  | 0 => simpa [inputPiece,weight] using! Span.top_eq a (v := new q z y) (i := 0) rfl
+  | 1 => simpa [inputPiece,weight] using! Span.top_eq u (v := new q z y) (i := 1) rfl
+  | 2 => simpa [inputPiece,weight] using! Span.top_eq k (v := new q z y) (i := 2) rfl
   | j+3 => simp [inputPiece,weight_zero,value,new,old,ext]
 
 theorem project_spec {q : Region} {z : Input} (h : Inside q z) (e : Expr) :

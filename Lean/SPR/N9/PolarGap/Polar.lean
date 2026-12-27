@@ -15,7 +15,7 @@ def cross (c d t : ℝ) := (t-c)*(t-d)
 def speed (c d t : ℝ) := t-c+(t-d)
 
 theorem cross_deriv (c d t : ℝ) : HasDerivAt (cross c d) (speed c d t) t := by
-  convert ((hasDerivAt_id' t).sub_const c).mul ((hasDerivAt_id' t).sub_const d) using 1
+  convert! ((hasDerivAt_id' t).sub_const c).mul ((hasDerivAt_id' t).sub_const d) using 1
   unfold speed
   ring
 

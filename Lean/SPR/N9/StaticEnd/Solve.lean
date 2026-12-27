@@ -108,20 +108,21 @@ def detected (L : Grid) :=
   L.block.det ≠ 0 ∧ L.form L.candidate (X ^ 4) = 0 ∧
     ∀ i, 0 < L.mass L.candidate 0 * L.mass L.candidate i
 
+set_option maxHeartbeats 800000 in
 theorem detect (ht : L.test G) : L.detected := by
   have hg : G.coeff 4 ≠ 0 := by
     rw [← ht.1, coeff_natDegree]
     exact leadingCoeff_ne_zero.mpr (by intro h; have hh := ht.1; simp [h] at hh)
   have he := proportional ht
   refine ⟨nonsingular ht,?_,?_⟩
-  · apply (mul_eq_zero.mp (show G.coeff 4 * L.form L.candidate (X ^ 4) = 0 by
+  · exact (mul_eq_zero.mp (show G.coeff 4 * L.form L.candidate (X ^ 4) = 0 by
       rw [← form_mul, he, form_mul, (test_admits ht).2.2 4 le_rfl, mul_zero])).resolve_left hg
   intro i
   have hm (j : Fin 10) : G.coeff 4 * L.mass L.candidate j = L.block.det * L.mass G j := by
     rw [← mass_mul, he, mass_mul]
   apply pos_of_mul_pos_right _ (sq_nonneg (G.coeff 4))
   rw [sq, mul_mul_mul_comm, hm, hm, mul_mul_mul_comm, ← sq]
-  exact mul_pos (sq_pos_of_ne_zero (nonsingular ht)) (mul_pos (ht.2.2.2.1 _) (ht.2.2.2.1 _))
+  exact mul_pos (sq_pos_of_ne_zero (nonsingular ht)) (mul_pos (ht.2.2.2.1 0) (ht.2.2.2.1 i))
 
 theorem detected.admits (h : L.detected) :
     L.admits (C (L.mass L.candidate 0) * L.candidate) := by

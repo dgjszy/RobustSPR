@@ -45,7 +45,7 @@ theorem odd_rate : Rate D.τ (fun t => D.g*D.odd t) D.oddCost := by
   have hd := (Rate.constant D.g).mul ((((((hu.mul (D.linear_rate D.τc)).mul
     (D.linear_rate D.τd)).mul (D.linear_rate D.τj)).mul (D.linear_rate D.τη)).mul
     (D.linear_rate D.τβ)).mul (D.linear_rate D.τν))
-  simpa only [zero_add,← sub_eq_add_neg] using hd
+  simpa only [zero_add,← sub_eq_add_neg] using! hd
 
 end
 end SPR.N9.Twelve.Frame

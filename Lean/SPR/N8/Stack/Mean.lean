@@ -35,7 +35,6 @@ theorem mean : B.cost ≤ B.χ' B.Λ ^ 2 := by
   have hl := sub_pos.mpr B.xl
   have hs : 0 ≤ B.U+B.W-2*B.Λ := by
     have he := congrArg (fun z => 4*z) B.sqla
-    dsimp only at he
     nlinarith only [he,B.up,B.Wp,sq_nonneg (B.U-B.W)]
   have hp := B.Xp
   have hy := hp.trans B.xy

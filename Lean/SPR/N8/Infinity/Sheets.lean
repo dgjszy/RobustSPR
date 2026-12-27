@@ -93,14 +93,15 @@ theorem cubics (hb : b.natDegree = 7) (d : Bool) :
   have ho : (oddAxis b).natDegree ≤ 3 := oddAxis_degree_le hb.le
   cases d
   · exact ⟨he,ho⟩
-  · exact ⟨od_degree true ho,od_degree true he⟩
+  · simpa only [G, B, od, ↓reduceIte] using And.intro (od_degree true ho) (od_degree true he)
 
 theorem degree (K : Box 8) (hb : b.natDegree = 7) (d j i : Bool) :
     (sheet K b d j i).natDegree ≤ 7 := by
   have ha : (A K d j).natDegree ≤ 4 := by
     cases d
     · exact (end_degree K _).1
-    · exact (od_degree true (end_degree K (!j)).2).trans (by decide)
+    · simpa only [A, od, ↓reduceIte] using
+        (od_degree true (end_degree K (!j)).2).trans (by decide : 3 ≤ 4)
   have ht : (T K d i).natDegree ≤ 4 := by
     cases d
     · exact natDegree_mul_le.trans (Nat.add_le_add natDegree_X.le (end_degree K i).2)

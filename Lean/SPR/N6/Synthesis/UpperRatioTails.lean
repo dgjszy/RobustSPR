@@ -27,10 +27,10 @@ theorem synthesis_from_upper_ratio_tails : RobustSPRStatement := by
     apply q.synthesis_of_upper_ratio_cores hB
     · intro t ht
       have hs := p.upper_ratio_sign false t hA he hf hg h₁ h₂ h₃ (hb' ▸ ht)
-      simpa only [hm,hB',hb',hc'] using hs
+      simpa only [hm,hB',hb',hc'] using! hs
     · intro t ht₀ htB
       have hs := p.upper_ratio_sign true t hA he hf hg h₁ h₂ h₃ ⟨ht₀,hB' ▸ htB⟩
-      simpa only [hm,hB',hb',hc'] using hs
+      simpa only [hm,hB',hb',hc'] using! hs
   · have h₂ := le_antisymm B.h2 (le_of_not_gt (fun h => hw (Or.inl h)))
     have h₄ := le_antisymm B.h4 (le_of_not_gt (fun h => hw (Or.inr (Or.inl h))))
     have h₆ := le_antisymm B.h6 (le_of_not_gt (fun h => hw (Or.inr (Or.inr h))))

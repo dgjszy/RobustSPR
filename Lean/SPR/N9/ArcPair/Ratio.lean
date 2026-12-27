@@ -30,7 +30,7 @@ theorem lower_support (hr : ρ < ξ) (hc : ξ < π) (hs : π < K) (hp : K < p)
 
 theorem rate (hq : j < q) :
     HasDerivAt (late h γ j l) (slope (l - j) (j - h) (j - γ) (q - j)) q := by
-  simpa only [late, Function.comp_def, mul_one] using
+  simpa only [late, Function.comp_def, mul_one] using!
     (jet (Z := l - j) (H := j - h) (G := j - γ) (sub_pos.mpr hq)).comp q
       ((hasDerivAt_id' q).sub_const j)
 

@@ -35,8 +35,12 @@ theorem yp (he : Shift P) (l : Bool) : 0 < Y P l := by
   have hu := tp P
   have hb := Desk.bp P
   have ha := P.pp
-  cases l <;> simp only [Y,hv P he,hV P he,Bool.false_eq_true,if_false,if_true] <;>
-    positivity
+  unfold Y
+  rw [hv P he, hV P he]
+  apply mul_pos (mul_pos ha (mul_pos hs he'))
+  cases l
+  · exact hb
+  exact mul_pos (mul_pos ht he') hu
 
 theorem qp (he : Shift P) (l : Bool) : 0 < Q P l := by
   cases l

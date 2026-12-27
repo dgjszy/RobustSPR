@@ -64,7 +64,7 @@ theorem joint_band (odd : Bool) (k : Fin 4) :
   have hl := joint_first R.ref odd k
   cases he : d.reversal odd k
   · apply Count.one (lt_hi R.ref odd k) hl
-    simpa using joint_last R.ref odd k
+    simpa using! joint_last R.ref odd k
   · rw [Pattern.reversal,Bool.and_eq_true] at he
     obtain ⟨i,hᵢ⟩ := Hit.obtain_hit he.1
     obtain ⟨j,hⱼ⟩ := Hit.obtain_hit he.2

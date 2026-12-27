@@ -71,8 +71,8 @@ theorem zeroConstantFlatSpectra_middle_pole {u v w S D : ℝ}
     let y := v - v⁻¹
     P.2.eval y = lastWordFlatAmplitude y * P.1.eval y := by
   have hsym : zeroConstantFlatSpectra u v w S D = zeroConstantFlatSpectra v u w S D := by
-    simp only [zeroConstantFlatSpectra, add_comm u v, mul_comm u v]
-    congr 1 <;> congr 1 <;> ring
+    have h : 1 + v * u + v * w + u * w = 1 + v * u + u * w + v * w := by ring
+    simp only [zeroConstantFlatSpectra, h, add_comm u v, mul_comm u v]
   rw [hsym]
   exact zeroConstantFlatSpectra_first_pole hv hD
 
@@ -114,7 +114,7 @@ theorem zeroConstantFlatSpectra_exact_factors {u v w S D s a d e f : ℝ}
     fin_cases i <;> first | exact hs | exact ha | exact hf
   dsimp only
   simpa only [P, nodeProduct, Fin.prod_univ_two, Fin.prod_univ_three, dNodes, pNodes,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two] using And.intro hd' hp'
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two] using! And.intro hd' hp'
 
 /-- Reading a reference pole in the two exact factors gives the
 two distance products needed by the early-root estimate. -/

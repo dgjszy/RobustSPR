@@ -23,8 +23,8 @@ private theorem combine {v u D E Y x : ℝ} (hu : 0 < u) (hv : u < v) (hy : 0 < 
     (div_pos (sub_pos.mpr hv) hu).le (sub_nonneg.mpr hx))
   have hh : 1-(v-u)*D+u/v*((v-u)/u*(x-3)) ≤ (Y+(v-u))/Y := by
     linarith only [hd,ht,h]
-  apply le_of_mul_le_mul_left _ (sub_pos.mpr hv)
   field_simp at hh ⊢
+  apply le_of_mul_le_mul_left _ (sub_pos.mpr hv)
   linarith only [hh]
 
 theorem short (hs : B.L.m * B.v ≤ B.L.p) :

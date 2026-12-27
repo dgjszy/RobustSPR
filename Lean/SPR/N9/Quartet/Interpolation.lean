@@ -38,7 +38,7 @@ def err (t : ℝ) := L.H.eval t + I.a t * L.V t
 
 theorem rises : ∃ k, Nonempty (Form.Rising I.err k L.u L.v L.x L.y) := by
   have hh : Form 4 0 I.err := by
-    simpa only [neg_mul,one_mul,add_neg_cancel] using L.Hf.add (I.form.mul L.Vf)
+    simpa only [neg_mul,one_mul,add_neg_cancel] using! L.Hf.add (I.form.mul L.Vf)
   obtain ⟨k,hk⟩ := drop (n := 3) hh
   refine ⟨k,hk.rise L.uv L.vx L.xy ?_ ?_ ?_ ?_⟩
   · simpa only [err,I.u] using L.hu

@@ -1,5 +1,5 @@
 import SPR.N9.Shrink.Comparison
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Upper bound incompatible with the late convex chord

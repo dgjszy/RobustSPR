@@ -67,7 +67,7 @@ theorem width_contact_data_of_positive_reference {A V L Q : ℝ[X]} {R : ℝ →
     have hda := hmin.hasDerivAt_eq_zero (L.hasDerivAt a)
     have hAane := (hApos ha (hab.trans hbc)).ne'
     have hz : HasDerivAt (fun t ↦ L.eval t / A.eval t) 0 a := by
-      simpa only [hda, hLa, zero_mul, sub_zero, zero_div] using
+      simpa only [hda, hLa, zero_mul, sub_zero, zero_div] using!
         (L.hasDerivAt a).div (A.hasDerivAt a) hAane
     have hsum := hz.add (V.hasDerivAt a)
     rw [zero_add] at hsum

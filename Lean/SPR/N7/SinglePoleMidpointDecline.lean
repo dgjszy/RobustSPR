@@ -67,9 +67,9 @@ theorem MidpointFiber.exists_smaller_of_definite (F : MidpointFiber) (E : Single
     change ∀ h : ℝ, (U h).coeff 0 = _ at he
     simp only [he]
     fun_prop
-  have hO : IsOpen O := (isOpen_lt continuous_const (hH 2)).inter
-    ((isOpen_lt ((hH 1).pow 2) ((continuous_const.mul (hH 2)).mul (hH 0))).inter
-      (isOpen_lt continuous_const hU))
+  have hO : IsOpen O := (isOpen_lt (continuous_const (y := (0 : ℝ))) (hH 2)).inter
+    ((isOpen_lt ((hH 1).pow 2) (((continuous_const (y := (4 : ℝ))).mul (hH 2)).mul (hH 0))).inter
+      (isOpen_lt (continuous_const (y := (0 : ℝ))) hU))
   have hO₀ : (0 : ℝ) ∈ O := by
     change 0 < (H 0).coeff 2 ∧ (H 0).coeff 1 ^ 2 < 4 * (H 0).coeff 2 * (H 0).coeff 0 ∧
       0 < (U 0).coeff 0

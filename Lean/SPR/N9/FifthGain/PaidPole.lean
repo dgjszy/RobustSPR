@@ -45,7 +45,6 @@ theorem paid_pole (ht : lifted M) :
     div_mul_cancel₀ _ (mul_pos hc hd).ne'
   apply lt_of_mul_lt_mul_right _ hd.le
   have hh := congrArg (fun t : ℝ => t * (P M-R M) * V M (P M)) he
-  dsimp only at hh
   linarith only [mul_lt_mul_of_pos_left h₁ hz,hh]
 
 /-- A necessary condition with no contact coordinates or high weak roots. -/

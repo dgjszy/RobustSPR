@@ -80,7 +80,7 @@ theorem high_interior {K : RawBox n} (hs : K.Stable)
       rw [Segment.real_ratio]
       exact div_nonneg (hw w) (Complex.normSq_nonneg _)
     rw [he] at h
-    simpa only [zero_mul] using (le_div_iff₀ hr).mp h
+    simpa only [zero_mul] using! (le_div_iff₀ hr).mp h
   rw [he]
   exact div_pos (high_interior_monic hp.1 hp.2.1 (K.stable_iff_projective.mp hs _ hp)
     h0 hb ht hweak hz) hr

@@ -25,7 +25,7 @@ theorem factor_samples : samples z v = Matrix.vandermonde v * coefficients z := 
   ext i j
   simp only [samples,coefficients,Matrix.mul_apply,Matrix.of_apply,Matrix.vandermonde_apply]
   have h := supp_subset_range (omit_degree z j)
-  rw [eval,eval₂,sum_eq_of_subset _ (fun k => zero_mul ((v i)^k)) h,
+  rw [eval,eval₂,Polynomial.sum_eq_of_subset _ (fun k => zero_mul ((v i)^k)) h,
     ← Fin.sum_univ_eq_sum_range]
   apply Finset.sum_congr rfl
   intro k _

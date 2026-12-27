@@ -21,7 +21,7 @@ def diff (t : ℝ) := B.H.eval t + F.f t * B.V t
 theorem rising :
     Nonempty (Form.Rising F.diff (B.H.coeff 3 + F.w) B.u B.v B.x B.y) := by
   have h : Form 3 (B.H.coeff 3 + F.w) F.diff := by
-    simpa only [mul_one,diff] using (Form.poly B.hd).add (F.form.mul B.Vform)
+    simpa only [mul_one,diff] using! (Form.poly B.hd).add (F.form.mul B.Vform)
   apply h.rise B.uv B.vx B.xy
   · rw [diff,F.u]
     have he := B.upos

@@ -27,7 +27,7 @@ theorem zeroWidthChartUpperLeftDeterminant_represented :
 theorem zeroWidthChartUpperLeftAffineConstant_represented :
     ZeroWidthComparison.affineConstant.represented .upperLeft upperLeftAffineComparison := by
   intro x y z
-  simpa only [ZeroWidthComparison.removed, pow_zero, one_mul] using
+  simpa only [ZeroWidthComparison.removed, pow_zero, one_mul] using!
     upperLeftAffineComparison_eval x y z
 
 set_option maxRecDepth 50000 in

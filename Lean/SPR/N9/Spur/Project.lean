@@ -36,7 +36,7 @@ theorem cut : ∃ C, Form 4 (1 + I.ζ) C ∧ (∀ t, P.N t = B.U t * C t) ∧
   have fΩ : Form 2 1 (fun t => (t + I.ρ) * (t - I.Ω)) := by
     simpa using (Form.linear (-I.ρ)).mul (Form.linear I.Ω)
   have h : Form 6 (1 + I.ζ) P.N := by
-    simpa only [mul_one] using (fβ.mul P.form).add
+    simpa only [mul_one] using! (fβ.mul P.form).add
       ((fΩ.mul B.Rform).times I.ζ)
   have hz {t : ℝ} (ht : t < B.x) (hu : B.U t = 0) : P.N t = 0 :=
     (mul_eq_zero.mp ((P.cross t).trans (by rw [hu,zero_mul]))).resolve_left
@@ -53,7 +53,7 @@ theorem cut : ∃ C, Form 4 (1 + I.ζ) C ∧ (∀ t, P.N t = B.U t * C t) ∧
   intro t
   have hh := P.cross t
   rw [he,Layout.U] at hh
-  simp only [Pi.mul_apply]
+  simp only [Pi.mul_apply, Pi.sub_apply]
   linear_combination -hh
 
 end Project

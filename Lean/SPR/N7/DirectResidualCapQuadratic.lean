@@ -141,7 +141,8 @@ theorem directCap_left_edge {A p q : ℝ}
     unfold q₀
     apply (div_lt_div_iff₀ hA hαw).mpr
     linarith only [hαA, hwα]
-  have hT := lastWordCayleyFrequency_strictMono A (div_pos (by norm_num) hA) hq₀ hsmall
+  have hT : lastWordCayleyFrequency A (2 / A) < lastWordCayleyFrequency A q₀ :=
+    lastWordCayleyFrequency_strictMono A (div_pos (by norm_num : (0 : ℝ) < 2) hA) hq₀ hsmall
   have he : lastWordCayleyFrequency A (2 / A) = A / 2 + 2 / A := by
     unfold lastWordCayleyFrequency
     field_simp [hA.ne']

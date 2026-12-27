@@ -92,9 +92,8 @@ theorem remote (h : u < v) (hm : v < A.m) (hv : 0 < v) :
   apply le_of_mul_le_mul_right _ (mul_pos hu ht)
   rw [A.change hu ht,rate]
   field_simp
-  have hz := sub_pos.mpr h
-  linarith only [mul_nonneg (mul_nonneg hz.le ha.le) (sub_nonneg.mpr (A.bound hp.le)),
-    mul_le_mul_of_nonneg_left (A.lower hp.le v) (mul_pos hz hb).le]
+  linarith only [mul_nonneg ha.le (sub_nonneg.mpr (A.bound hp.le)),
+    mul_le_mul_of_nonneg_left (A.lower hp.le v) hb.le]
 
 end Pair
 

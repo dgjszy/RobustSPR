@@ -83,7 +83,9 @@ theorem value_assemble (F J : ℝ[X]) (w : ℝ) :
   change aeval z (assemble F J) = _
   have hh (p : ℝ[X]) : aeval z (expand ℝ 2 (p.comp (-X))) = ((p.eval (w^2) : ℝ) : ℂ) := by
     rw [expand_aeval, aeval_comp, map_neg, aeval_X, he]
-    exact aeval_ofReal (K := ℂ) p (w^2)
+    have cast_eval (x : ℝ) : aeval (x : ℂ) p = ((p.eval x : ℝ) : ℂ) :=
+      aeval_ofReal (K := ℂ) p x
+    exact cast_eval (w^2)
   simp only [assemble, map_add, map_mul, aeval_X, hh]
   rfl
 

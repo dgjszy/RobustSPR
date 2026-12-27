@@ -34,8 +34,8 @@ theorem late_rate : Rate M.q M.topPrice
   have hl : Rate M.q (fun t => L.val (t-M.ω)) (M.lateSlope L) := by
     unfold Rate lateSlope
     rw [mul_div_cancel₀ _ (M.pay_pos h he).ne']
-    simpa only [mul_one] using
-      (L.deriv (M.q-M.ω)).comp M.q ((hasDerivAt_id' M.q).sub_const M.ω)
+    simpa only [mul_one] using!
+      (L.deriv (M.q-M.ω)).comp (h := fun t ↦ t - M.ω) M.q ((hasDerivAt_id' M.q).sub_const M.ω)
   have h₁ := ((terminal_rate_line M.aq).mul (terminal_rate_line M.bq)).mul (terminal_rate_line M.yq)
   have hp := h₁.square.mul ((Rate.constant (M.fee true)).mul hl)
   rw [zero_add] at hp

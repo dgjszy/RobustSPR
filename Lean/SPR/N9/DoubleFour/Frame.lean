@@ -107,7 +107,6 @@ theorem compare :
   apply (mul_lt_mul_iff_right₀ F.ap).mp
   apply (mul_lt_mul_iff_right₀ (mul_pos F.up F.vp)).mp
   have he := congrArg (fun t ↦ F.A*((F.D-F.U)*(F.D-F.V))*t) F.prod
-  dsimp only at he
   rw [F.ss]
   linarith only [he,mul_lt_mul_of_pos_left hf F.tp,
     mul_pos (mul_pos (mul_pos (mul_pos F.dp (sub_pos.mpr F.ta)) (add_pos F.dp F.bp))

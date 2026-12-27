@@ -19,7 +19,7 @@ theorem fracDerivative {t : ℝ} (ha : a < t) (b : ℝ) :
     HasDerivAt (frac a b) ((b - a) / (t - a) ^ 2) t := by
   have hd (c : ℝ) : HasDerivAt (fun z => z-c) 1 t :=
     (hasDerivAt_sub_const_iff c).mpr (hasDerivAt_id' t)
-  convert (hd b).fun_div (hd a) (sub_pos.mpr ha).ne' using 1
+  convert! (hd b).fun_div (hd a) (sub_pos.mpr ha).ne' using 1
   ring
 
 theorem fracFront (hm : m < p) (ha : a < b) (hb : b < m) :

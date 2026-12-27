@@ -71,11 +71,15 @@ theorem DirectLastNormalizedChart.origin_lt_half_of_quadratic {K : Box 7} {b : �
   have hCayley : lastWordCayleyCoordinate (3 / 2) 0 = 1 / 2 := by
     apply (lastWordCayleyFrequency_strictMono (3 / 2 : ℝ)).injOn
       (lastWordCayleyCoordinate_pos _ _) (by norm_num : (0 : ℝ) < 1 / 2)
+    change lastWordCayleyFrequency (3 / 2) (lastWordCayleyCoordinate (3 / 2) 0) =
+      lastWordCayleyFrequency (3 / 2) (1 / 2)
     rw [lastWordCayleyFrequency_coordinate]
     norm_num [lastWordCayleyFrequency]
   have hRead (i : Fin 3) : lastWordCayleyCoordinate (3 / 2) (p i - o) = u i := by
     apply (lastWordCayleyFrequency_strictMono (3 / 2 : ℝ)).injOn
       (lastWordCayleyCoordinate_pos _ _) (lastWordCayleyCoordinate_pos _ _)
+    change lastWordCayleyFrequency (3 / 2) (lastWordCayleyCoordinate (3 / 2) (p i - o)) =
+      lastWordCayleyFrequency (3 / 2) (u i)
     rw [lastWordCayleyFrequency_coordinate]
     have hU := lastWordCayleyFrequency_coordinate A (p i)
     change A + u i - (u i)⁻¹ = p i at hU

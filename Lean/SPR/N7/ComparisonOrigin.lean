@@ -54,7 +54,7 @@ private theorem comparison_corner_at_zero_nonneg {K : Box 7} {b : ℝ[X]}
       comparison_axes_nonneg hs (parityCorner_mem K e o) hw hx
   have hcl := hS.closure_subset_iff.mpr hpos
   rw [closure_Ioi] at hcl
-  exact hcl (show (0 : ℝ) ∈ Ici 0 from left_mem_Ici)
+  exact hcl (show (0 : ℝ) ∈ Ici 0 from mem_Ici.mpr le_rfl)
 
 private theorem origin_comparison_axes {K : Box 7} (hs : K.Stable) (hf : ¬ K.HasSPR)
     (D : K.ContactCertificate) (hzero : (numeratorPoly D.weak).coeff 0 = 0) :

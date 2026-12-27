@@ -29,13 +29,13 @@ theorem rightV {t : ℝ} (h : L.y < t) : 0 < L.V t :=
   mul_pos (sub_pos.mpr (L.xy.trans h)) (sub_pos.mpr h)
 
 theorem Uf : Form 2 1 L.U := by
-  simpa only [one_mul,U] using (Form.linear L.u).mul (Form.linear L.v)
+  simpa only [one_mul,U] using! (Form.linear L.u).mul (Form.linear L.v)
 
 theorem Vf : Form 2 1 L.V := by
-  simpa only [one_mul,V] using (Form.linear L.x).mul (Form.linear L.y)
+  simpa only [one_mul,V] using! (Form.linear L.x).mul (Form.linear L.y)
 
 theorem Tf : Form 5 1 L.T := by
-  simpa only [sub_zero,one_mul,T] using ((((Form.linear 0).mul (Form.linear L.c)).mul
+  simpa only [sub_zero,one_mul,T] using! ((((Form.linear 0).mul (Form.linear L.c)).mul
     (Form.linear L.d)).mul (Form.linear L.j)).mul (Form.linear L.z)
 
 theorem coref (g : ℝ) : Form 5 1 (L.core g) := by

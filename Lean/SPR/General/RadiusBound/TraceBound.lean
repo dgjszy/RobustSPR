@@ -38,9 +38,9 @@ private theorem reflectedDiskSlope_at (x : ℝ) :
 private theorem hasDerivAt_reflected (x : ℝ) :
     HasDerivAt reflectedPrimitive (reflectedSlope x) x := by
   have hlin : HasDerivAt (fun x : ℝ ↦ -x) (-1) x := by
-    simpa using (hasDerivAt_id x).neg
+    simpa using! (hasDerivAt_id x).neg
   have h := ((hasDerivAt_primitive (-x)).scomp x hlin).star
-  simpa [reflectedPrimitive, reflectedSlope, smul_eq_mul] using h
+  simpa [reflectedPrimitive, reflectedSlope, smul_eq_mul] using! h
 
 private theorem interval_trace_of_primitive {N : ℕ} (s v : Fin N → ℝ)
     {G F : ℝ → ℂ} (hG : Continuous G) (hF : ∀ x, HasDerivAt F (G x) x)

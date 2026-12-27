@@ -28,7 +28,7 @@ theorem joint_price :
   have ht := M.arc_bill
   simp only [Frame.j, Frame.l, Frame.h, Frame.p, Frame.q, sub_sub_sub_cancel_right] at ht
   apply ArcRise.relax M.terminal_readings M.offsetJ_pos _ M.headGap_over.le M.gap_compare.le
-  simpa only [lengthG, Frame.j, Frame.γ, sub_sub_sub_cancel_right] using ht
+  simpa only [lengthG, Frame.j, Frame.γ, sub_sub_sub_cancel_right] using! ht
 
 /-- Eliminate both contacts by testing the two symmetric sums at the same a. -/
 theorem cubic_product (ha : 0 < a) (he : a ^ 3 ≤ M.lengthJ * (M.lengthH * M.lengthM)) :

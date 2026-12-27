@@ -39,7 +39,6 @@ theorem direct_contact_sheet_values {u v w a b s d : ℝ} {r : Fin 3 → ℝ}
     apply (eq_div_iff (pow_ne_zero _ hp)).mpr
     linear_combination -h
   refine ⟨hfirst q hq, ?_⟩
-  dsimp only
   have h := hfirst (-q⁻¹) (neg_ne_zero.mpr (inv_ne_zero hq))
   rw [(head_reflection q).1] at h
   have hmag : -q⁻¹ + (-q⁻¹)⁻¹ = -(q + q⁻¹) := (head_reflection q).2

@@ -59,7 +59,7 @@ theorem second (hx : 0 < x) :
     linarith only [mul_le_mul_of_nonneg_left this hx.le]
   have e : F.W = C (F.W.coeff 0) + C (F.W.coeff 1)*X + C (F.W.coeff 2)*X^2 +
       C (F.W.coeff 3)*X^3 + C (F.W.coeff 4)*X^4 := by
-    convert F.W.as_sum_range_C_mul_X_pow' (Nat.lt_succ_of_le F.degree) using 1
+    convert! F.W.as_sum_range_C_mul_X_pow' (Nat.lt_succ_of_le F.degree) using 1
     simp [Finset.sum_range_succ]
   generalize F.W.coeff 0 = a at e
   have h₁ := F.coeffs 1
@@ -76,7 +76,7 @@ theorem deriv (hx : 0 < x) : HasDerivAt F.rate (F.accel x) x := by
     (((hasDerivAt_id' x).const_mul F.k).add_const F.d) (F.affine hx).ne'
   have hw := F.positive x hx
   have hl := F.affine hx
-  convert (h₁.add h₂).sub h₃ using 1
+  convert! (h₁.add h₂).sub h₃ using 1
   unfold accel logW line
   field_simp
   ring

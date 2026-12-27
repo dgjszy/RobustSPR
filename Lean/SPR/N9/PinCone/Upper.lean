@@ -48,7 +48,6 @@ theorem upper (h : D.Valid) (hw : Pair (D.Q false false) M w v)
     ring
   obtain ⟨e,ep,er⟩ := he (by
     intro t ht
-    dsimp only
     rw [← same]
     exact eq t ht)
   refine ⟨e,ep,fun t ht => ?_,?_⟩

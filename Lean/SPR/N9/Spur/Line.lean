@@ -38,10 +38,10 @@ theorem Ulate {t : ℝ} (ht : B.v < t) : 0 < B.U t :=
   mul_pos (sub_pos.mpr (B.uv.trans ht)) (sub_pos.mpr ht)
 
 theorem Vform : Form 2 1 B.V := by
-  simpa only [one_mul,Layout.V] using (Form.linear B.x).mul (Form.linear B.y)
+  simpa only [one_mul,Layout.V] using! (Form.linear B.x).mul (Form.linear B.y)
 
 theorem Uform : Form 2 1 B.U := by
-  simpa only [one_mul,Layout.U] using (Form.linear B.u).mul (Form.linear B.v)
+  simpa only [one_mul,Layout.U] using! (Form.linear B.u).mul (Form.linear B.v)
 
 theorem line : Nonempty (Line B) := by
   let c := B.D.eval B.u / B.u / B.V B.u

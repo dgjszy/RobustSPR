@@ -49,7 +49,7 @@ theorem weak_eval (t : ℝ) :
     (D.P false).eval t = (D.P false).coeff 4 *
       ((t-D.w 1)*(t-D.w 3)*(t-D.w 5)*(t-D.w 7)) := by
   have he := congrArg (eval t) (Shift.factor h.w_order.injective h.hi h.w_zero)
-  simpa only [eval_mul,eval_C,eval_nodeProduct,Fin.prod_univ_four] using he
+  simpa only [eval_mul,eval_C,eval_nodeProduct,Fin.prod_univ_four] using! he
 
 theorem odd_order : StrictMono ![D.w 2,D.w 4,D.w 6] := by
   apply Fin.strictMono_iff_lt_succ.mpr
@@ -67,7 +67,7 @@ theorem odd_zero (i : Fin 3) : (D.P true).eval (![D.w 2,D.w 4,D.w 6] i) = 0 := b
 theorem cubic :
     D.P true = C ((D.P true).coeff 3) * ((X-C (D.w 2))*(X-C (D.w 4))*(X-C (D.w 6))) := by
   have he := Shift.factor h.odd_order.injective h.lo h.odd_zero
-  simpa only [nodeProduct,Fin.prod_univ_three] using he
+  simpa only [nodeProduct,Fin.prod_univ_three] using! he
 
 theorem first (e u : Bool) (h₀ : x < D.z e u 0) : 0 < (D.A e u).eval x := by
   have h₁ := h₀.trans (h.upper e u (by decide : (0 : Fin 4) < 1))

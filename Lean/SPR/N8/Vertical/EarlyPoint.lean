@@ -44,7 +44,6 @@ theorem first_point {x z : ℝ} (hz : chi P.c P.d x = z)
     unfold dist quadAt
     ring
   · have hx' := congrArg (fun q => q*(-z+1*1)) hh
-    dsimp only at hx'
     rw [node,div_mul_cancel₀ _ hv] at hx'
     linarith only [hx',show P.d*F.O = P.c by rw [← p.O,mul_div_cancel₀ _ P.dp.ne']]
   · linarith only [h₁]

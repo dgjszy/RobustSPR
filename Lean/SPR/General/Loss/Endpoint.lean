@@ -140,8 +140,7 @@ theorem insert_one (ho : Odd n) (hn : 0 < n) (z : Row K b) (hz : z.coord = 1) :
       · exact A.signed i
     refine ⟨⟨r,A.phase,hr,hs⟩,by simp [nodes,r,hz],?_⟩
     change A.nodes 0 = 0 → (r 0).coord = 0
-    dsimp only [r,Fin.val_zero]
-    rw [if_neg hn.ne]
+    simp only [r, Fin.val_zero, hn.ne, ↓reduceIte]
     exact id
 
 end Alternating

@@ -14,7 +14,7 @@ theorem quadratic_representation {p : ℝ[X]} (hm : p.Monic) (hd : p.natDegree=2
     · simp
     · simpa [hd] using hm.coeff_natDegree
   · have hz := coeff_eq_zero_of_natDegree_lt (p := p) (show p.natDegree < j by omega)
-    simp [hz,coeff_X,coeff_C,show j ≠ 0 by omega,show 1 ≠ j by omega,
+    simp [hz,coeff_X,coeff_C,show j ≠ 0 by omega,show j ≠ 1 by omega,
       show j ≠ 2 by omega]
 
 def quadraticNumerator (x y : ℝ) (k : ℕ) : ℝ[X] :=

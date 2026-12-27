@@ -106,11 +106,11 @@ private theorem analytic_pullback {H : ℂ → ℂ} {m : ℝ} (hp : NormalizedPi
 private theorem liftPoint_deriv_one (x ε : ℝ) :
     HasDerivAt (liftPoint x ε) (-I/2) 1 := by
   have hn : HasDerivAt (fun w : ℂ ↦ 1-w) (-1) 1 := by
-    simpa using (hasDerivAt_const (1 : ℂ) (1 : ℂ)).sub (hasDerivAt_id (1 : ℂ))
+    simpa using! (hasDerivAt_const (1 : ℂ) (1 : ℂ)).sub (hasDerivAt_id (1 : ℂ))
   have hd : DifferentiableAt ℂ (liftDenominator x ε) 1 := by unfold liftDenominator; fun_prop
   have he : liftDenominator x ε 1 = -2*I := by simp [liftDenominator]; ring
   have hh := hn.div hd.hasDerivAt (by rw [he]; exact mul_ne_zero (by norm_num) I_ne_zero)
-  convert hh using 1
+  convert! hh using 1
   simp only [he, id_eq, sub_self, zero_mul, sub_zero]
   field_simp [I_ne_zero]
   ring_nf
@@ -121,7 +121,7 @@ private theorem pick_derivative_one {H : ℂ → ℂ} {m : ℝ} (hp : Normalized
     (x ε : ℝ) : HasDerivAt (pullbackPick x ε H) (-I*(m : ℂ)/2) 1 := by
   have h := (show HasDerivAt H (m : ℂ) (liftPoint x ε 1) by
     rw [liftPoint_one]; exact hp.derivative).comp 1 (liftPoint_deriv_one x ε)
-  convert h using 1
+  convert! h using 1
   ring
 
 def linearReference (m : ℝ) (w : ℂ) : ℂ := I*(m : ℂ)*(1-w)/2
@@ -166,7 +166,7 @@ theorem correction_formula {H : ℂ → ℂ} {m : ℝ} (hp : NormalizedPick H m)
     have h : HasDerivAt (linearReference m) (-I*(m : ℂ)/2) 1 := by
       have hh := ((hasDerivAt_const (1 : ℂ) (1 : ℂ)).sub (hasDerivAt_id (1 : ℂ)))
         |>.const_mul (I*(m : ℂ)) |>.div_const 2
-      convert hh using 1
+      convert! hh using 1
       ring
     have hh := (pick_derivative_one hp x ε).sub h
     rw [← sub_self (-I*(m : ℂ)/2)]

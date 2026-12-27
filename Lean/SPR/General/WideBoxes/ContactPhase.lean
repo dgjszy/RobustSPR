@@ -56,7 +56,7 @@ theorem rotated_contact_im_pos {a : ℝ[X]} (ha : IsHurwitz a) (hn : 1 ≤ a.nat
   have hReal := Complex.reCLM.hasFDerivAt.comp_hasDerivAt w hComp
   have hReal' : HasDerivAt (fun x : ℝ ↦ (rotatedValue a i x).re)
       ((F z * L * Complex.I).re) w := by
-    simpa only [Function.comp_apply, Complex.reCLM_apply, hFeq] using hReal
+    simpa only [Function.comp_apply, Complex.reCLM_apply, hFeq] using! hReal
   have hD := hd.unique hReal'
   have hcalc : (F z * L * Complex.I).re = -((rotatedValue a i w).im * L.re) := by
     change (F (axis w) * L * Complex.I).re = _

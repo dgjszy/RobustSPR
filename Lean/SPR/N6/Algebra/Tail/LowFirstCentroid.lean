@@ -277,7 +277,7 @@ private theorem inverseBase_pos : 0 < s.inverseBase := by
   have hI := s.I_pos
   have he := s.he
   have hh := s.hh
-  have ha := s.ha
+  have ha : 0 < s.a := s.ha
   have hD1 := s.D1_pos
   have hD2 := s.D2_pos
   unfold inverseBase mix mixture

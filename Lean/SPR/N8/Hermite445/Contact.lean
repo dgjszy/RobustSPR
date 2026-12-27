@@ -33,16 +33,16 @@ def grad (t : ℝ) :=
   2*(t-A.τ)*A.L.val t + (t-A.τ)^2*(2*t-2*A.L.m)
 
 theorem dD (t : ℝ) : HasDerivAt A.D (A.slope t) t := by
-  convert ((hasDerivAt_id' t).sub_const A.r).mul ((hasDerivAt_id' t).const_sub A.s) using 1
+  convert! ((hasDerivAt_id' t).sub_const A.r).mul ((hasDerivAt_id' t).const_sub A.s) using 1
   unfold slope
   ring
 
 theorem dW (t : ℝ) : HasDerivAt A.W (A.grad t) t := by
   have hL : HasDerivAt A.L.val (2*t-2*A.L.m) t := by
-    convert (((hasDerivAt_id' t).pow 2).sub
+    convert! (((hasDerivAt_id' t).pow 2).sub
       ((hasDerivAt_id' t).const_mul (2*A.L.m))).add_const A.L.p using 1
     ring
-  convert (((hasDerivAt_id' t).sub_const A.τ).pow 2).mul hL using 1
+  convert! (((hasDerivAt_id' t).sub_const A.τ).pow 2).mul hL using 1
   simp only [grad, Pi.pow_apply]
   ring
 

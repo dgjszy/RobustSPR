@@ -187,14 +187,14 @@ theorem infinity_balanced_word_impossible {K : Box 7} (hs : K.Stable) (hf : ¬ K
   have hjr : J.odd 1 < R.even 2 := by
     have hj0 := (septic_odd_root_cell hJ₀.1 hJ₀.2.1 (hs _ hJ₀) 0 (rows 6).1
       (rows 6).2.2.1).1 (by decide)
-    exact middle_source_odd_before_of_pos J zero_lt_one (by simpa only [map_one, one_mul] using hJo)
+    exact middle_source_odd_before_of_pos J zero_lt_one (by simpa only [map_one, one_mul] using! hJo)
       (hj0.trans ((rEven 6 2).2 (by decide))) hJodd
   have hUdeg : U.natDegree ≤ 3 := evenAxis_degree_le hJ₀.2.1.le
   have hU₀ : 0 < U.eval 0 := by
     obtain ⟨h₆, he⟩ := septic_even_axis_eval_scaled hJ₀.1 hJ₀.2.1 (hs _ hJ₀)
     change 0 < (evenAxis J₀).eval 0
     rw [he]
-    simpa only [sub_zero] using mul_pos h₆ (mul_pos (mul_pos (J.even_pos 0) (J.even_pos 1)) (J.even_pos 2))
+    simpa only [sub_zero] using! mul_pos h₆ (mul_pos (mul_pos (J.even_pos 0) (J.even_pos 1)) (J.even_pos 2))
   have hUk : 0 < U.eval (F.odd 1) := by
     rw [← hEOdd]
     change 0 < (evenEnd K false).eval (E.odd 1)
@@ -208,7 +208,7 @@ theorem infinity_balanced_word_impossible {K : Box 7} (hs : K.Stable) (hf : ¬ K
   change Q.coeff 6 = B.core.coeff 6 * H.coeff 6 - B.core.coeff 5 * H.coeff 7 at hQlead
   rw [hB₆, hH₇, one_mul, mul_one] at hQlead
   exact twoPole_exclusion_of_root_charts R F zero_lt_one hr hH₆ zero_lt_one
-    (by simpa only [map_one, one_mul] using hBe) hBo hFe (by simpa only [map_one, one_mul] using hFo)
+    (by simpa only [map_one, one_mul] using! hBe) hBo hFe (by simpa only [map_one, one_mul] using! hFo)
     ((rEven 0 0).1 (by decide)) ((sEven 0 0 (by decide)).2 (by decide))
     ((sEven 1 0 (by decide)).1 (by decide)) ((rOdd 1 0).2 (by decide)) ((rOdd 2 0).1 (by decide))
     ((sEven 2 1 (by decide)).2 (by decide)) ((sEven 3 1 (by decide)).1 (by decide))

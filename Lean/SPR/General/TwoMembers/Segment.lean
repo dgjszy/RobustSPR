@@ -22,13 +22,13 @@ theorem Projective.blend_mem (hp : K.Projective p) (hq : K.Projective q)
   obtain ⟨hm, hd⟩ := blend_monic_degree hp.1 hq.1 hp.2.1 hq.2.1 t
   refine ⟨hm, hd, ?_, ?_⟩
   · intro i
-    simp only [blend, coeff_add, coeff_smul, smul_eq_mul]
+    simp only [blend, coeff_add, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
     rcases lt_or_eq_of_le ht.1 with ht' | ht'
     · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht.2) (hp.2.2.1 i).le)
         (mul_pos ht' (hq.2.2.1 i))
     · simpa only [← ht', sub_zero, zero_mul, one_mul, add_zero] using hp.2.2.1 i
   · intro i j
-    simp only [blend, coeff_add, coeff_smul, smul_eq_mul]
+    simp only [blend, coeff_add, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
     linarith only [mul_le_mul_of_nonneg_left (hp.2.2.2 i j) (sub_nonneg.mpr ht.2),
       mul_le_mul_of_nonneg_left (hq.2.2.2 i j) ht.1]
 

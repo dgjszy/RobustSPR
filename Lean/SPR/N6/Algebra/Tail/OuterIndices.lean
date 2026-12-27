@@ -62,22 +62,22 @@ theorem cardinality : indices.card = 21 := by
 
 /-- Every homogeneous degree-five polynomial is the complete sum over these indices. -/
 theorem expansion (P : MvPolynomial (Fin 3) ℝ) (hP : P.IsHomogeneous 5) :
-    P = ∑ d ∈ indices, monomial d (coeff d P) := by
+    P = ∑ d ∈ indices, monomial d (P.coeff d) := by
   classical
   calc
-    P = ∑ d ∈ P.support, monomial d (coeff d P) := P.as_sum
-    _ = ∑ d ∈ indices, monomial d (coeff d P) := by
+    P = ∑ d ∈ P.support, monomial d (P.coeff d) := P.as_sum
+    _ = ∑ d ∈ indices, monomial d (P.coeff d) := by
       apply Finset.sum_subset
       · intro d hd
         apply (mem_indices_iff d).mpr
-        simpa only [Finsupp.degree_eq_weight_one] using hP (mem_support_iff.mp hd)
+        simpa only [Finsupp.degree_eq_weight_one] using! hP (mem_support_iff.mp hd)
       · intro d _ hd
-        have hc : coeff d P = 0 := by simpa only [mem_support_iff,not_not] using hd
+        have hc : P.coeff d = 0 := by simpa only [mem_support_iff,not_not] using hd
         rw [hc,monomial_zero]
 
 /-- Nonnegative coefficients at every one of the twenty-one indices imply nonnegative evaluation. -/
 theorem eval_nonnegative (P : MvPolynomial (Fin 3) ℝ) (hP : P.IsHomogeneous 5)
-    (hcoeff : ∀ d ∈ indices, 0 ≤ coeff d P) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i) :
+    (hcoeff : ∀ d ∈ indices, 0 ≤ P.coeff d) (x : Fin 3 → ℝ) (hx : ∀ i, 0 ≤ x i) :
     0 ≤ eval x P := by
   rw [expansion P hP]
   simp only [map_sum,eval_monomial]

@@ -28,7 +28,8 @@ theorem reverse_continuous (y : RowSpace (m + 2)) :
   have hc : Continuous (fun p : ℂ × RowSpace (m + 1) ↦ back (rest p.2) p.1) :=
     continuous_back.comp ((continuous_rest.comp continuous_snd).prodMk continuous_fst)
   have hd : Continuous (fun p : ℂ × RowSpace (m + 1) ↦ back (rest (rest y)) p.1) :=
-    continuous_back.comp (continuous_const.prodMk continuous_fst)
+    continuous_back.comp (f := fun p : ℂ × RowSpace (m + 1) ↦ (rest (rest y), p.1))
+      (continuous_const.prodMk continuous_fst)
   unfold reverseTest beam
   fun_prop
 

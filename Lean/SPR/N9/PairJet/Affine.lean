@@ -35,7 +35,6 @@ theorem blend (b : Bool) (g : Jet) (c : ℝ)
     {A k : ℝ} (hk : 0 ≤ k) (ha : k*P.G.b^2 ≤ P.G.a*A) :
     A*(P.G.a/P.G.d*c*P.dd b P.fcn) ≤ -P.dd b (P.tilt A k * g) := by
   have he := congrArg (P.dd b) (congrArg (fun u => u*g) (P.convex A k))
-  dsimp only at he
   rw [add_mul,mul_assoc,mul_assoc,mul_assoc,P.dd_add,P.dd_scalar,P.dd_scalar,
     P.dd_scalar] at he
   let y := P.G.a/P.G.d*c*P.dd b P.fcn

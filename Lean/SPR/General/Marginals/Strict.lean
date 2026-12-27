@@ -66,7 +66,7 @@ private theorem corner_rescale (hn : 3 ≤ n) (hr : 1 < r) (h : K.Admissible r)
       by_cases hd : d = Fin.last n
       · subst d
         rw [hh, if_neg hi]
-        simpa only [J, tighten, if_pos rfl] using
+        simpa only [J, tighten, if_pos rfl] using!
           And.intro (mul_le_mul_of_nonneg_left (K.ordered (Fin.last n)) h.pos.le)
             (le_refl (r * K.upper (Fin.last n)))
       · have hb := ha.2 d

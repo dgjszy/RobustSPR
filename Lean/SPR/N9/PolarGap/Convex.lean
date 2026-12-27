@@ -35,7 +35,7 @@ theorem trapezoid {k : ℝ → ℝ} (ham : a < m)
     (hk : ∀ t ∈ Ioo a m, 0 < k t) : 0 < excess a f g m := by
   let U (t : ℝ) := (t-a)*h t+g a-g t
   have dU (t : ℝ) (ht : t ∈ Icc a m) : HasDerivAt U ((t-a)*k t) t := by
-    convert (((((hasDerivAt_id' t).sub_const a).mul (dh t ht)).add_const (g a)).sub
+    convert! (((((hasDerivAt_id' t).sub_const a).mul (dh t ht)).add_const (g a)).sub
       (dg t ht)) using 1
     ring
   have hU (b : ℝ) (hb : b ∈ Ioo a m) : 0 < U b := by
@@ -46,7 +46,7 @@ theorem trapezoid {k : ℝ → ℝ} (ham : a < m)
   have e : excess a f g a < excess a f g m := by
     refine up ham ?_ hU
     intro t ht
-    convert ((((hasDerivAt_id' t).sub_const a).mul ((dg t ht).add_const (g a))).sub
+    convert! ((((hasDerivAt_id' t).sub_const a).mul ((dg t ht).add_const (g a))).sub
       (((df t ht).sub_const (f a)).const_mul 2)) using 1
     unfold U
     ring

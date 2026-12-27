@@ -48,7 +48,7 @@ theorem rel_order {x y : ℝ} (h : x < y) (hy : y < 1) : P.rel x < P.rel y := by
 
 theorem rel_one : P.rel P.h = 1 := div_self P.jdp.ne'
 theorem h₀_eq : P.h * P.h₀ = P.jd := by
-  simpa only [P.rel_one,one_mul] using P.rel_eq P.h1
+  simpa only [P.rel_one,one_mul] using! P.rel_eq P.h1
 theorem b₀_eq : P.b * P.b₀ = P.jb * P.jd := P.rel_eq P.b1
 theorem t₀_eq : P.t * P.t₀ = P.jt * P.jd := P.rel_eq P.t1
 theorem jw_eq : P.p * P.jw = 1 := mul_one_div_cancel P.pp.ne'

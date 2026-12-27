@@ -31,9 +31,10 @@ include S
 
 /-- In reverse order the original constant makes the seventh coefficient positive. -/
 theorem reversed_top (j i : Bool) : 0 < (sheet K b true j i).coeff 7 := by
+  have ha : (A K true j).natDegree ≤ 3 := by
+    simpa only [A, od, ↓reduceIte] using od_degree true (end_degree K (!j)).2
   have he : (G b true * A K true j).natDegree ≤ 6 :=
-    natDegree_mul_le.trans (Nat.add_le_add (cubics (seven S) true).1
-      (od_degree true (end_degree K (!j)).2))
+    natDegree_mul_le.trans (Nat.add_le_add (cubics (seven S) true).1 ha)
   have ht : (T K true i).natDegree ≤ 4 := by
     rw [T,if_pos rfl,natDegree_neg]
     exact natDegree_reflect_le.trans (max_le le_rfl (end_degree K _).1)

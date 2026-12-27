@@ -39,7 +39,7 @@ theorem source_sound (p : Page) (s : Tier) (C b m o a : ℝ)
   split at h
   · refine le_trans ?_ (show 0 ≤ _*Real.sqrt _ by positivity)
     have hh := h.2.2
-    simpa only [Row.eval,value,Nat.cast_zero,mul_zero,Real.sqrt_zero,sub_zero] using hh
+    simpa only [Row.eval,value,Nat.cast_zero,mul_zero,Real.sqrt_zero,sub_zero] using! hh
   exact h.2.2
 
 

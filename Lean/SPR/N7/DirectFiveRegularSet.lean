@@ -71,7 +71,8 @@ theorem isOpen_regularSet (p : ℝ) : IsOpen (F.regularSet p) := by
       ContinuousAt (fun s ↦ (F.jets.curve s (B s)).eval (t s)) w := by
     have hC := F.jets.continuous_curve_eval (α := ℝ × ℝ × ℝ)
       continuous_fst continuous_snd.fst continuous_snd.snd
-    exact hC.continuousAt.comp (continuousAt_id.prodMk (hB.prodMk ht))
+    exact hC.continuousAt.comp (f := fun s ↦ (s, B s, t s)) (x := w)
+      (continuousAt_id.prodMk (hB.prodMk ht))
   have hf : ∀ᶠ s in nhds w, ∀ t ∈ Icc (0 : ℝ) F.f, 0 < F.lowerValue s (B s) t := by
     apply isCompact_Icc.eventually_forall_of_forall_eventually
     intro t ht

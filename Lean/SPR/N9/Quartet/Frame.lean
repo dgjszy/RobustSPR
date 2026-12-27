@@ -83,7 +83,7 @@ theorem ofSource {D : Data} (V : D.Valid)
     rw [hq,mul_div_cancel₀ _ hh.ne',he,mul_zero]
   · change Source (M.move D) a (m / M.h)
     have ht : Tendsto (fun z => M.h * z) (𝓝 (m / M.h)) (𝓝 m) := by
-      simpa only [Pi.mul_apply,mul_div_cancel₀ _ hh.ne'] using
+      simpa only [Pi.mul_apply,mul_div_cancel₀ _ hh.ne'] using!
         (continuous_const.mul continuous_id : Continuous (fun z : ℝ => M.h * z)).tendsto (m / M.h)
     rcases hl with hl|⟨hj,hz,hl⟩
     · left

@@ -21,7 +21,7 @@ def curve (z : ℝ) := B.δ*(z-B.h)*(B.l-z)
 theorem curveDeriv (t : ℝ) : HasDerivAt B.curve (B.δ * (B.l + B.h - 2 * t)) t := by
   have h : HasDerivAt (fun z => z-B.h) 1 t :=
     (hasDerivAt_sub_const_iff _).mpr (hasDerivAt_id' t)
-  convert (h.const_mul B.δ).mul ((hasDerivAt_id' t).const_sub B.l) using 1
+  convert! (h.const_mul B.δ).mul ((hasDerivAt_id' t).const_sub B.l) using 1
   ring
 
 /-- In the original orientation the derivative of the parabola must

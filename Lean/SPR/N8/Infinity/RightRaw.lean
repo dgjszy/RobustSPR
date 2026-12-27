@@ -82,7 +82,7 @@ theorem right_raw (ht : t ∈ Ico (0 : ℝ) 1) :
     (mul_nonneg (sq_nonneg _) (sq_nonneg _)) ?_ (M.right_loss ht)
   dsimp only [third,fourth,L₀] at he
   simp only [mul_neg, mul_one,sub_neg_eq_add,← sub_eq_add_neg] at he
-  convert he using 1 <;> dsimp only [c] <;> simp only [mul_assoc,mul_comm,mul_left_comm]
+  convert! he using 1 <;> simp only [c,mul_assoc,mul_comm,mul_left_comm]
 
 end
 end SPR.N8.Infinity.Model

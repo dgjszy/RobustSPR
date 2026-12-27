@@ -23,11 +23,10 @@ theorem range_direct_cubic {P : ℝ[X]} {c : ℝ} {r : Fin 3 → ℝ}
     (hc : c ≠ 0) (hP : P = C c * ∏ i, (C (r i) - X)) :
     Set.range r = {t | P.eval t = 0} := by
   ext t
-  rw [Set.mem_setOf_eq]
+  change (∃ i, r i = t) ↔ P.eval t = 0
   conv_rhs => rw [hP]
   simp only [eval_mul, eval_C, eval_prod, eval_sub, eval_X,
-    mul_eq_zero, hc, false_or, Finset.prod_eq_zero_iff, Finset.mem_univ, true_and, sub_eq_zero,
-    Set.mem_range]
+    mul_eq_zero, hc, false_or, Finset.prod_eq_zero_iff, Finset.mem_univ, true_and, sub_eq_zero]
 
 /-- Strict even signs at both actual odd endpoint triples suffice
 for all members of the ordinary closed septic box. -/

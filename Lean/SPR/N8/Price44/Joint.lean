@@ -32,7 +32,6 @@ theorem relative {x y t : ℝ} {a b : Fr} (hx : Hi a x) (hy : Hi b y)
       have hh := mul_le_mul_of_nonneg_right hx.le
         (show 0 ≤ (1-t)*y*b.d by have := sub_pos.mpr h1; positivity)
       have hk := congrArg (fun z => z*(↑a.d:ℝ)*b.d) he
-      dsimp only at hk
       have hf : t*((a.d:ℝ)*b.d-(a.d-a.n)*b.n) ≤ (a.n:ℝ)*b.n := by
         linarith only [hs,hh,hk]
       linarith only [mul_le_mul_of_nonneg_left hf (show 0 ≤ (a.d:ℝ)*b.d by positivity)]

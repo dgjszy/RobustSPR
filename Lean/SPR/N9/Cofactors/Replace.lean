@@ -72,9 +72,10 @@ theorem ratio_minor (h : annihilates A m) (k i : Fin 10) :
   rw [show signedMinor A k = U.det from cramer_apply A (Pi.single k 1) 9]
   simpa [Pi.single_apply, mul_comm] using he
 
+attribute [local irreducible] signedMinor in
 theorem same_orientation (h : annihilates A m) (ha : independentNine A)
     (hp : ∀ k, 0 < m k) (i : Fin 10) : 0 < signedMinor A 0 * signedMinor A i := by
-  apply pos_of_mul_pos_right _ (hp 0).le
+  refine pos_of_mul_pos_right ?_ (hp 0).le
   rw [mul_left_comm, ← ratio_minor h, ← mul_assoc, ← sq]
   exact mul_pos (sq_pos_of_ne_zero (nonzero_minor h ha (hp 0))) (hp i)
 

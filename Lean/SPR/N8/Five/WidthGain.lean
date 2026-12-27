@@ -17,7 +17,7 @@ def cubicDiv (F : ℝ[X]) (z : ℝ) := z^3/F.eval z
 
 theorem cubicDerivative {F : ℝ[X]} (w : Width F) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (cubicDiv F) (t ^ 2 * slack F t / (F.eval t) ^ 2) t := by
-  convert ((hasDerivAt_id' t).pow 3).fun_div (F.hasDerivAt t) (w.pos t ht).ne' using 1
+  convert! ((hasDerivAt_id' t).pow 3).fun_div (F.hasDerivAt t) (w.pos t ht).ne' using 1
   simp only [slack,Pi.pow_apply]
   ring
 

@@ -67,7 +67,7 @@ theorem total_rate {x : ℝ} (hx : 0 ≤ x) (hx' : x < 1) : Rate x S.total (-S.g
   have hm := Quartet.divide (Rate.constant S.m) hr hp
   unfold Rate at hm ⊢
   rw [g,mul_neg,mul_div_cancel₀ _ (S.total_pos hx hx').ne']
-  convert hm.add (S.high_deriv hx hx') using 1
+  convert! hm.add (S.high_deriv hx hx') using 1
   ring
 
 end Site

@@ -21,7 +21,6 @@ theorem scaled_lower {R : ℝ} (h : P.Span R) :
     (div_pos P.bp hr) (div_lt_div_of_pos_right P.bh hr)
     ((le_div_iff₀ hr).mpr (by linarith only [h.high])) ((div_le_one hr).mpr h.low)
   norm_num only [raw,Cross.Cone.N,Nat.cast_ofNat,Nat.cast_one,↓reduceIte] at hw
-  simp only [↓reduceIte] at hw
   field_simp at hw
   rw [zero_mul] at hw
   have hw' := nonneg_of_mul_nonneg_right hw hp

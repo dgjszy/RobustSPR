@@ -85,14 +85,14 @@ private theorem selectedComparison_signs {K : Box 7} (hs : K.Stable) (hf : ¬ K.
   · intro o hor
     apply ofReal_eq_reverse_of_mul_neg
     by_cases h : o = decide (Q.eval x < 0)
-    · rwa [h]
+    · rw [h]; exact ht
     · have heq := bool_eq_not_of_ne h
       rw [heq]
       exact comparison_even_opposite_sign hs hf P Q hx hk hp hq he ho (hor.resolve_left h)
   · intro e her
     apply ofReal_eq_reverse_of_mul_neg
     by_cases h : e = decide (P.eval x < 0)
-    · rwa [h]
+    · rw [h]; exact hu
     · have heq := bool_eq_not_of_ne h
       rw [heq]
       exact comparison_odd_opposite_sign hs hf P Q hx hk hp hq he ho (her.resolve_left h)

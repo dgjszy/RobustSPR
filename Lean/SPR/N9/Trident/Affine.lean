@@ -34,7 +34,7 @@ theorem roots :
     ∃ f i n w, B.r < f ∧ f < A.b ∧ B.u < i ∧ i < B.v ∧ B.m < n ∧ n < B.p ∧ 0 < w ∧
       ∀ t, high B t = (f - t) * (i - t) * (n - t) * (g (B := B) * t + w) := by
   have h : Form 4 (B.H.coeff 3 + B.D.coeff 4) (high B) := by
-    simpa only [high,sub_zero,one_mul] using
+    simpa only [high,sub_zero,one_mul] using!
       (((Form.linear 0).mul (Form.poly B.hd)).add (Form.poly B.dw.degree))
   obtain ⟨f,ha,hb,hf⟩ := h.down (B.ac.trans A.cb)
     (add_pos (mul_pos B.apos B.ha) (B.dw.pos _ B.apos)) A.hb

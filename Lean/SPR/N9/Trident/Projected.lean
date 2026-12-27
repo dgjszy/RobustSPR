@@ -36,7 +36,6 @@ theorem costK (A : Upper B) (hl : R.k < B.l) :
     rw [Data.q,B.odd]
     simp only [sub_self,mul_zero,core] at he
     have h₀ := congrArg (fun a : ℝ => B.U R.k * a) he
-    dsimp only at h₀
     unfold Layout.U at *
     linarith only [h₀]
   have hk := B.pj.trans hj

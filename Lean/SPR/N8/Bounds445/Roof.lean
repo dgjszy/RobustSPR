@@ -49,7 +49,7 @@ include R h
 
 theorem height : Hi b.height P.G.V := by
   have hh := h.f.div (h.w.comp P.G.w1.le) (Nat.sub_pos_iff_lt.mpr R.right)
-  simpa only [Profile.f,div_div,Geometry.V] using hh
+  simpa only [Profile.f,div_div,Geometry.V] using! hh
 
 theorem raw (d : ℕ) :
     line P.G (val d) (P.G.F*P.G.ψ P.Q.σ) ≤ val (b.raw d) := by

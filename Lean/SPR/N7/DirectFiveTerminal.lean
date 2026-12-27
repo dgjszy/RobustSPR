@@ -65,16 +65,16 @@ theorem exists_terminal {p w₀ : ℝ} (hp : 0 < p) (h₀ : w₀ ∈ F.regularSe
       Tendsto (fun s ↦ (J.curve s (B s)).eval (t s)) N (nhds ((J.curve w β).eval (t w))) := by
     have h : Continuous (fun q : ℝ × ℝ ↦ (J.curve q.1 q.2).eval (t q.1)) :=
       J.continuous_curve_eval continuous_fst continuous_snd (ht.comp continuous_fst)
-    exact hread h
+    exact hread (g := fun q ↦ (J.curve q.1 q.2).eval (t q.1)) h
   have hLower (t : ℝ) :
       Tendsto (fun s ↦ F.lowerValue s (B s) t) N (nhds (F.lowerValue w β t)) := by
     have h : Continuous (fun q : ℝ × ℝ ↦ F.lowerValue q.1 q.2 t) :=
       F.continuous_lowerValue continuous_fst continuous_snd continuous_const
-    exact hread h
+    exact hread (g := fun q ↦ F.lowerValue q.1 q.2 t) h
   have hGain : Tendsto (fun s ↦ J.gain s (B s)) N (nhds (J.gain w β)) := by
     have h : Continuous (fun q : ℝ × ℝ ↦ J.gain q.1 q.2) :=
       J.continuous_gain continuous_fst continuous_snd
-    exact hread h
+    exact hread (g := fun q ↦ J.gain q.1 q.2) h
   have hgle : J.gain w β ≤ J.gain w₀ (B w₀) :=
     le_of_tendsto hGain (hI.mono (fun s hs ↦ mono.2.monotoneOn hs ⟨hww, le_rfl⟩ hs.2))
   have hg₀ : 0 ≤ J.gain w β := by
@@ -94,7 +94,7 @@ theorem exists_terminal {p w₀ : ℝ} (hp : 0 < p) (h₀ : w₀ ∈ F.regularSe
       (nhds (DirectFiveJets.outer w β F.f)) :=
     ((hid.sub_const F.f).pow 2).mul (hlim.const_add F.f)
   have hle : (J.curve w β).eval F.f = p * DirectFiveJets.outer w β F.f := by
-    apply tendsto_nhds_unique_of_eventuallyEq (hEval (continuous_const (y := F.f)))
+    apply tendsto_nhds_unique_of_eventuallyEq (hEval (t := fun _ ↦ F.f) continuous_const)
       (hOut.const_mul p)
     exact hI.mono (fun s hs ↦ J.curve_headShift_level (hR s hs).coefficient_ne)
   have htest {t : ℝ} (hft : F.f ≤ t) (htw : t < w)
@@ -110,7 +110,7 @@ theorem exists_terminal {p w₀ : ℝ} (hp : 0 < p) (h₀ : w₀ ∈ F.regularSe
       ((hid.sub_const t).pow 2).mul (hlim.const_add t)
     have hrel : Tendsto (J.relative F.f p t) N
         (nhds ((J.curve w β).eval t / DirectFiveJets.outer w β t)) :=
-      (hEval (continuous_const (y := t))).div hOt hpos.ne'
+      (hEval (t := fun _ ↦ t) continuous_const).div hOt hpos.ne'
     have hmono : MonotoneOn (J.relative F.f p t) (Ioc w w₀) :=
       J.relative_monoOn (convex_Ioc w w₀) hR F.lower_order.ne
         F.head_pos F.head_doubleContact_ne hft (fun _ hs ↦ htw.trans hs.1)
@@ -127,7 +127,7 @@ theorem exists_terminal {p w₀ : ℝ} (hp : 0 < p) (h₀ : w₀ ∈ F.regularSe
     htest (F.head_before.trans F.upper_order).le
       (F.contact_gap.trans (F.lower_order.trans hb)) h₀.2.2.2.2.1
   have hw : (J.curve w β).eval w ≤ 0 :=
-    le_of_tendsto (hEval continuous_id) (hI.mono (fun _ hs ↦ (hreg hs).2.2.2.2.2.1.le))
+    le_of_tendsto (hEval (t := id) continuous_id) (hI.mono (fun _ hs ↦ (hreg hs).2.2.2.2.2.1.le))
   obtain ⟨c₁, c₂, c₃, hc₁, hc₂, hc₃, hg, he⟩ := F.curve_factor hp hb hβ.1 hle hu hv hw
   have hfa := F.head_before.trans (F.upper_order.trans F.contact_gap)
   have hfb := hfa.trans F.lower_order
@@ -152,8 +152,9 @@ theorem exists_terminal {p w₀ : ℝ} (hp : 0 < p) (h₀ : w₀ ∈ F.regularSe
     intro hz
     have hpos : ∀ᶠ s in N, 0 < J.lastGain s (B s) :=
       hI.mono (fun s hs ↦ (hR s hs).last_gain_pos)
-    have hn := J.lastGain_ne_zero_of_right F.lower_order.ne hC.ne (hfb.trans hb).ne'
-      (by rw [hB]; exact hfβ.ne') F.head_doubleContact_ne hsg.ne' (by rwa [hB])
+    have hn := J.lastGain_ne_zero_of_right (f := F.f) (p := p) (w := w)
+      F.lower_order.ne hC.ne (hfb.trans hb).ne'
+      (by rw [hB]; exact hfβ.ne') F.head_doubleContact_ne hsg.ne' (by rw [hB]; exact hg)
       (by rw [hB]; exact F.collision_neg hβ.1) hpos
     rw [hB, J.lastGain_eq F.lower_order.ne (F.lower_order.trans hb).ne' hb.ne',
       hz, mul_zero, neg_zero, zero_div] at hn

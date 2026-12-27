@@ -43,7 +43,7 @@ private theorem hasDerivAt_affine (a b x : ℝ) : HasDerivAt (affine a b) a x :=
 
 private theorem hasDerivAt_logSlope {a b x : ℝ} (h : affine a b x ≠ 0) :
     HasDerivAt (logSlope a b) (-(logSlope a b x) ^ 2) x := by
-  convert (hasDerivAt_const x a).div (hasDerivAt_affine a b x) h using 1
+  convert! (hasDerivAt_const x a).div (hasDerivAt_affine a b x) h using 1
   simp only [logSlope, zero_mul, zero_sub]
   rw [div_pow, neg_div]
   ring
@@ -60,7 +60,7 @@ private theorem hasDerivAt_residualMean {a b c d x : ℝ}
     ((hasDerivAt_affine a b x).mul (hasDerivAt_affine c d x))
   change HasDerivAt (residualMean a b c d)
     (1 / (2 * residualMean a b c d x) * (a * affine c d x + affine a b x * c)) x at h
-  convert h using 1
+  convert! h using 1
   unfold logSlope
   field_simp [hA.ne', hB.ne', hJ.ne']
   linear_combination (a * affine c d x + c * affine a b x) * hJ₂
@@ -74,13 +74,13 @@ private theorem hasDerivAt_meanDerivative {a b c d x : ℝ}
   have hJ := hasDerivAt_residualMean hA hB
   interval_cases k
   · exact hJ
-  · convert ((hu.add hv).div_const 2).mul hJ using 1
+  · convert! ((hu.add hv).div_const 2).mul hJ using 1
     simp only [meanDerivative, Pi.add_apply, Pi.sub_apply, Pi.pow_apply, Pi.neg_apply]
     ring
-  · convert (((hu.sub hv).pow 2).div_const 4).neg.mul hJ using 1
+  · convert! (((hu.sub hv).pow 2).div_const 4).neg.mul hJ using 1
     simp only [meanDerivative, Pi.add_apply, Pi.sub_apply, Pi.pow_apply, Pi.neg_apply]
     ring
-  · convert ((((hu.sub hv).pow 2).const_mul (3 / 8)).mul (hu.add hv)).mul hJ using 1
+  · convert! ((((hu.sub hv).pow 2).const_mul (3 / 8)).mul (hu.add hv)).mul hJ using 1
     simp only [meanDerivative, fourthCoefficient, Pi.add_apply, Pi.sub_apply,
       Pi.pow_apply, Pi.mul_apply]
     ring
@@ -106,9 +106,9 @@ private theorem hasDerivAt_residualProductDerivative {a b c d p q x : ℝ}
   have hp := (hasDerivAt_id x).sub_const p
   have hq := (hasDerivAt_id x).sub_const q
   have hF : HasDerivAt (rootQuadratic p q) (rootQuadraticSlope p q x) x := by
-    simpa [rootQuadratic, rootQuadraticSlope, add_comm] using hp.mul hq
+    simpa [rootQuadratic, rootQuadraticSlope, add_comm] using! hp.mul hq
   have hV : HasDerivAt (rootQuadraticSlope p q) 2 x := by
-    convert hp.add hq using 1 <;> norm_num [rootQuadraticSlope]
+    convert! hp.add hq using 1 <;> norm_num [rootQuadraticSlope]
   have hJ := hasDerivAt_meanDerivative hA hB
   have h0 := hJ 0 (by decide)
   have h1 := hJ 1 (by decide)
@@ -116,14 +116,14 @@ private theorem hasDerivAt_residualProductDerivative {a b c d p q x : ℝ}
   have h3 := hJ 3 (by decide)
   interval_cases k
   · exact hF.mul h0
-  · convert (hV.mul h0).add (hF.mul h1) using 1
-    dsimp only [residualProductDerivative]
+  · convert! (hV.mul h0).add (hF.mul h1) using 1
+    simp only [Nat.reduceAdd, residualProductDerivative]
     ring
-  · convert ((h0.const_mul 2).add ((hV.const_mul 2).mul h1)).add (hF.mul h2) using 1
-    dsimp only [residualProductDerivative]
+  · convert! ((h0.const_mul 2).add ((hV.const_mul 2).mul h1)).add (hF.mul h2) using 1
+    simp only [Nat.reduceAdd, residualProductDerivative]
     ring
-  · convert ((h1.const_mul 6).add ((hV.const_mul 3).mul h2)).add (hF.mul h3) using 1
-    dsimp only [residualProductDerivative]
+  · convert! ((h1.const_mul 6).add ((hV.const_mul 3).mul h2)).add (hF.mul h3) using 1
+    simp only [Nat.reduceAdd, residualProductDerivative]
     ring
 
 private theorem residualBracket_nonneg {x p q u v : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)

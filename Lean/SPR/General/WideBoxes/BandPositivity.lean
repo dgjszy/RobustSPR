@@ -202,7 +202,7 @@ theorem first_band_pos {n : ℕ} {K : RawBox n} {z : Fin (n-2) → ℝ} (hn : 3 
     norm_num at hu
     have he := mul_le_mul_of_nonneg_right hu (K.hi_pos 0).le
     have he' : b.coeff 2*K.hi 0 ≤ (9/8 : ℝ)*S := by
-      convert he using 1
+      convert! he using 1
       dsimp [S]
       field_simp [(K.hi_pos 0).ne']
       <;> ring
@@ -270,9 +270,8 @@ theorem last_band_pos {n : ℕ} {K : RawBox n} {z : Fin (n-2) → ℝ} (hn : 3 �
     rw [RawBox.lowBudget, show n-2+1=n-1 by omega, show n-2+2=n by omega] at hu
     have he := mul_le_mul_of_nonneg_right hu (K.lo_pos (n-1)).le
     have he' : (7/8 : ℝ)*(b.coeff (n-2)*K.hi n) ≤ S := by
-      convert he using 1
-      dsimp [S]
-      field_simp [(K.lo_pos (n-1)).ne']
+      convert! he using 1
+      field_simp [S, (K.lo_pos (n-1)).ne']
       <;> ring
     have hlo := mul_le_mul_of_nonneg_left (K.lo_le_hi n) (hb.positive (n-2) (by omega)).le
     change b.coeff (n-2)*K.lo n ≤ _

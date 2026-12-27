@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.LinearAlgebra.Lagrange
+import Mathlib.Tactic
 
 /-!
 # Algebraic partial fractions at distinct real nodes

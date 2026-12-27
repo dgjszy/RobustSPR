@@ -17,7 +17,7 @@ def pairDiv (L : Pair) (t : ℝ) := L.val t/t
 
 theorem pairDerivative (L : Pair) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (pairDiv L) (1 - L.p / t ^ 2) t := by
-  convert (L.deriv t).fun_div (hasDerivAt_id' t) ht.ne' using 1
+  convert! (L.deriv t).fun_div (hasDerivAt_id' t) ht.ne' using 1
   unfold Pair.val quad
   field_simp
   ring

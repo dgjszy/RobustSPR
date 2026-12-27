@@ -85,7 +85,7 @@ theorem positive_solution_of_entrywise_error
     abel
   have hOne : ‖one‖ ≤ 1 := (pi_norm_le_iff_of_nonneg zero_le_one).2 (by simp [one])
   have hDiff : ‖c - B *ᵥ one‖ ≤ ε :=
-    (pi_norm_le_iff_of_nonneg hε).2 fun i ↦ by simpa only [Real.norm_eq_abs] using hc i
+    (pi_norm_le_iff_of_nonneg hε).2 fun i ↦ by simpa only [Real.norm_eq_abs] using! hc i
   have hr : ‖F *ᵥ (A *ᵥ x)‖ ≤ L * ε + L * e := by
     rw [hrhs]
     exact (norm_sub_le _ _).trans (add_le_add

@@ -46,7 +46,7 @@ def linear (d : ℝ) (r : ℝ → ℝ) (t : ℝ) := (t - d) * r t
 
 theorem linearD (d : ℝ) {t : ℝ} (hr : DifferentiableAt ℝ r t) :
     HasDerivAt (linear d r) (r t + (t - d) * deriv r t) t := by
-  simpa only [one_mul,linear] using ((hasDerivAt_id' t).sub_const d).mul hr.hasDerivAt
+  simpa only [one_mul,linear] using! ((hasDerivAt_id' t).sub_const d).mul hr.hasDerivAt
 
 theorem Satisfies.smooth (h : L.Satisfies r) (d : ℝ) : L.Smooth (linear d r) :=
   ⟨(linearD d h.zero).differentiableAt,(linearD d h.one).differentiableAt,

@@ -126,24 +126,24 @@ theorem dyadicEncodedControls_coeff {D : DyadicCube} {deg I : Index} {p : List T
       simpa only [Prod.mk.injEq] using h
     · rintro ⟨rfl,rfl,rfl⟩
       rfl
-  simp only [dyadicEncodedControls, finsetSum_coeff, coeff_monomial]
+  simp only [dyadicEncodedControls, finsetSum_coeff, coeff_monomial, Finsupp.single_apply]
   rw [Finset.sum_eq_single_of_mem a (Finset.mem_range.mpr (Nat.lt_succ_of_le hI.1))]
   · rw [Finset.sum_eq_single_of_mem b (Finset.mem_range.mpr (Nat.lt_succ_of_le hI.2.1))]
     · rw [Finset.sum_eq_single_of_mem c (Finset.mem_range.mpr (Nat.lt_succ_of_le hI.2.2))]
       · simp
       · intro k hk hne
-        rw [if_neg (fun he ↦ hne ((hE a b k hI.1 hI.2.1).mp he).2.2)]
+        rw [if_neg (fun he ↦ hne ((hE a b k hI.1 hI.2.1).mp he.symm).2.2)]
     · intro j hj hne
       apply Finset.sum_eq_zero
       intro k hk
       rw [if_neg (fun he ↦ hne ((hE a j k hI.1
-        (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))).mp he).2.1)]
+        (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))).mp he.symm).2.1)]
   · intro i hi hne
     apply Finset.sum_eq_zero
     intro j hj
     apply Finset.sum_eq_zero
     intro k hk
     rw [if_neg (fun he ↦ hne ((hE i j k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))
-      (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))).mp he).1)]
+      (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))).mp he.symm).1)]
 
 end SPR.N7.EndpointCertificate

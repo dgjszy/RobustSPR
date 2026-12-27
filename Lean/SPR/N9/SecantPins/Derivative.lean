@@ -43,7 +43,7 @@ theorem square_rate {t : ℝ} (ht : t ∈ Icc C.u C.v) :
   have hq := ht.2.trans_lt (vq C)
   change Rate t (fun z => (source C).big.eval z) _
   simp_rw [(source C).square]
-  convert (Rate.constant _).mul ((((Rate.linear ha.ne').mul (Rate.linear hb.ne')).mul
+  convert! (Rate.constant _).mul ((((Rate.linear ha.ne').mul (Rate.linear hb.ne')).mul
     (Rate.linear hp.ne)).mul (Rate.linear hq.ne)).square using 1
   unfold squareRate left right
   rw [← neg_sub t C.p,← neg_sub t C.q]
@@ -56,7 +56,7 @@ theorem portion_rate {t : ℝ} (ht : t ∈ Icc C.u C.v) :
   have hn := part_rate C ht
   have hd := square_rate C ht
   unfold Rate at hn hd
-  convert hn.div hd hp using 1
+  convert! hn.div hd hp using 1
   unfold portion speed
   field_simp
 

@@ -42,7 +42,6 @@ theorem secant (ha : 0 < a) (hab : a < b) (hbh : b < h) (hh : h < 1)
   have hw := secant_eq (sub_pos.mp (unit_mul hb ht hm)) hf he
   apply lt_of_mul_lt_mul_left _ (mul_pos (sub_pos.mpr hbh) hj).le
   have hw' := congrArg (fun t => t * ((c + h) * (z + b))) hw
-  dsimp only at hw'
   linarith only [hl,hw']
 
 end

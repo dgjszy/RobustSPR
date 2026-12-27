@@ -40,15 +40,15 @@ theorem read_back (hg : L.Pole g) (s : L.Seat o) :
   · have hv := Mirror.transfer L.flip.rpos L.flip.rv L.flip.vx
     change L.v⁻¹⁻¹ / (L.z⁻¹⁻¹ - L.v⁻¹⁻¹) = _ at hv
     change L.v / (L.z - L.v) = _
-    simpa only [inv_inv] using hv
+    simpa only [inv_inv] using! hv
   · have hv := Mirror.transfer L.flip.low.pos (L.flip.au.trans L.flip.uv) L.flip.vx
     change L.v⁻¹⁻¹ / (L.p⁻¹⁻¹ - L.v⁻¹⁻¹) = _ at hv
     change L.v / (L.p - L.v) = _
-    simpa only [inv_inv] using hv
+    simpa only [inv_inv] using! hv
   · have hv := Mirror.transfer L.flip.high.pos (L.flip.bu.trans L.flip.uv) L.flip.vx
     change L.v⁻¹⁻¹ / (L.m⁻¹⁻¹ - L.v⁻¹⁻¹) = _ at hv
     change L.v / (L.m - L.v) = _
-    simpa only [inv_inv] using hv
+    simpa only [inv_inv] using! hv
 
 include L in
 theorem exclude : False := by

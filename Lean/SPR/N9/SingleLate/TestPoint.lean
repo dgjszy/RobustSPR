@@ -52,7 +52,7 @@ theorem point_le {d : ℕ} (u : Laws t) (a : Fits v t) (h : First f t) (e : Seco
       exact (one_le_div (one_pos.trans t.wi)).mpr hi
     exact (Dyadic.le.mpr (Nat.sub_le _ _)).trans (unit.le.trans hf)
   have hn : 0 < val (denD v z y.h) :=
-    positive.mpr (Nat.pos_of_ne_zero (by simpa using hz))
+    positive.mpr (Nat.pos_of_ne_zero (by simpa using! hz))
   exact compare_le u a h e hh.h he hs hi hn
 
 theorem middle_le (u : Laws t) (a : Fits v t) (h : First f t) (e : Second w t)

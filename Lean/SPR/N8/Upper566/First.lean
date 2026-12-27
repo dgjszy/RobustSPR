@@ -42,7 +42,7 @@ def data : Bridge112.Data := by
   · apply mul_nonneg R.op.le
     have he := R.dw.slope_nonneg (positions R).wp
     have hd := R.dw.pos _ (positions R).wp
-    simpa only [zero_mul] using (le_div_iff₀ hd).mp he
+    simpa only [zero_mul] using! (le_div_iff₀ hd).mp he
   · apply sub_eq_zero.mp
     rw [V.base_eq]
     simp [positions, Frame.P]

@@ -45,7 +45,6 @@ theorem Valid.gain :
     have hz := H.zGain
     have he := congrArg (fun t => t*A.V) h₀
     have hk := congrArg (fun t => A.Q*t) A.vk
-    dsimp only at he hk
     linarith only [he,hk,hz,mul_lt_mul_of_pos_left A.f1 A.Qp]
   have h₃ : 0 < (A.t-A.θ-A.B*A.μ)*(A.B+A.D*A.μ)+A.Q*(A.C+1)*A.μ := by
     rcases le_or_gt 0 (A.t-A.θ-A.B*A.μ) with h|h
@@ -56,7 +55,6 @@ theorem Valid.gain :
   unfold D
   have he := congrArg (fun t => A.B*A.μ*t) (show A.C+1 = A.B-A.t by
     linarith only [A.tt,A.bc])
-  dsimp only at he
   linarith only [h₃,he]
 
 theorem Valid.slack :

@@ -34,12 +34,12 @@ theorem div_form : Form 7 1 B.S := by
       (cubic_left B.i B.Y B.O).times (-1)
   have k : Form 6 ((-1) * (B.g * (-1))) (fun t => B.C t * B.minus t) :=
     (cubic_left B.c B.d B.j).mul ((cubic_left B.η B.k B.n).times B.g)
-  simpa only [one_mul, add_zero, S] using (B.weak_form.mul h).add (k.raise (by decide : 6 < 7))
+  simpa only [one_mul, add_zero, S] using! (B.weak_form.mul h).add (k.raise (by decide : 6 < 7))
 
 theorem upper_form : Form 8 1 B.P := by
   have hm := ((Form.linear 0).mul (cubic_left B.c B.d B.j)).mul
     ((cubic_left B.η B.k B.n).times B.g)
-  simpa only [one_mul, add_zero, sub_zero, P, C, minus] using
+  simpa only [one_mul, add_zero, sub_zero, P, C, minus] using!
     (B.weak_form.mul B.even_form).add (hm.raise (by decide : 7 < 8))
 
 theorem paired (t : ℝ) : B.P t - B.X t * B.E t = t * B.S t := by

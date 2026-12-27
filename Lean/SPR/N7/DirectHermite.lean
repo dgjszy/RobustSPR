@@ -163,12 +163,12 @@ theorem hasDerivAt_directHermite_last_root (L : ℝ[X] →ₗ[ℝ] ℝ) (a b w J
         (2 * (w - a) * dJₐ - 2 * Jₐ) (2 * (w - b) * dJᵦ - 2 * Jᵦ))) w := by
   have hvalue (x j : ℝ) :
       HasDerivAt (fun s : ℝ ↦ (s - x)^2 * j) (2 * (w - x) * j) w := by
-    convert (((hasDerivAt_id w).sub_const x).pow 2).mul_const j using 1
+    convert! (((hasDerivAt_id w).sub_const x).pow 2).mul_const j using 1
     simp
   have hslope (x j dj : ℝ) :
       HasDerivAt (fun s : ℝ ↦ (s - x)^2 * dj - 2 * (s - x) * j)
         (2 * (w - x) * dj - 2 * j) w := by
-    convert (hvalue x dj).sub ((((hasDerivAt_id w).sub_const x).const_mul 2).mul_const j) using 1
+    convert! (hvalue x dj).sub ((((hasDerivAt_id w).sub_const x).const_mul 2).mul_const j) using 1
     simp
   exact hasDerivAt_directHermite_image L a b (hvalue a Jₐ) (hvalue b Jᵦ)
     (hslope a Jₐ dJₐ) (hslope b Jᵦ dJᵦ)
