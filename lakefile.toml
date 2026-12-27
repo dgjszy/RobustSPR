@@ -1,0 +1,21 @@
+name = "RobustSPR"
+version = "1.0.0"
+keywords = ["math"]
+defaultTargets = ["RobustSPR"]
+# Keep SPR.olean and the SPR/ submodules on the same Lean search path.
+buildDir = "Lean/.lake/build"
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "nth_order_spr"
+path = "Lean"
+
+[[lean_lib]]
+name = "RobustSPR"
+roots = ["RobustSPR", "Main", "Audit"]
+globs = ["RobustSPR", "RobustSPR.+", "SPR", "Main", "Audit"]

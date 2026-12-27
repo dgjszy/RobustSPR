@@ -1,0 +1,19 @@
+# Keep the original package identity for compiled proof modules.
+name = "nth_order_spr"
+defaultTargets = ["SPR"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.30.0"
+
+[[lean_lib]]
+name = "SPR"
+roots = ["SPR", "DegreeNecessity"]
+globs = ["SPR.+", "DegreeNecessity.+"]

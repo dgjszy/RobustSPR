@@ -1,0 +1,89 @@
+import SPR.N9.Cross.Frame
+
+/-!
+# Only forced strict edges in the self-reciprocal order
+-/
+
+namespace SPR.N9.Cross
+
+noncomputable section
+
+open Polynomial Bands Ratio Normal
+
+namespace Frame
+
+variable (L : Frame)
+
+theorem upos : 0 < L.u := L.early.pos
+theorem vpos : 0 < L.v := L.early₂.pos
+theorem ppos : 0 < L.p := L.late₂.pos
+theorem fpos : 0 < L.f := L.ok.zpos false false 0
+theorem rc : L.r < L.c := L.ok.mono 1 2 (by decide) (by decide) (by decide)
+theorem ca : L.c < L.a := L.low.left 2 (by decide) (by decide)
+theorem aξ : L.a < L.ξ := L.low.before true true 0 (by decide) (by decide)
+theorem ξπ : L.ξ < L.π := L.ok.bands true true false true 0 1 (by decide)
+theorem πb : L.π < L.b := L.high.after false true 1 (by decide) (by decide)
+theorem bs : L.b < L.s := L.high.right 3 (by decide) (by decide)
+theorem su : L.s < L.u := L.early.left 3 (by decide) (by decide)
+theorem ui : L.u < L.i := L.early.before false false 1 (by decide) (by decide)
+theorem iβ : L.i < L.β := L.ok.bands false false true true 1 1 (by decide)
+theorem βv : L.β < L.v := L.early₂.after true true 1 (by decide) (by decide)
+theorem vd : L.v < L.d := L.early₂.right 4 (by decide) (by decide)
+theorem Bk : L.B < L.k := L.ok.bands true false false false 1 2 (by decide)
+theorem hj : L.h < L.j := L.ok.mono 5 6 (by decide) (by decide) (by decide)
+theorem jm : L.j < L.m := L.late.left 6 (by decide) (by decide)
+theorem mN : L.m < L.N := L.late.before true true 2 (by decide) (by decide)
+theorem Nδ : L.N < L.δ := L.ok.bands true true false true 2 3 (by decide)
+theorem δp : L.δ < L.p := L.late₂.after false true 3 (by decide) (by decide)
+theorem pl : L.p < L.l := L.late₂.right 7 (by decide) (by decide)
+theorem lz : L.l < L.z := L.ok.mono 7 8 (by decide) (by decide) (by decide)
+theorem fρ : L.f < L.ρ := L.ok.order false 0
+theorem ρc : L.ρ < L.c := L.ok.after false true 0 2 (by decide) (by decide)
+   (by decide) (by decide)
+theorem kγ : L.k < L.γ := L.ok.order false 2
+theorem γj : L.γ < L.j := L.ok.after false true 2 6 (by decide) (by decide)
+   (by decide) (by decide)
+theorem δn : L.δ < L.n := L.ok.order false 3
+theorem nO : L.n < L.O := L.ok.bands false false true true 3 3 (by decide)
+theorem ab : L.a < L.b := L.aξ.trans (L.ξπ.trans L.πb)
+theorem bu : L.b < L.u := L.bs.trans L.su
+theorem cb : L.c < L.b := L.ca.trans L.ab
+theorem cu : L.c < L.u := L.cb.trans L.bu
+theorem uv : L.u < L.v := L.ui.trans (L.iβ.trans L.βv)
+theorem mp : L.m < L.p := L.mN.trans (L.Nδ.trans L.δp)
+theorem pz : L.p < L.z := L.pl.trans L.lz
+theorem fu : L.f < L.u := L.fρ.trans (L.ρc.trans (L.cb.trans L.bu))
+theorem ρu : L.ρ < L.u := L.ρc.trans (L.cb.trans L.bu)
+theorem ξu : L.ξ < L.u := L.ξπ.trans (L.πb.trans L.bu)
+theorem πu : L.π < L.u := L.πb.trans L.bu
+theorem au : L.a < L.u := L.aξ.trans (L.ξπ.trans (L.πb.trans L.bu))
+
+theorem rpos : 0 < L.r := L.ok.wpos 1 (by decide) (by decide)
+theorem dh : L.d < L.h := L.ok.mono 4 5 (by decide) (by decide) (by decide)
+theorem dk : L.d < L.k := L.ok.before false false 2 4 (by decide) (by decide)
+  (by decide) (by decide)
+theorem Bh : L.B < L.h := L.ok.after true false 1 5 (by decide) (by decide)
+  (by decide) (by decide)
+theorem hx : L.h < L.x := L.mid.left 5 (by decide) (by decide)
+theorem xj : L.x < L.j := L.mid.right 6 (by decide) (by decide)
+theorem xm : L.x < L.m := L.xj.trans L.jm
+theorem hm : L.h < L.m := L.hx.trans L.xm
+theorem vh : L.v < L.h := L.vd.trans L.dh
+theorem vx : L.v < L.x := L.vh.trans L.hx
+theorem vk : L.v < L.k := L.vd.trans L.dk
+theorem vm : L.v < L.m := L.vx.trans L.xm
+theorem vp : L.v < L.p := L.vm.trans L.mp
+theorem vγ : L.v < L.γ := L.vk.trans L.kγ
+theorem vj : L.v < L.j := L.vx.trans L.xj
+theorem vN : L.v < L.N := L.vm.trans L.mN
+theorem vδ : L.v < L.δ := L.vN.trans L.Nδ
+theorem vO : L.v < L.O := L.vδ.trans (L.δn.trans L.nO)
+theorem vl : L.v < L.l := L.vp.trans L.pl
+theorem vz : L.v < L.z := L.vp.trans L.pz
+theorem sv : L.s < L.v := L.su.trans L.uv
+theorem rv : L.r < L.v := L.rc.trans (L.cu.trans L.uv)
+end Frame
+
+end
+end SPR.N9.Cross
+

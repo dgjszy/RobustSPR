@@ -1,0 +1,8 @@
+# Lake artifacts, downloaded dependencies and local editors
+.lake/
+.DS_Store
+.vscode/
+.idea/
+*.olean
+*.ilean
+*.log
