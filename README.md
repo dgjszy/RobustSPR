@@ -8,7 +8,7 @@
 
 $$
 \forall a\in K,\quad \forall \omega\in\mathbb R,\qquad
-\operatorname{Re}\frac{b(i\omega)}{a(i\omega)}>0 .
+\mathrm{Re}\,\frac{b(i\omega)}{a(i\omega)}>0 .
 $$
 
 频率包括零和负数。超过阶数界意味着存在严格稳定的失败箱，特定箱仍可能有解。

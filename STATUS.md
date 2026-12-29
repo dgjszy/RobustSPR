@@ -28,7 +28,7 @@
 - 分别核验了 README 示例和三个分母约定下的原始量词。以 `import SPR` 重放旧九阶外部证明时，对一条余子式定理采用[局部展开设置](docs/Migration.md#从-lean-4300-升级到-4371)后通过。
 - 新工具链仍会报告部分旧名称弃用和代码风格警告。
 
-在具备私库读取权限的环境中，可运行以下命令复核。
+运行以下命令即可下载并复核 v1.1.0。
 
 ```sh
 git clone --branch v1.1.0 --single-branch https://github.com/dgjszy/RobustSPR.git RobustSPR-v1.1.0
